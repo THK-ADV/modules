@@ -7,6 +7,9 @@
     globalFilteringFeature,
     rowPaginationFeature,
     rowSortingFeature,
+    sortFn_alphanumeric,
+    sortFn_datetime,
+    sortFn_text,
     tableFeatures
   } from '@tanstack/svelte-table'
 
@@ -17,6 +20,8 @@
     rowPaginationFeature,
     filteredRowModel: createFilteredRowModel(),
     sortedRowModel: createSortedRowModel(),
+    // register the built-ins that the 'auto' sortFn can pick, otherwise v9 falls back to case-sensitive basic
+    sortFns: { alphanumeric: sortFn_alphanumeric, datetime: sortFn_datetime, text: sortFn_text },
     paginatedRowModel: createPaginatedRowModel()
   })
 </script>

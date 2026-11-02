@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { browser, dev } from '$app/environment'
+  import { browser, dev } from '$app/env'
   import { beforeNavigate, goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import { page } from '$app/state'

@@ -7,9 +7,9 @@
   // this is just a dummy page to satisfy svelte's requirement. redirect to real content
   onMount(() => {
     if (page.params.id) {
-      goto(resolve('/my-modules/[id=uuid]/general', { id: page.params.id }), { replaceState: true })
+      goto(resolve('/my-modules/[id=uuid]/general', { id: page.params.id }), { replace: true })
     } else {
-      goto(resolve('/my-modules'), { replaceState: true })
+      goto(resolve('/my-modules'), { replace: true })
     }
   })
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { isScheduleLike, type EventClickInfo } from '$lib/calendar'
   import BookingDetailsDialog from '$lib/components/schedule/booking-details-dialog.svelte'
   import { fetchBookings } from '$lib/components/schedule/booking.remote'

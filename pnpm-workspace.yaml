@@ -1,2 +1,7 @@
 patchedDependencies:
   '@tanstack/svelte-table@9.3.1': patches/@tanstack__svelte-table@9.3.1.patch
+
+# runed (via bits-ui) declares an optional peer on @sveltejs/kit ^2 but works with Kit 3
+peerDependencyRules:
+  allowedVersions:
+    runed>@sveltejs/kit: '3'

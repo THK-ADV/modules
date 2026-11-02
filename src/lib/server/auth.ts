@@ -1,5 +1,5 @@
-import { dev } from '$app/environment'
-import { KEYCLOAK_CLIENT_ID, KEYCLOAK_REALM, KEYCLOAK_URL } from '$env/static/private'
+import { dev } from '$app/env'
+import { KEYCLOAK_CLIENT_ID, KEYCLOAK_REALM, KEYCLOAK_URL } from '$app/env/private'
 import type { User, UserInfo } from '$lib/auth'
 import { error, type Cookies } from '@sveltejs/kit'
 

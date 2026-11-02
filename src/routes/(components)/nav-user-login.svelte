@@ -18,13 +18,14 @@
     return user.firstname.charAt(0).toUpperCase() + user.lastname.charAt(0).toUpperCase()
   })
 
-  async function login() {
-    await goto(resolve('/login'))
+  // /login and /logout are endpoints that redirect to Keycloak, so leave the app with a full navigation
+  function login() {
+    window.location.href = resolve('/login')
   }
 
-  async function logout() {
+  function logout() {
     localStorage.clear()
-    await goto(resolve('/logout'))
+    window.location.href = resolve('/logout')
   }
 
   async function openSettings() {

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { browser } from '$app/env'
-  import BookingDetailsDialog from '$lib/components/schedule/booking-details-dialog.svelte'
+  import BookingDetailsDialog from '#lib/components/schedule/booking-details-dialog.svelte'
   import BookingEditDialog, {
     type Mode as BookingMode
-  } from '$lib/components/schedule/booking-edit-dialog.svelte'
-  import BookingKindPicker from '$lib/components/schedule/booking-kind-picker.svelte'
+  } from '#lib/components/schedule/booking-edit-dialog.svelte'
+  import BookingKindPicker from '#lib/components/schedule/booking-kind-picker.svelte'
   import {
     createBookings,
     deleteBooking,
@@ -12,9 +12,9 @@
     fetchBookings,
     updateBooking,
     updateBookingSeries
-  } from '$lib/components/schedule/booking.remote'
-  import * as RadioGroup from '$lib/components/ui/radio-group/index.js'
-  import { Toggle } from '$lib/components/ui/toggle/index.js'
+  } from '#lib/components/schedule/booking.remote.js'
+  import * as RadioGroup from '#lib/components/ui/radio-group/index.js'
+  import { Toggle } from '#lib/components/ui/toggle/index.js'
   import {
     toBookingEdit,
     type BookingCreate,
@@ -22,7 +22,7 @@
     type BookingKind,
     type CampusBooking,
     type TeachingBooking
-  } from '$lib/types/booking'
+  } from '#lib/types/booking.js'
   import {
     isScheduleLike,
     type BookingEventProps,
@@ -33,30 +33,30 @@
     type EventDropInfo,
     type EventResizeInfo,
     type ScheduleEventProps
-  } from '$lib/calendar'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import ScheduleEntryDetailsDialog from '$lib/components/schedule/schedule-entry-details-dialog.svelte'
+  } from '#lib/calendar/index.js'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import ScheduleEntryDetailsDialog from '#lib/components/schedule/schedule-entry-details-dialog.svelte'
   import ScheduleEntryEditDialog, {
     type Mode
-  } from '$lib/components/schedule/schedule-entry-edit-dialog.svelte'
-  import ScheduleEntryUpdateScopeDialog from '$lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
-  import type { ScheduleEntryEditorApi } from '$lib/components/schedule/schedule-entry-editor-api'
-  import ScheduleFilter from '$lib/components/schedule/schedule-filter.svelte'
-  import Schedule from '$lib/components/schedule/schedule.svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  } from '#lib/components/schedule/schedule-entry-edit-dialog.svelte'
+  import ScheduleEntryUpdateScopeDialog from '#lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
+  import type { ScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.js'
+  import ScheduleFilter from '#lib/components/schedule/schedule-filter.svelte'
+  import Schedule from '#lib/components/schedule/schedule.svelte'
+  import { getErrorMessage } from '#lib/errors.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.js'
   import type {
     ScheduleEntry,
     ScheduleEntryCreate,
     ScheduleEntryEdit,
     ScheduleEntryUpdateScope
-  } from '$lib/types/schedule'
+  } from '#lib/types/schedule.js'
   import type {
     CalendarEvent as HolidayCalendarEvent,
     HolidayEventProps,
     SemesterPlanEventProps
-  } from '$lib/calendar'
+  } from '#lib/calendar/index.js'
   import { TriangleAlert } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
 

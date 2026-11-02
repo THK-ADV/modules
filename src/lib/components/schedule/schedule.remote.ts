@@ -7,12 +7,12 @@ import {
   fetchScheduleEntrySeriesOccurrences,
   updateScheduleEntry,
   updateScheduleEntrySeries
-} from '$lib/server/backend/calendar'
+} from '#lib/server/backend/calendar.js'
 import {
   createScheduleEntriesInputSchema,
   scheduleEntriesRangeInputSchema,
   updateScheduleEntryInputSchema
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.js'
 import { command, getRequestEvent, query } from '$app/server'
 import { z } from 'zod/v4'
 

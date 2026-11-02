@@ -1,14 +1,14 @@
-import { moduleFilter } from '$lib/stores/module-filter.svelte'
+import { moduleFilter } from '#lib/stores/module-filter.svelte.js'
 import {
   hasModuleFilterShareParams,
   parseModuleFilterShareState
-} from '$lib/settings/module-filter-share-url'
+} from '#lib/settings/module-filter-share-url.js'
 import type {
   ModuleType,
   ModuleView,
   ModuleViewJson,
   StudyProgramModuleAssociation
-} from '$lib/types/module'
+} from '#lib/types/module.js'
 import { error } from '@sveltejs/kit'
 import type { PageLoad } from './$types'
 

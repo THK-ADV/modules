@@ -1,12 +1,12 @@
 <!-- TODO: This component is not being used anymore. Consider removing it. -->
 
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
-  import { Button } from '$lib/components/ui/button'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import { Input } from '$lib/components/ui/input'
-  import * as ScrollArea from '$lib/components/ui/scroll-area/index.js'
-  import { fmtCourseType, type ScheduleEntry } from '$lib/types/schedule'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as ScrollArea from '#lib/components/ui/scroll-area/index.js'
+  import { fmtCourseType, type ScheduleEntry } from '#lib/types/schedule.js'
   import { BookOpen, FileText, GripVertical, Plus, Search, User } from '@lucide/svelte'
 
   let {

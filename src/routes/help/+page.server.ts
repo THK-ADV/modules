@@ -1,4 +1,4 @@
-import type { ModuleReviewKey } from '$lib/types/module-review-keys'
+import type { ModuleReviewKey } from '#lib/types/module-review-keys.js'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ fetch }) => {

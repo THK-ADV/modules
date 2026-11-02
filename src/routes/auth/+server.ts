@@ -3,7 +3,7 @@ import {
   deleteAuthAttemptCookies,
   exchangeToken,
   getExpectedAuthState
-} from '$lib/server/auth'
+} from '#lib/server/auth.js'
 import { error, redirect } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'
 

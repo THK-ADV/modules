@@ -1,5 +1,5 @@
-import type { ModuleReviewKey } from '$lib/types/module-review-keys'
-import type { ModuleReview, ModuleReviewJson } from '$lib/types/review-request'
+import type { ModuleReviewKey } from '#lib/types/module-review-keys.js'
+import type { ModuleReview, ModuleReviewJson } from '#lib/types/review-request.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

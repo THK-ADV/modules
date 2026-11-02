@@ -1,4 +1,4 @@
-import type { ModuleForm } from '$lib/schemas/module'
+import type { ModuleForm } from '#lib/schemas/module.js'
 
 export interface ModuleDraftKeys {
   keysToBeReviewed: { id: string }[]

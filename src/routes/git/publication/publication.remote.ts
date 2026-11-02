@@ -4,8 +4,8 @@ import {
   modulePublicationRequestSchema,
   modulePublicationResultSchema,
   modulePublicationTitleSchema
-} from '$lib/schemas/module-publication'
-import { fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/module-publication.js'
+import { fetchBackendJson } from '#lib/server/backend/http.js'
 
 const url = '/auth-api/admin/softBigBang'
 

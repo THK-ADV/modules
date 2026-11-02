@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageProps } from './$types'
-  import PublishedDocumentTable from '$lib/components/published-document-table.svelte'
+  import PublishedDocumentTable from '#lib/components/published-document-table.svelte'
 
   let { data }: PageProps = $props()
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { fmtPersonInitial } from '$lib/formats'
+  import { fmtPersonInitial } from '#lib/formats.js'
   import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import { features } from './(components)/review-requests-table.svelte'
 
@@ -45,8 +45,8 @@
   import { browser } from '$app/env'
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import type { ModuleReview } from '$lib/types/review-request'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import type { ModuleReview } from '#lib/types/review-request.js'
   import { ChevronDown, ChevronUp, Info } from '@lucide/svelte'
   import type { PageProps } from './$types'
   import ReviewKeysExplanation from './(components)/review-keys-explanation.svelte'

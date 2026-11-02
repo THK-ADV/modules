@@ -1,6 +1,6 @@
 import { dev } from '$app/env'
 import { KEYCLOAK_CLIENT_ID, KEYCLOAK_REALM, KEYCLOAK_URL } from '$app/env/private'
-import type { User, UserInfo } from '$lib/auth'
+import type { User, UserInfo } from '#lib/auth.js'
 import { error, type Cookies } from '@sveltejs/kit'
 
 // caution: all functions should only be called within a server context

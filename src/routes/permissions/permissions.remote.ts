@@ -1,7 +1,7 @@
 import { command, getRequestEvent, query } from '$app/server'
-import { permissionFormSchema, permissionSchema } from '$lib/schemas/permission'
-import { studyProgramSchema } from '$lib/schemas/study-program'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+import { permissionFormSchema, permissionSchema } from '#lib/schemas/permission.js'
+import { studyProgramSchema } from '#lib/schemas/study-program.js'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.js'
 import { z } from 'zod/v4'
 
 /** An empty context is stored as null, which means "no PO at all". */

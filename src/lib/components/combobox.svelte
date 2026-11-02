@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Command from '$lib/components/ui/command/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import type { ModificationStatus } from '$lib/types/module-draft-keys'
-  import { getFieldHighlightClasses } from '$lib/types/module-draft-keys'
-  import { cn } from '$lib/utils.js'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Command from '#lib/components/ui/command/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import type { ModificationStatus } from '#lib/types/module-draft-keys.js'
+  import { getFieldHighlightClasses } from '#lib/types/module-draft-keys.js'
+  import { cn } from '#lib/utils.js'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
   import ModificationIndicator from './modification-indicator.svelte'
 

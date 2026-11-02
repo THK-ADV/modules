@@ -1,4 +1,4 @@
-import type { StudyProgram } from '$lib/types/study-program'
+import type { StudyProgram } from '#lib/types/study-program.js'
 
 export type IdentityKind = 'person' | 'group' | 'unknown'
 

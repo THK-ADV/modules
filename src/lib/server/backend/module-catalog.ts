@@ -1,7 +1,7 @@
 import {
   moduleCatalogConfigOptionsSchema,
   type ModuleCatalogConfigOptions
-} from '$lib/schemas/module-catalog'
+} from '#lib/schemas/module-catalog.js'
 import { z } from 'zod/v4'
 import { fetchBackendJson, parseBackendRequestInput } from './http'
 

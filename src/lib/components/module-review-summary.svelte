@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
   import { CircleCheck, CircleX, Eye, FileDiff, SquarePen } from '@lucide/svelte'
   import ErrorMessage from './error-message.svelte'
   import Button from './ui/button/button.svelte'

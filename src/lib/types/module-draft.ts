@@ -1,4 +1,4 @@
-import type { ModuleShort } from '$lib/schemas/module-details'
+import type { ModuleShort } from '#lib/schemas/module-details.js'
 
 export const MODULE_DRAFT_STATES = [
   'published',

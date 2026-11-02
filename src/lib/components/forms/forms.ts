@@ -1,5 +1,5 @@
-import { fmtStudyProgram } from '$lib/formats'
-import type { StudyProgram } from '$lib/types/study-program'
+import { fmtStudyProgram } from '#lib/formats.js'
+import type { StudyProgram } from '#lib/types/study-program.js'
 
 export function showPO(
   studyPrograms: StudyProgram[]

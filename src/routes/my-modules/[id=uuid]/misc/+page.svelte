@@ -1,10 +1,10 @@
 <script lang="ts">
-  import ModificationIndicator from '$lib/components/modification-indicator.svelte'
-  import { ModuleMultiSelect } from '$lib/components/module-filter'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { moduleUpdateState } from '$lib/stores/store.svelte'
-  import { getFieldHighlightClasses } from '$lib/types/module-draft-keys'
+  import ModificationIndicator from '#lib/components/modification-indicator.svelte'
+  import { ModuleMultiSelect } from '#lib/components/module-filter/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { moduleUpdateState } from '#lib/stores/store.svelte.js'
+  import { getFieldHighlightClasses } from '#lib/types/module-draft-keys.js'
   import { getModuleFormContext } from '../context'
   import type { PageProps } from './$types'
 

@@ -1,12 +1,12 @@
-import type { StudyProgramFilterOption } from '$lib/components/study-program-filter'
-import { toStudyProgramFilterOption } from '$lib/components/study-program-filter/options'
-import { fmtPerson, fmtPersonShort, peopleOrdering } from '$lib/formats'
-import type { Identity, Status } from '$lib/types/core'
-import type { FilterData } from '$lib/types/filter-data'
-import type { ModuleView } from '$lib/types/module'
-import { getFullPOId, type StudyProgram } from '$lib/types/study-program'
+import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.js'
+import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/options.js'
+import { fmtPerson, fmtPersonShort, peopleOrdering } from '#lib/formats.js'
+import type { Identity, Status } from '#lib/types/core.js'
+import type { FilterData } from '#lib/types/filter-data.js'
+import type { ModuleView } from '#lib/types/module.js'
+import { getFullPOId, type StudyProgram } from '#lib/types/study-program.js'
 import type { PaginationState } from '@tanstack/svelte-table'
-import type { ModuleFilterShareState } from '$lib/settings/module-filter-share-url'
+import type { ModuleFilterShareState } from '#lib/settings/module-filter-share-url.js'
 import {
   clearItemFromLocalStorage,
   getArrayFromLocalStorage,

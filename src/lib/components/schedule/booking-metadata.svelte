@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { BookingMetadata } from '$lib/types/booking'
-  import { fmtDateTime } from '$lib/formats'
+  import type { BookingMetadata } from '#lib/types/booking.js'
+  import { fmtDateTime } from '#lib/formats.js'
   import { History, UserRound } from '@lucide/svelte'
 
   let { createdBy, updatedAt }: BookingMetadata = $props()

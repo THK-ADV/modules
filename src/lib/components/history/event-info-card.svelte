@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { type ModuleVersion } from '$lib/types/module-version'
+  import { type ModuleVersion } from '#lib/types/module-version.js'
   import { TriangleAlert, Trash2 } from '@lucide/svelte'
-  import { cn } from '$lib/utils'
-  import { fmtDateLong } from '$lib/formats'
+  import { cn } from '#lib/utils.js'
+  import { fmtDateLong } from '#lib/formats.js'
 
   let { event }: { event: ModuleVersion } = $props()
 

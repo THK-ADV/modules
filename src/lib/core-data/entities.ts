@@ -1,11 +1,15 @@
-import { ectsFactorSchema, employmentTypeSchema, identityTitleSchema } from '$lib/schemas/core-data'
+import {
+  ectsFactorSchema,
+  employmentTypeSchema,
+  identityTitleSchema
+} from '#lib/schemas/core-data.js'
 import type {
   CoreDataKey,
   CoreDataRow,
   CoreDataFieldName,
   EmploymentType
-} from '$lib/schemas/core-data'
-import { fmtPersonName } from '$lib/formats'
+} from '#lib/schemas/core-data.js'
+import { fmtPersonName } from '#lib/formats.js'
 
 export interface CoreDataOption {
   id: string

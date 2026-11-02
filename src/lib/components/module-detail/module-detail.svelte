@@ -10,7 +10,7 @@
     Person,
     POMandatory,
     Prerequisite
-  } from '$lib/schemas/module-details'
+  } from '#lib/schemas/module-details.js'
 
   function createWorkloadContactHours({ workload }: ModuleDetail) {
     return (
@@ -256,14 +256,14 @@
 
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import * as Avatar from '$lib/components/ui/avatar/index.js'
-  import { Badge } from '$lib/components/ui/badge'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import { Separator } from '$lib/components/ui/separator'
-  import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import type { Other } from '$lib/schemas/module-details'
-  import { cn } from '$lib/utils'
+  import * as Avatar from '#lib/components/ui/avatar/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import type { Other } from '#lib/schemas/module-details.js'
+  import { cn } from '#lib/utils.js'
   import {
     Award,
     ChevronDown,
@@ -279,8 +279,8 @@
     CircleX,
     History
   } from '@lucide/svelte'
-  import { renderMarkdown } from '$lib/markdown'
-  import { fmtDate } from '$lib/formats'
+  import { renderMarkdown } from '#lib/markdown.js'
+  import { fmtDate } from '#lib/formats.js'
   import { resolve } from '$app/paths'
 
   const {

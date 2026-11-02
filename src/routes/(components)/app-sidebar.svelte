@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { User, UserInfo } from '$lib/auth'
-  import TeamSwitcher from '$lib/components/team-switcher.svelte'
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js'
+  import type { User, UserInfo } from '#lib/auth.js'
+  import TeamSwitcher from '#lib/components/team-switcher.svelte'
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js'
   import type { ComponentProps } from 'svelte'
   import NavMenu from './nav-menu.svelte'
   import NavUserLogin from './nav-user-login.svelte'

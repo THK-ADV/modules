@@ -1,4 +1,4 @@
-import type { StudyProgram } from '$lib/types/study-program'
+import type { StudyProgram } from '#lib/types/study-program.js'
 import { z } from 'zod/v4'
 
 const localizedSchema = z.object({ id: z.string(), deLabel: z.string(), enLabel: z.string() })

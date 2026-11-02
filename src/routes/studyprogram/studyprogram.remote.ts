@@ -1,8 +1,8 @@
 import { command, form, getRequestEvent, query } from '$app/server'
 import { error } from '@sveltejs/kit'
 import { z } from 'zod/v4'
-import { examListReleaseRequestSchema } from '$lib/schemas/exam-list'
-import { semesterSchema } from '$lib/schemas/semester'
+import { examListReleaseRequestSchema } from '#lib/schemas/exam-list.js'
+import { semesterSchema } from '#lib/schemas/semester.js'
 import {
   artifactPreviewSchema,
   artifactTargetSchema,
@@ -13,9 +13,9 @@ import {
   publishedDocumentSchema,
   studyProgramPrivilegeSchema,
   type StudyProgramManagerInfo
-} from '$lib/schemas/study-program-artifacts'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
-import { fetchModuleCatalogConfigOptions } from '$lib/server/backend/module-catalog'
+} from '#lib/schemas/study-program-artifacts.js'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.js'
+import { fetchModuleCatalogConfigOptions } from '#lib/server/backend/module-catalog.js'
 
 export const getStudyProgramPrivileges = query(async () => {
   const { fetch } = getRequestEvent()

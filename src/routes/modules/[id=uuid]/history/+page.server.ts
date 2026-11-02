@@ -1,5 +1,5 @@
-import { isParsed, type ModuleVersion } from '$lib/types/module-version'
-import { MODULE_ROUTE_ID } from '$lib/routes'
+import { isParsed, type ModuleVersion } from '#lib/types/module-version.js'
+import { MODULE_ROUTE_ID } from '#lib/routes.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

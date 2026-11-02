@@ -1,4 +1,4 @@
-import type { UserSettings } from '$lib/types/user-settings'
+import type { UserSettings } from '#lib/types/user-settings.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

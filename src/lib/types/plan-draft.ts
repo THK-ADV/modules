@@ -1,5 +1,5 @@
-import type { Semester } from '$lib/schemas/semester'
-import { fmtDateTime, fmtSemester } from '$lib/formats'
+import type { Semester } from '#lib/schemas/semester.js'
+import { fmtDateTime, fmtSemester } from '#lib/formats.js'
 
 export const PLAN_DRAFT_KINDS = ['schedule', 'exam'] as const
 

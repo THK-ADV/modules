@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
   import ModuleDetail from './module-detail.svelte'
-  import { Button } from '$lib/components/ui/button'
-  import { Skeleton } from '$lib/components/ui/skeleton'
-  import { canEdit, type ModuleDraftState } from '$lib/types/module-draft'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Skeleton } from '#lib/components/ui/skeleton/index.js'
+  import { canEdit, type ModuleDraftState } from '#lib/types/module-draft.js'
   import { SquarePen, X } from '@lucide/svelte'
   import { getLatestModuleDetail } from './module-preview.remote'
 

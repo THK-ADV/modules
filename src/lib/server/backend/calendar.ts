@@ -3,14 +3,14 @@ import type {
   HolidayEventProps,
   ScheduleEventProps,
   SemesterPlanEventProps
-} from '$lib/calendar'
+} from '#lib/calendar/index.js'
 import {
   SELECTED_CALENDAR_DATE_COOKIE_NAME,
   SELECTED_CALENDAR_VIEW_COOKIE_NAME,
   CALENDAR_VISIBLE_DAY_END,
   CALENDAR_VISIBLE_DAY_START,
   SEMESTER_PLAN_TYPE_COLORS
-} from '$lib/calendar/types'
+} from '#lib/calendar/types.js'
 import {
   calendarHolidayListResponseSchema,
   createScheduleEntriesInputSchema,
@@ -22,14 +22,14 @@ import {
   scheduleSeriesOccurrenceListResponseSchema,
   semesterPlanEntryListResponseSchema,
   updateScheduleEntryInputSchema
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.js'
 import type {
   PO,
   ScheduleEntryCreate,
   ScheduleEntryEdit,
   SemesterPlanEntry,
   SeriesOccurrence
-} from '$lib/types/schedule'
+} from '#lib/types/schedule.js'
 import type { Cookies } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'

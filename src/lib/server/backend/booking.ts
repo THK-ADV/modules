@@ -1,23 +1,23 @@
-import { canSeeFacultyBookings, type User } from '$lib/auth'
-import type { BookingEventProps, CalendarEvent } from '$lib/calendar'
-import { bookingEventColor } from '$lib/calendar/types'
+import { canSeeFacultyBookings, type User } from '#lib/auth.js'
+import type { BookingEventProps, CalendarEvent } from '#lib/calendar/index.js'
+import { bookingEventColor } from '#lib/calendar/types.js'
 import {
   bookingListResponseSchema,
   createBookingsInputSchema,
   fetchBookingsInputSchema,
   nonEmptyBookingListResponseSchema,
   updateBookingInputSchema
-} from '$lib/schemas/booking'
-import { scheduleSeriesOccurrenceListResponseSchema } from '$lib/schemas/schedule'
+} from '#lib/schemas/booking.js'
+import { scheduleSeriesOccurrenceListResponseSchema } from '#lib/schemas/schedule.js'
 import {
   isTeachingKind,
   type Booking,
   type BookingCreate,
   type BookingEdit,
   type BookingKind
-} from '$lib/types/booking'
-import type { SeriesOccurrence } from '$lib/types/schedule'
-import { semesterIdOf } from '$lib/types/semester'
+} from '#lib/types/booking.js'
+import type { SeriesOccurrence } from '#lib/types/schedule.js'
+import { semesterIdOf } from '#lib/types/semester.js'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 

@@ -1,4 +1,4 @@
-import { MODULE_DRAFT_STATES } from '$lib/types/module-draft'
+import { MODULE_DRAFT_STATES } from '#lib/types/module-draft.js'
 import { z } from 'zod/v4'
 
 export const moduleDraftStateResponseSchema = z.object({ id: z.enum(MODULE_DRAFT_STATES) })

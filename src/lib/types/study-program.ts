@@ -1,4 +1,4 @@
-import type { Degree } from '$lib/types/core'
+import type { Degree } from '#lib/types/core.js'
 
 export interface LocalizedCore {
   id: string

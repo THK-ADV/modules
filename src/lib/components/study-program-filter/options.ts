@@ -1,6 +1,6 @@
 import type { StudyProgram } from '../../types/study-program'
 import type { StudyProgramFilterOption } from './types'
-import { fmtStudyProgramName } from '$lib/formats'
+import { fmtStudyProgramName } from '#lib/formats.js'
 
 function searchKeywordsFor(sp: StudyProgram): string[] {
   const parts = [sp.deLabel, sp.abbreviation, sp.degree.deLabel, String(sp.po.version)]

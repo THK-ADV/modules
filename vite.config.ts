@@ -11,8 +11,7 @@ export default defineConfig({
       preprocess: vitePreprocess(),
       compilerOptions: { experimental: { async: true } },
       adapter: adapter(),
-      experimental: { remoteFunctions: true },
-      alias: { $lib: 'src/lib' }
+      experimental: { remoteFunctions: true }
     })
   ]
 })

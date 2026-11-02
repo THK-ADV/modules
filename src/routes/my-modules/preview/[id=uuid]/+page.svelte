@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ModulePreviewPlaceholder } from '$lib/components/module-detail'
+  import { ModulePreviewPlaceholder } from '#lib/components/module-detail/index.js'
   import type { PageProps } from './$types'
 
   let { data, params }: PageProps = $props()

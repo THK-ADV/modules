@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
+  import { Badge } from '#lib/components/ui/badge/index.js'
   import { Tag } from '@lucide/svelte'
-  import { renderMarkdown } from '$lib/markdown'
-  import { fmtDate } from '$lib/formats'
+  import { renderMarkdown } from '#lib/markdown.js'
+  import { fmtDate } from '#lib/formats.js'
   import type { PageProps } from './$types'
 
   const { data }: PageProps = $props()

@@ -4,12 +4,12 @@
     type CalendarEvent,
     type CalendarEventProps,
     type DateRangeInfo
-  } from '$lib/calendar'
-  import type { ScheduleProps } from '$lib/components/schedule/types'
-  import { uiStore } from '$lib/stores/ui.svelte.js'
-  import type { ScheduleEntry } from '$lib/types/schedule'
-  import { isTeachingKind } from '$lib/types/booking'
-  import { semesterIdOf } from '$lib/types/semester'
+  } from '#lib/calendar/index.js'
+  import type { ScheduleProps } from '#lib/components/schedule/types.js'
+  import { uiStore } from '#lib/stores/ui.svelte.js'
+  import type { ScheduleEntry } from '#lib/types/schedule.js'
+  import { isTeachingKind } from '#lib/types/booking.js'
+  import { semesterIdOf } from '#lib/types/semester.js'
 
   const {
     holidays,

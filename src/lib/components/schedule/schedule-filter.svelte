@@ -1,17 +1,17 @@
 <script lang="ts">
-  import FilterOption from '$lib/components/filter-option.svelte'
-  import { ModuleMultiSelect } from '$lib/components/module-filter'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte'
-  import { cn } from '$lib/utils.js'
+  import FilterOption from '#lib/components/filter-option.svelte'
+  import { ModuleMultiSelect } from '#lib/components/module-filter/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
+  import { cn } from '#lib/utils.js'
   import { ChevronDown, Funnel, Info, Layers, Search, X } from '@lucide/svelte'
   import type { ScheduleProps } from './types'
-  import { StudyProgramFilter } from '$lib/components/study-program-filter'
+  import { StudyProgramFilter } from '#lib/components/study-program-filter/index.js'
 
   let {
     scheduleFilter,

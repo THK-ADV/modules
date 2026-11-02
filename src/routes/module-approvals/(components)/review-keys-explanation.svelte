@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ModuleReviewKey } from '$lib/types/module-review-keys'
+  import type { ModuleReviewKey } from '#lib/types/module-review-keys.js'
 
   const { reviewKeys, showComponent }: { reviewKeys: ModuleReviewKey[]; showComponent: boolean } =
     $props()

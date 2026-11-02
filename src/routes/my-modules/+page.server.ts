@@ -1,4 +1,4 @@
-import type { ModuleDraft, ModuleDraftState } from '$lib/types/module-draft'
+import type { ModuleDraft, ModuleDraftState } from '#lib/types/module-draft.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

@@ -1,6 +1,6 @@
 import { z } from 'zod/v4'
-import { publishedDocumentSchema } from '$lib/schemas/study-program-artifacts'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { publishedDocumentSchema } from '#lib/schemas/study-program-artifacts.js'
+import { fetchBackendJson } from '#lib/server/backend/http.js'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ fetch }) => {

@@ -1,16 +1,19 @@
 <script lang="ts">
   import { browser } from '$app/env'
-  import { isScheduleLike, type EventClickInfo } from '$lib/calendar'
-  import BookingDetailsDialog from '$lib/components/schedule/booking-details-dialog.svelte'
-  import { fetchBookings } from '$lib/components/schedule/booking.remote'
-  import ScheduleEntryDetailsDialog from '$lib/components/schedule/schedule-entry-details-dialog.svelte'
-  import { liveScheduleEntryEditorApi } from '$lib/components/schedule/schedule-entry-editor-api'
-  import ScheduleFilter from '$lib/components/schedule/schedule-filter.svelte'
-  import Schedule from '$lib/components/schedule/schedule.svelte'
-  import { getBooleanFromLocalStorage, setBooleanToLocalStorage } from '$lib/stores/local-storage'
-  import { scheduleFilter } from '$lib/stores/schedule-filter.svelte'
-  import type { CampusBooking, TeachingBooking } from '$lib/types/booking'
-  import type { ScheduleEntry } from '$lib/types/schedule'
+  import { isScheduleLike, type EventClickInfo } from '#lib/calendar/index.js'
+  import BookingDetailsDialog from '#lib/components/schedule/booking-details-dialog.svelte'
+  import { fetchBookings } from '#lib/components/schedule/booking.remote.js'
+  import ScheduleEntryDetailsDialog from '#lib/components/schedule/schedule-entry-details-dialog.svelte'
+  import { liveScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.js'
+  import ScheduleFilter from '#lib/components/schedule/schedule-filter.svelte'
+  import Schedule from '#lib/components/schedule/schedule.svelte'
+  import {
+    getBooleanFromLocalStorage,
+    setBooleanToLocalStorage
+  } from '#lib/stores/local-storage.js'
+  import { scheduleFilter } from '#lib/stores/schedule-filter.svelte.js'
+  import type { CampusBooking, TeachingBooking } from '#lib/types/booking.js'
+  import type { ScheduleEntry } from '#lib/types/schedule.js'
   import { TriangleAlert, X } from '@lucide/svelte'
   import type { PageProps } from './$types'
 

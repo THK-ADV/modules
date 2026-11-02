@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { Button } from '$lib/components/ui/button'
-  import type { StudyProgram } from '$lib/types/study-program'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import type { StudyProgram } from '#lib/types/study-program.js'
   import { ArrowRight } from '@lucide/svelte'
 
   let { studyProgram }: { studyProgram: StudyProgram } = $props()

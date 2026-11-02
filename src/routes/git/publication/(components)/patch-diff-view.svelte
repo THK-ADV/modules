@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FileChange } from '$lib/schemas/module-publication'
+  import type { FileChange } from '#lib/schemas/module-publication.js'
   import { FileDiff, processFile } from '@pierre/diffs'
   import { onDestroy } from 'svelte'
 

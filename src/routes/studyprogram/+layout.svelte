@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { LayoutProps } from './$types'
-  import { Button } from '$lib/components/ui/button'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getErrorMessage } from '#lib/errors.js'
 
   let { children }: LayoutProps = $props()
 </script>

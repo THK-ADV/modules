@@ -1,13 +1,17 @@
 <script lang="ts">
-  import Combobox from '$lib/components/combobox.svelte'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import type { StudyProgramFilterOption } from '$lib/components/study-program-filter'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtPersonName } from '$lib/formats'
-  import { permissionFormSchema, permissionTypes, type Permission } from '$lib/schemas/permission'
+  import Combobox from '#lib/components/combobox.svelte'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getErrorMessage } from '#lib/errors.js'
+  import { fmtPersonName } from '#lib/formats.js'
+  import {
+    permissionFormSchema,
+    permissionTypes,
+    type Permission
+  } from '#lib/schemas/permission.js'
   import { untrack } from 'svelte'
   import { superForm } from 'sveltekit-superforms'
   import { zod4Client } from 'sveltekit-superforms/adapters'

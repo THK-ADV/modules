@@ -27,19 +27,19 @@
 </script>
 
 <script lang="ts">
-  import { coreDataValue } from '$lib/core-data/entities'
-  import { type CoreDataRow } from '$lib/schemas/core-data'
-  import SuccessMessage from '$lib/components/success-message.svelte'
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
+  import { coreDataValue } from '#lib/core-data/entities.js'
+  import { type CoreDataRow } from '#lib/schemas/core-data.js'
+  import SuccessMessage from '#lib/components/success-message.svelte'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
   import {
     getCoreDataEntity,
     type CoreDataEntity,
     type CoreDataField,
     type CoreDataOption
-  } from '$lib/core-data/entities'
+  } from '#lib/core-data/entities.js'
   import {
     ArrowDown,
     ArrowUp,
@@ -57,7 +57,7 @@
     renderComponent,
     type SortingState
   } from '@tanstack/svelte-table'
-  import { getCoreData } from '$lib/core-data/core-data.remote'
+  import { getCoreData } from '#lib/core-data/core-data.remote.js'
   import CoreDataForm from './core-data-form.svelte'
   import CoreDataIconCell from './core-data-icon-cell.svelte'
 

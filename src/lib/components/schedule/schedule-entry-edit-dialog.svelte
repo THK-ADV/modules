@@ -3,16 +3,16 @@
   // booking-edit-dialog.svelte. Keep dialog chrome, create/edit/duplicate
   // modes, form/repeat/save/delete flow, and field layout in sync. Domain-specific
   // differences (always-module entries, no title/note/metadata) are expected.
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { ModuleSingleSelect } from '$lib/components/module-filter'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { Separator } from '$lib/components/ui/separator/index.js'
-  import { Switch } from '$lib/components/ui/switch/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { scheduleEntryFormSchema, type ScheduleEntryFormData } from '$lib/schemas/schedule'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { ModuleSingleSelect } from '#lib/components/module-filter/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import { Switch } from '#lib/components/ui/switch/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { getErrorMessage } from '#lib/errors.js'
+  import { scheduleEntryFormSchema, type ScheduleEntryFormData } from '#lib/schemas/schedule.js'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.js'
   import {
     arraysEqual,
     clonePOs,
@@ -22,7 +22,7 @@
     type ScheduleEntryEdit,
     type ScheduleEntryUpdateScope,
     type SeriesOccurrence
-  } from '$lib/types/schedule'
+  } from '#lib/types/schedule.js'
   import { fromDate, getLocalTimeZone, type DateValue } from '@internationalized/date'
   import { Copy, Trash2, TriangleAlert } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
   import { Ban } from '@lucide/svelte'
 
   let { id, title, abbrev, status }: { id: string; title: string; abbrev: string; status: string } =

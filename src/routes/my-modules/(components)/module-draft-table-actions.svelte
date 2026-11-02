@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto, invalidateAll } from '$app/navigation'
   import { page } from '$app/state'
-  import Button, { type ButtonVariant } from '$lib/components/ui/button/button.svelte'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index'
-  import LoadingOverlay from '$lib/components/ui/loading-overlay/loading-overlay.svelte'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
+  import Button, { type ButtonVariant } from '#lib/components/ui/button/button.svelte'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
+  import LoadingOverlay from '#lib/components/ui/loading-overlay/loading-overlay.svelte'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import {
     canCancelReview,
     canDiscardChanges,
@@ -12,10 +12,10 @@
     canPublish,
     canRequestReview,
     type ModuleDraftState
-  } from '$lib/types/module-draft'
-  import { cn } from '$lib/utils'
+  } from '#lib/types/module-draft.js'
+  import { cn } from '#lib/utils.js'
   import { SquarePen, Ellipsis, Eye, Trash2, Upload, X, Zap, type LucideIcon } from '@lucide/svelte'
-  import type { ModuleDraftTableAction } from '$lib/schemas/module-actions'
+  import type { ModuleDraftTableAction } from '#lib/schemas/module-actions.js'
 
   type ActionKey = ModuleDraftTableAction | 'edit'
 

@@ -1,4 +1,4 @@
-import { SEMESTER_PLAN_TYPES } from '$lib/types/schedule'
+import { SEMESTER_PLAN_TYPES } from '#lib/types/schedule.js'
 import { z } from 'zod/v4'
 
 const nonEmptyStringSchema = z.string().trim().min(1)

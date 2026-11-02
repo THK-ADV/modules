@@ -1,5 +1,5 @@
-import { STUDYPROGRAM_ROUTE_ID } from '$lib/routes'
-import { fmtStudyProgram } from '$lib/formats'
+import { STUDYPROGRAM_ROUTE_ID } from '#lib/routes.js'
+import { fmtStudyProgram } from '#lib/formats.js'
 import { getStudyProgram } from '../studyprogram.remote'
 import type { PageServerLoad } from './$types'
 

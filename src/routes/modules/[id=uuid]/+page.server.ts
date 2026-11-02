@@ -1,6 +1,6 @@
-import { MODULE_ROUTE_ID } from '$lib/routes'
-import type { GenericModuleOption } from '$lib/schemas/module-details'
-import { fetchModuleDetail } from '$lib/server/backend/module-details'
+import { MODULE_ROUTE_ID } from '#lib/routes.js'
+import type { GenericModuleOption } from '#lib/schemas/module-details.js'
+import { fetchModuleDetail } from '#lib/server/backend/module-details.js'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ fetch, params }) => {

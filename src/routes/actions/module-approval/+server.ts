@@ -1,5 +1,5 @@
-import { moduleReviewActionRequestSchema } from '$lib/schemas/module-actions'
-import { parseRequestJson } from '$lib/server/request'
+import { moduleReviewActionRequestSchema } from '#lib/schemas/module-actions.js'
+import { parseRequestJson } from '#lib/server/request.js'
 import { error, json, text, type RequestHandler } from '@sveltejs/kit'
 
 export const PUT: RequestHandler = async ({ request, fetch }) => {

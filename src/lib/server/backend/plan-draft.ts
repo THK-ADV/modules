@@ -1,9 +1,9 @@
-import type { CalendarEvent, ScheduleEventProps } from '$lib/calendar'
+import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.js'
 import {
   createPlanDraftInputSchema,
   planDraftResponseSchema,
   planDraftWithSemesterResponseSchema
-} from '$lib/schemas/plan-draft'
+} from '#lib/schemas/plan-draft.js'
 import {
   createDraftScheduleEntriesInputSchema,
   deleteDraftScheduleEntryInputSchema,
@@ -13,15 +13,19 @@ import {
   scheduleEntryListResponseSchema,
   scheduleSeriesOccurrenceListResponseSchema,
   updateDraftScheduleEntryInputSchema
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.js'
 import {
   PLAN_DRAFT_KINDS,
   type PlanDraft,
   type PlanDraftCreate,
   type PlanDraftKind
-} from '$lib/types/plan-draft'
-import type { ScheduleEntryCreate, ScheduleEntryEdit, SeriesOccurrence } from '$lib/types/schedule'
-import { semesterSchema, type Semester } from '$lib/schemas/semester'
+} from '#lib/types/plan-draft.js'
+import type {
+  ScheduleEntryCreate,
+  ScheduleEntryEdit,
+  SeriesOccurrence
+} from '#lib/types/schedule.js'
+import { semesterSchema, type Semester } from '#lib/schemas/semester.js'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 import { toScheduleEvent, toScheduleEntryWriteRequest, toScheduleEvents } from './schedule-entry'

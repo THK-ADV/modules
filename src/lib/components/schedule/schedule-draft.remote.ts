@@ -5,14 +5,14 @@ import {
   fetchScheduleEntryDraftSeriesOccurrences,
   updateScheduleEntryDraft,
   updateScheduleEntryDraftSeries
-} from '$lib/server/backend/plan-draft'
+} from '#lib/server/backend/plan-draft.js'
 import {
   createDraftScheduleEntriesInputSchema,
   deleteDraftScheduleEntryInputSchema,
   fetchDraftScheduleEntrySeriesInputSchema,
   fetchDraftScheduleEntriesInputSchema,
   updateDraftScheduleEntryInputSchema
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.js'
 import { command, getRequestEvent, query } from '$app/server'
 
 export const fetchDraftScheduleEntries = query(

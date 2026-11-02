@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import { resolve } from '$app/paths'
-  import { CORE_DATA_ROUTE_ID, routeLabels } from '$lib/routes'
+  import { CORE_DATA_ROUTE_ID, routeLabels } from '#lib/routes.js'
   import {
     Book,
     Calendar1,
@@ -21,7 +21,7 @@
     Signature,
     CalendarClock
   } from '@lucide/svelte'
-  import { coreDataEntities } from '$lib/core-data/entities'
+  import { coreDataEntities } from '#lib/core-data/entities.js'
 
   const mainRoutes = [
     { path: '/', icon: House },
@@ -45,11 +45,11 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation'
   import { page } from '$app/state'
-  import { isProfessor, type User, type UserInfo } from '$lib/auth'
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js'
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js'
-  import { useSidebar } from '$lib/components/ui/sidebar/context.svelte.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
+  import { isProfessor, type User, type UserInfo } from '#lib/auth.js'
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js'
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js'
+  import { useSidebar } from '#lib/components/ui/sidebar/context.svelte.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
 
   let { user, userInfo }: { user?: User; userInfo?: UserInfo } = $props()
 

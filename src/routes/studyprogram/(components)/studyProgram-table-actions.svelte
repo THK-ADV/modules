@@ -13,9 +13,9 @@
 </script>
 
 <script lang="ts">
-  import Button, { type ButtonVariant } from '$lib/components/ui/button/button.svelte'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index'
-  import { cn } from '$lib/utils'
+  import Button, { type ButtonVariant } from '#lib/components/ui/button/button.svelte'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
+  import { cn } from '#lib/utils.js'
   import { Ellipsis, type LucideIcon } from '@lucide/svelte'
 
   let { actions }: { actions: Action[] } = $props()

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button'
-  import * as Command from '$lib/components/ui/command'
-  import * as Popover from '$lib/components/ui/popover'
-  import { Separator } from '$lib/components/ui/separator'
-  import type { FilterData } from '$lib/types/filter-data'
-  import { cn } from '$lib/utils.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Command from '#lib/components/ui/command/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import type { FilterData } from '#lib/types/filter-data.js'
+  import { cn } from '#lib/utils.js'
   import { Check, CirclePlus } from '@lucide/svelte'
 
   let {

@@ -1,19 +1,19 @@
 <script lang="ts">
   import { browser } from '$app/env'
   import { onDestroy } from 'svelte'
-  import FilterOption from '$lib/components/filter-option.svelte'
+  import FilterOption from '#lib/components/filter-option.svelte'
   import {
     applyModuleFilterShareStateToSearchParams,
     clearModuleFilterShareParams
-  } from '$lib/settings/module-filter-share-url'
-  import { StudyProgramFilter } from '$lib/components/study-program-filter'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte.js'
-  import { moduleFilter } from '$lib/stores/module-filter.svelte'
-  import { cn } from '$lib/utils.js'
+  } from '#lib/settings/module-filter-share-url.js'
+  import { StudyProgramFilter } from '#lib/components/study-program-filter/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
+  import { moduleFilter } from '#lib/stores/module-filter.svelte.js'
+  import { cn } from '#lib/utils.js'
   import { Check, ChevronDown, Copy, Funnel, Search, X } from '@lucide/svelte'
 
   let showReset = $derived.by(() => {

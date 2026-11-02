@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import type { ModuleReviewItem, ModuleReviewStatus } from '$lib/types/review-request'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import type { ModuleReviewItem, ModuleReviewStatus } from '#lib/types/review-request.js'
 
   let { status, items }: { status: ModuleReviewStatus; items: ModuleReviewItem[] } = $props()
 

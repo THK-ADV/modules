@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { isParsed, type ModuleVersion } from '$lib/types/module-version'
-  import type { Semester } from '$lib/schemas/semester'
-  import * as Tooltip from '$lib/components/ui/tooltip'
-  import * as Popover from '$lib/components/ui/popover'
-  import { Button } from '$lib/components/ui/button'
+  import { isParsed, type ModuleVersion } from '#lib/types/module-version.js'
+  import type { Semester } from '#lib/schemas/semester.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
   import { ArrowLeftToLine, ArrowRightToLine, FileText } from '@lucide/svelte'
-  import { cn } from '$lib/utils'
-  import { fmtDateLong, fmtSemester } from '$lib/formats'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte'
+  import { cn } from '#lib/utils.js'
+  import { fmtDateLong, fmtSemester } from '#lib/formats.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
 
   type Side = 'left' | 'right'
 

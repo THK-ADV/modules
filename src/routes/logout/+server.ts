@@ -1,4 +1,4 @@
-import { performLogout } from '$lib/server/auth'
+import { performLogout } from '#lib/server/auth.js'
 import { redirect } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'
 

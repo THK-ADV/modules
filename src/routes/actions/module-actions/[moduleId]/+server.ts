@@ -1,5 +1,5 @@
-import { moduleDraftActionRequestSchema } from '$lib/schemas/module-actions'
-import { parseRequestJson } from '$lib/server/request'
+import { moduleDraftActionRequestSchema } from '#lib/schemas/module-actions.js'
+import { parseRequestJson } from '#lib/server/request.js'
 import { error, json } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'
 

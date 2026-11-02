@@ -1,7 +1,7 @@
 <script lang="ts">
-  import MarkdownEditor from '$lib/components/markdown-editor.svelte'
-  import MarkdownHelp from '$lib/components/markdown-help.svelte'
-  import MarkdownHint from '$lib/components/markdown-hint.svelte'
+  import MarkdownEditor from '#lib/components/markdown-editor.svelte'
+  import MarkdownHelp from '#lib/components/markdown-help.svelte'
+  import MarkdownHint from '#lib/components/markdown-hint.svelte'
   import { getModuleFormContext } from '../context'
   import type { PageProps } from './$types'
 

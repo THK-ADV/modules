@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Approval } from '$lib/types/module-approval'
+  import type { Approval } from '#lib/types/module-approval.js'
 
   let { approvals }: { approvals: Approval[] } = $props()
 

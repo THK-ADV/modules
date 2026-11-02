@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Select from '$lib/components/ui/select/index'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Select from '#lib/components/ui/select/index.js'
   import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight } from '@lucide/svelte'
   import { rowPaginationFeature, type RowData, type Table } from '@tanstack/svelte-table'
 

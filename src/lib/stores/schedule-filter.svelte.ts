@@ -1,14 +1,14 @@
 import {
   createModuleFilterOptions,
   type ModuleFilterOption
-} from '$lib/components/module-filter/types'
-import { type StudyProgramFilterOption } from '$lib/components/study-program-filter'
-import { toStudyProgramFilterOption } from '$lib/components/study-program-filter/options'
-import { fmtPerson, fmtPersonShort, peopleOrdering } from '$lib/formats'
-import type { Identity, ModuleCore } from '$lib/types/core'
-import type { FilterData } from '$lib/types/filter-data'
-import type { Room, TeachingUnit } from '$lib/types/schedule'
-import type { StudyProgram } from '$lib/types/study-program'
+} from '#lib/components/module-filter/types.js'
+import { type StudyProgramFilterOption } from '#lib/components/study-program-filter/index.js'
+import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/options.js'
+import { fmtPerson, fmtPersonShort, peopleOrdering } from '#lib/formats.js'
+import type { Identity, ModuleCore } from '#lib/types/core.js'
+import type { FilterData } from '#lib/types/filter-data.js'
+import type { Room, TeachingUnit } from '#lib/types/schedule.js'
+import type { StudyProgram } from '#lib/types/study-program.js'
 import {
   clearItemFromLocalStorage,
   getArrayFromLocalStorage,

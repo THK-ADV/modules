@@ -1,5 +1,5 @@
-import { getUser, getUserInfo, getValidAccessToken } from '$lib/server/auth'
-import { getSidebarState } from '$lib/stores/sidebar-state'
+import { getUser, getUserInfo, getValidAccessToken } from '#lib/server/auth.js'
+import { getSidebarState } from '#lib/stores/sidebar-state.js'
 import type { LayoutServerLoad } from './$types'
 
 export const load: LayoutServerLoad = async ({ cookies, fetch }) => {

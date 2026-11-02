@@ -1,5 +1,5 @@
-import { TIME_ZONE } from '$lib/formats'
-import { COURSE_TYPES, SEMESTER_PLAN_TYPES } from '$lib/types/schedule'
+import { TIME_ZONE } from '#lib/formats.js'
+import { COURSE_TYPES, SEMESTER_PLAN_TYPES } from '#lib/types/schedule.js'
 import { z } from 'zod/v4'
 
 const scheduleDateFormatter = new Intl.DateTimeFormat('de-DE', {

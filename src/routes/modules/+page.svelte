@@ -1,6 +1,6 @@
 <script lang="ts" module>
-  import DataTableTitleButton from '$lib/components/modules-table-title-button.svelte'
-  import type { ModuleView, StudyProgramModuleAssociation } from '$lib/types/module'
+  import DataTableTitleButton from '#lib/components/modules-table-title-button.svelte'
+  import type { ModuleView, StudyProgramModuleAssociation } from '#lib/types/module.js'
   import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import DataTableModuleTypeCell from './(components)/modules-table-moduleType-cell.svelte'
   import type { features } from './(components)/modules-table.svelte'
@@ -104,7 +104,7 @@
   import type { PageProps } from './$types'
   import ModuleTableTitleCell from './(components)/module-table-title-cell.svelte'
   import ModulesTable from './(components)/modules-table.svelte'
-  import { fmtCredits, fmtDate, peopleShortOrdering } from '$lib/formats'
+  import { fmtCredits, fmtDate, peopleShortOrdering } from '#lib/formats.js'
   import ModuleTableManagementCell from './(components)/modules-table-management-cell.svelte'
 
   let { data }: PageProps = $props()

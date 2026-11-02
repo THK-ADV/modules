@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button'
-  import * as Command from '$lib/components/ui/command'
-  import * as Form from '$lib/components/ui/form'
-  import * as Popover from '$lib/components/ui/popover'
-  import { cn } from '$lib/utils.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Command from '#lib/components/ui/command/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { cn } from '#lib/utils.js'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
   import type { ModuleFilterOption } from './types'
 

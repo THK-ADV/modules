@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { fmtCredits } from '$lib/formats'
-  import { Badge } from '$lib/components/ui/badge/index.js'
+  import { fmtCredits } from '#lib/formats.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
 
-  import type { ModuleDraft } from '$lib/types/module-draft'
+  import type { ModuleDraft } from '#lib/types/module-draft.js'
   import { Star } from '@lucide/svelte'
 
   let {

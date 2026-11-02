@@ -1,9 +1,9 @@
-import { loadCurrentSemesterBookings } from '$lib/server/backend/booking'
+import { loadCurrentSemesterBookings } from '#lib/server/backend/booking.js'
 import {
   fetchHolidays,
   fetchSemesterEntries,
   getCalendarCookies
-} from '$lib/server/backend/calendar'
+} from '#lib/server/backend/calendar.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

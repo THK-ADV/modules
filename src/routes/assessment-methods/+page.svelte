@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
   import { ChartLine } from '@lucide/svelte'
   import type { PageProps } from './$types'
 

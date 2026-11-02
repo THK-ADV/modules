@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { fmtDate, fmtSemesterShort } from '$lib/formats'
+  import { fmtDate, fmtSemesterShort } from '#lib/formats.js'
   type Tab = 'module-catalog' | 'exam-list' | 'exam-load'
 
   export const SELECTED_TAB_COOKIE_NAME = 'studyprogram:selected-tab'
@@ -12,11 +12,11 @@
 
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import LoadingOverlay from '$lib/components/ui/loading-overlay/loading-overlay.svelte'
-  import * as Tabs from '$lib/components/ui/tabs/index.js'
-  import { previewExamList, previewExamLoad } from '$lib/preview-action'
-  import type { StudyProgram } from '$lib/types/study-program'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import LoadingOverlay from '#lib/components/ui/loading-overlay/loading-overlay.svelte'
+  import * as Tabs from '#lib/components/ui/tabs/index.js'
+  import { previewExamList, previewExamLoad } from '#lib/preview-action.js'
+  import type { StudyProgram } from '#lib/types/study-program.js'
   import { FlaskConical } from '@lucide/svelte'
   import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import type { PageProps } from './$types'
@@ -29,9 +29,9 @@
   import type {
     PublishedDocument,
     StudyProgramManagerInfo
-  } from '$lib/schemas/study-program-artifacts'
+  } from '#lib/schemas/study-program-artifacts.js'
   import { getStudyProgramManagement } from './studyprogram.remote'
-  import { fmtDateTime, fmtStudyProgramWithoutPO } from '$lib/formats'
+  import { fmtDateTime, fmtStudyProgramWithoutPO } from '#lib/formats.js'
 
   let { data }: PageProps = $props()
   const management = $derived(await getStudyProgramManagement())

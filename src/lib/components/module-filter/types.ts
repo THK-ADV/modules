@@ -1,5 +1,5 @@
-import { fmtCredits, fmtManagement } from '$lib/formats'
-import type { ModuleCore } from '$lib/types/core'
+import { fmtCredits, fmtManagement } from '#lib/formats.js'
+import type { ModuleCore } from '#lib/types/core.js'
 
 export interface ModuleFilterOption {
   id: string

@@ -1,6 +1,10 @@
 import { command, getRequestEvent, query } from '$app/server'
-import { coreDataFormSchemas, coreDataKeySchema, coreDataSchemas } from '$lib/schemas/core-data'
-import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from '$lib/server/backend/http'
+import { coreDataFormSchemas, coreDataKeySchema, coreDataSchemas } from '#lib/schemas/core-data.js'
+import {
+  fetchBackend,
+  fetchBackendJson,
+  parseBackendRequestInput
+} from '#lib/server/backend/http.js'
 import { z } from 'zod/v4'
 
 function coreDataPath(entity: string, id?: string): string {

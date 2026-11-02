@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { fmtStudyProgram } from '$lib/formats'
-  import type { StudyProgram } from '$lib/types/study-program'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { fmtStudyProgram } from '#lib/formats.js'
+  import type { StudyProgram } from '#lib/types/study-program.js'
 
   let { context, studyPrograms }: { context: string[]; studyPrograms: Map<string, StudyProgram> } =
     $props()

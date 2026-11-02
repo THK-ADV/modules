@@ -10,8 +10,8 @@ import type {
   HolidayEventProps,
   ScheduleEventProps,
   SemesterPlanEventProps
-} from '$lib/calendar'
-import type { ScheduleFilter } from '$lib/stores/schedule-filter.svelte'
+} from '#lib/calendar/index.js'
+import type { ScheduleFilter } from '#lib/stores/schedule-filter.svelte.js'
 import type { ScheduleEntryEditorApi } from './schedule-entry-editor-api'
 
 export interface ScheduleProps {

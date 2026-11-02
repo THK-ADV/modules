@@ -1,4 +1,4 @@
-import type { ModuleForm } from '$lib/schemas/module'
+import type { ModuleForm } from '#lib/schemas/module.js'
 import { getContext, setContext } from 'svelte'
 import type { SuperForm } from 'sveltekit-superforms'
 

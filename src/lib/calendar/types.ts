@@ -3,13 +3,13 @@ import {
   type Booking,
   type CampusBooking,
   type TeachingBooking
-} from '$lib/types/booking'
+} from '#lib/types/booking.js'
 import type {
   CourseType,
   ScheduleEntry,
   SemesterPlanEntry,
   SemesterPlanType
-} from '$lib/types/schedule'
+} from '#lib/types/schedule.js'
 import type { EventInput } from '@fullcalendar/core'
 
 export const SELECTED_CALENDAR_VIEW_COOKIE_NAME = 'calendar:selected-view'

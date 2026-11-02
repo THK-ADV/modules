@@ -1,5 +1,5 @@
-import { fetchPlanDrafts, fetchPlanningSemesters } from '$lib/server/backend/plan-draft'
-import { createPlanDraftViews } from '$lib/types/plan-draft'
+import { fetchPlanDrafts, fetchPlanningSemesters } from '#lib/server/backend/plan-draft.js'
+import { createPlanDraftViews } from '#lib/types/plan-draft.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

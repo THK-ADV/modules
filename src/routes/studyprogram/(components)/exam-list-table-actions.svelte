@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { StudyProgram } from '$lib/types/study-program'
+  import type { StudyProgram } from '#lib/types/study-program.js'
   import { Eye, FileCheck } from '@lucide/svelte'
   import type { Action } from './studyProgram-table-actions.svelte'
   import StudyProgramTableActions from './studyProgram-table-actions.svelte'

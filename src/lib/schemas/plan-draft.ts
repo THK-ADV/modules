@@ -1,4 +1,4 @@
-import { PLAN_DRAFT_KINDS } from '$lib/types/plan-draft'
+import { PLAN_DRAFT_KINDS } from '#lib/types/plan-draft.js'
 import { z } from 'zod/v4'
 import { semesterSchema } from './semester'
 

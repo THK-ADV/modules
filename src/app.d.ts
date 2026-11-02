@@ -1,4 +1,4 @@
-import type { BreadcrumbLabels } from '$lib/routes'
+import type { BreadcrumbLabels } from '#lib/routes.js'
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces

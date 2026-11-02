@@ -1,5 +1,5 @@
-import type { ModuleCore } from '$lib/types/schedule'
-import type { Semester } from '$lib/schemas/semester'
+import type { ModuleCore } from '#lib/types/schedule.js'
+import type { Semester } from '#lib/schemas/semester.js'
 
 export interface Deleted {
   type: 'deleted'

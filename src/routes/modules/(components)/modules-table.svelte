@@ -28,10 +28,10 @@
 </script>
 
 <script lang="ts">
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { moduleFilter, showModuleTableRow } from '$lib/stores/module-filter.svelte'
-  import type { ModuleView } from '$lib/types/module'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { moduleFilter, showModuleTableRow } from '#lib/stores/module-filter.svelte.js'
+  import type { ModuleView } from '#lib/types/module.js'
   import {
     type ColumnDef,
     createTable,
@@ -40,7 +40,7 @@
     type ColumnVisibilityState
   } from '@tanstack/svelte-table'
   import DataTableFilter from './modules-table-filter.svelte'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
 
   type DataTableProps = {
     columns: ColumnDef<typeof features, ModuleView>[]

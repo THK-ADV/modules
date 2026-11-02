@@ -1,6 +1,10 @@
 import { command, form, getRequestEvent } from '$app/server'
 import { resolve } from '$app/paths'
-import { createPlanDraft, deletePlanDraft, publishPlanDraft } from '$lib/server/backend/plan-draft'
+import {
+  createPlanDraft,
+  deletePlanDraft,
+  publishPlanDraft
+} from '#lib/server/backend/plan-draft.js'
 import { redirect } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 

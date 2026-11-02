@@ -5,8 +5,8 @@
 </script>
 
 <script lang="ts">
-  import * as Table from '$lib/components/ui/table/index.js'
-  import type { ModuleReview } from '$lib/types/review-request'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import type { ModuleReview } from '#lib/types/review-request.js'
   import { type ColumnDef, createTable, FlexRender } from '@tanstack/svelte-table'
 
   let {

@@ -1,4 +1,4 @@
-import { BOOKING_KINDS } from '$lib/types/booking'
+import { BOOKING_KINDS } from '#lib/types/booking.js'
 import { z } from 'zod/v4'
 import {
   backendDateTimeResponseSchema,

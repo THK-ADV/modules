@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Separator } from '$lib/components/ui/separator/index.js'
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js'
-  import { setSidebarState } from '$lib/stores/sidebar-state'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js'
+  import { setSidebarState } from '#lib/stores/sidebar-state.js'
   import { ModeWatcher } from 'mode-watcher'
   import '../app.css'
   import type { LayoutProps } from './$types'

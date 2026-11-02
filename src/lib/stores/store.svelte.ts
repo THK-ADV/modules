@@ -1,4 +1,7 @@
-import { createModuleFilterOptions, type ModuleFilterOption } from '$lib/components/module-filter'
+import {
+  createModuleFilterOptions,
+  type ModuleFilterOption
+} from '#lib/components/module-filter/index.js'
 import type {
   AssessmentMethod,
   DisplayIdentity,
@@ -11,8 +14,8 @@ import type {
   ModuleType,
   Season,
   Status
-} from '$lib/types/core'
-import type { StudyProgram } from '$lib/types/study-program'
+} from '#lib/types/core.js'
+import type { StudyProgram } from '#lib/types/study-program.js'
 import { fmtPerson, peopleOrdering } from '../formats'
 
 export function getSemesterOptions() {

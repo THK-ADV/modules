@@ -1,5 +1,5 @@
-import type { CampusBooking } from '$lib/types/booking'
-import { fmtCourseType, type ScheduleEntry } from '$lib/types/schedule'
+import type { CampusBooking } from '#lib/types/booking.js'
+import { fmtCourseType, type ScheduleEntry } from '#lib/types/schedule.js'
 import type { EventContentArg } from '@fullcalendar/core/index.js'
 import {
   BOOKING_KIND_COLORS,

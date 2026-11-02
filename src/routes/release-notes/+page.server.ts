@@ -1,5 +1,5 @@
 import { GITHUB_OWNER, GITHUB_REPO } from '$app/env/private'
-import type { GitHubRelease } from '$lib/types/github'
+import type { GitHubRelease } from '#lib/types/github.js'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

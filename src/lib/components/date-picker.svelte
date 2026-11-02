@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Calendar } from '$lib/components/ui/calendar/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { cn } from '$lib/utils'
-  import { fmtDate } from '$lib/formats'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Calendar } from '#lib/components/ui/calendar/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { cn } from '#lib/utils.js'
+  import { fmtDate } from '#lib/formats.js'
   import { parseDate } from '@internationalized/date'
   import { Calendar1 } from '@lucide/svelte'
 

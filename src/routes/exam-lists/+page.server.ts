@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
-import type { PublishedDocument } from '$lib/schemas/study-program-artifacts'
+import type { PublishedDocument } from '#lib/schemas/study-program-artifacts.js'
 
 export const load: PageServerLoad = async ({ fetch }) => {
   // TODO: only fetch for a specific semester

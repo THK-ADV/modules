@@ -1,10 +1,10 @@
-import type { CalendarEvent, ScheduleEventProps } from '$lib/calendar'
+import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.js'
 import type {
   ScheduleEntryCreate,
   ScheduleEntryEdit,
   ScheduleEntryUpdateScope,
   SeriesOccurrence
-} from '$lib/types/schedule'
+} from '#lib/types/schedule.js'
 import {
   createDraftScheduleEntries,
   deleteDraftScheduleEntry,

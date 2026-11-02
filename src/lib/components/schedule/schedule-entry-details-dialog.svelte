@@ -5,14 +5,14 @@
   // differences (module link, study programs, teaching-booking title/metadata) are expected.
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { isTeachingBooking, type TeachingBooking } from '$lib/types/booking'
-  import { fmtCourseType, type ScheduleEntry } from '$lib/types/schedule'
-  import type { StudyProgram } from '$lib/types/study-program'
-  import { fmtWeekdayDate, fmtStudyProgramName, fmtTime } from '$lib/formats'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { isTeachingBooking, type TeachingBooking } from '#lib/types/booking.js'
+  import { fmtCourseType, type ScheduleEntry } from '#lib/types/schedule.js'
+  import type { StudyProgram } from '#lib/types/study-program.js'
+  import { fmtWeekdayDate, fmtStudyProgramName, fmtTime } from '#lib/formats.js'
   import {
     CalendarDays,
     Clock,

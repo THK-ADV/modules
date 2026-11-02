@@ -1,14 +1,32 @@
+<script lang="ts" module>
+  import {
+    columnFilteringFeature,
+    createFilteredRowModel,
+    createPaginatedRowModel,
+    createSortedRowModel,
+    globalFilteringFeature,
+    rowPaginationFeature,
+    rowSortingFeature,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  const features = tableFeatures({
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowSortingFeature,
+    rowPaginationFeature,
+    filteredRowModel: createFilteredRowModel(),
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel()
+  })
+</script>
+
 <script lang="ts">
   import { coreDataValue } from '$lib/core-data/entities'
   import { type CoreDataRow } from '$lib/schemas/core-data'
   import SuccessMessage from '$lib/components/success-message.svelte'
   import TablePagination from '$lib/components/table-pagination.svelte'
   import { Button } from '$lib/components/ui/button/index.js'
-  import {
-    createSvelteTable,
-    FlexRender,
-    renderComponent
-  } from '$lib/components/ui/data-table/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
   import * as Table from '$lib/components/ui/table/index.js'
   import {
@@ -29,12 +47,11 @@
   } from '@lucide/svelte'
   import {
     type ColumnDef,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
+    createTable,
+    FlexRender,
+    renderComponent,
     type SortingState
-  } from '@tanstack/table-core'
+  } from '@tanstack/svelte-table'
   import { getCoreData } from '$lib/core-data/core-data.remote'
   import CoreDataForm from './core-data-form.svelte'
   import CoreDataIconCell from './core-data-icon-cell.svelte'
@@ -124,7 +141,7 @@
     return format(field, value, optionsByField.get(field.name))
   }
 
-  const columns: ColumnDef<CoreDataRow>[] = $derived([
+  const columns: ColumnDef<typeof features, CoreDataRow>[] = $derived([
     ...(entity.displayColumn
       ? [{ id: '_display', header: entity.displayColumn, accessorFn: entity.display }]
       : []),
@@ -146,7 +163,8 @@
   let pagination = $state({ pageIndex: 0, pageSize: 25 })
   let globalFilter = $state('')
 
-  const table = createSvelteTable<CoreDataRow>({
+  const table = createTable({
+    features,
     get data() {
       return rows
     },
@@ -154,10 +172,6 @@
       return columns
     },
     getRowId: (row) => row.id,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     getColumnCanGlobalFilter: () => true,
     globalFilterFn: (row, columnId, query) => {
       const field = entity.fields.find((field) => field.name === columnId)
@@ -274,10 +288,7 @@
                   class="hover:text-foreground flex items-center gap-1"
                   onclick={header.column.getToggleSortingHandler()}
                 >
-                  <FlexRender
-                    content={header.column.columnDef.header}
-                    context={header.getContext()}
-                  />
+                  <FlexRender {header} />
                   {#if sorted === 'asc'}
                     <ArrowUp class="size-3.5" />
                   {:else if sorted === 'desc'}
@@ -295,9 +306,9 @@
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row class="hover:bg-transparent">
-            {#each row.getVisibleCells() as cell (cell.id)}
+            {#each row.getAllCells() as cell (cell.id)}
               <Table.Cell>
-                <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                <FlexRender {cell} />
               </Table.Cell>
             {/each}
             <Table.Cell class="bg-background sticky right-0">

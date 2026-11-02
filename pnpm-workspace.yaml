@@ -1,0 +1,2 @@
+patchedDependencies:
+  '@tanstack/svelte-table@9.3.1': patches/@tanstack__svelte-table@9.3.1.patch

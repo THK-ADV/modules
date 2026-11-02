@@ -5,15 +5,14 @@
   import { ModulePreviewPlaceholder } from '$lib/components/module-detail'
   import SuccessMessage from '$lib/components/success-message.svelte'
   import { Button } from '$lib/components/ui/button'
-  import { renderComponent } from '$lib/components/ui/data-table/index.js'
   import * as Empty from '$lib/components/ui/empty/index.js'
   import type { ModuleDraft } from '$lib/types/module-draft'
   import { BookOpen, Plus } from '@lucide/svelte'
-  import type { ColumnDef } from '@tanstack/table-core'
+  import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import type { PageProps } from './$types'
   import ModuleDraftStatusCell from './(components)/module-draft-status-cell.svelte'
   import ModuleDraftTableActions from './(components)/module-draft-table-actions.svelte'
-  import ModuleDraftTable from './(components)/module-draft-table.svelte'
+  import ModuleDraftTable, { features } from './(components)/module-draft-table.svelte'
   import ModuleDraftTitleCell from './(components)/module-draft-title-cell.svelte'
   import SemesterCycleProgress from './(components)/semester-cycle-progress.svelte'
 
@@ -29,7 +28,7 @@
     moduleDrafts.find(({ module }) => module.id === selectedModuleId) ?? null
   )
 
-  const columns: ColumnDef<ModuleDraft>[] = [
+  const columns: ColumnDef<typeof features, ModuleDraft>[] = [
     {
       accessorKey: 'title',
       header: 'Modulbezeichnung',

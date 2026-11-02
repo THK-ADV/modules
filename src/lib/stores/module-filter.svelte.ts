@@ -5,7 +5,7 @@ import type { Identity, Status } from '$lib/types/core'
 import type { FilterData } from '$lib/types/filter-data'
 import type { ModuleView } from '$lib/types/module'
 import { getFullPOId, type StudyProgram } from '$lib/types/study-program'
-import type { PaginationState } from '@tanstack/table-core'
+import type { PaginationState } from '@tanstack/svelte-table'
 import type { ModuleFilterShareState } from '$lib/settings/module-filter-share-url'
 import {
   clearItemFromLocalStorage,

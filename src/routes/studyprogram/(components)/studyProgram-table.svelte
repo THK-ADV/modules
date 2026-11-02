@@ -1,25 +1,30 @@
+<script lang="ts" module>
+  import { tableFeatures } from '@tanstack/svelte-table'
+
+  export const features = tableFeatures({})
+</script>
+
 <script lang="ts">
-  import { createSvelteTable, FlexRender } from '$lib/components/ui/data-table/index.js'
   import * as Table from '$lib/components/ui/table/index.js'
-  import { type ColumnDef, getCoreRowModel } from '@tanstack/table-core'
+  import { type ColumnDef, createTable, FlexRender } from '@tanstack/svelte-table'
   import type { StudyProgramManagerInfo } from '$lib/schemas/study-program-artifacts'
 
   type DataTableProps = {
-    columns: ColumnDef<StudyProgramManagerInfo>[]
+    columns: ColumnDef<typeof features, StudyProgramManagerInfo>[]
     data: StudyProgramManagerInfo[]
   }
 
   let { data, columns }: DataTableProps = $props()
 
-  const table = createSvelteTable({
+  const table = createTable({
+    features,
     // data
     get data() {
       return data
     },
     get columns() {
       return columns
-    },
-    getCoreRowModel: getCoreRowModel()
+    }
   })
 </script>
 
@@ -32,10 +37,7 @@
             {#each headerGroup.headers as header (header.id)}
               <Table.Head>
                 {#if !header.isPlaceholder}
-                  <FlexRender
-                    content={header.column.columnDef.header}
-                    context={header.getContext()}
-                  />
+                  <FlexRender {header} />
                 {/if}
               </Table.Head>
             {/each}
@@ -44,10 +46,10 @@
       </Table.Header>
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
-          <Table.Row data-state={row.getIsSelected() && 'selected'}>
-            {#each row.getVisibleCells() as cell (cell.id)}
+          <Table.Row>
+            {#each row.getAllCells() as cell (cell.id)}
               <Table.Cell>
-                <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                <FlexRender {cell} />
               </Table.Cell>
             {/each}
           </Table.Row>

@@ -9,13 +9,14 @@
   import { myModuleFilter } from '$lib/stores/my-module-filter.svelte'
   import type { ModuleDraft } from '$lib/types/module-draft'
   import { ChevronDown, Funnel, Search, X } from '@lucide/svelte'
-  import type { Table } from '@tanstack/table-core'
+  import type { Table } from '@tanstack/svelte-table'
+  import type { features } from './module-draft-table.svelte'
   import type { Selection } from './types'
 
   let {
     table,
     hasAdditionalModules
-  }: { table: Table<ModuleDraft>; hasAdditionalModules: boolean } = $props()
+  }: { table: Table<typeof features, ModuleDraft>; hasAdditionalModules: boolean } = $props()
 
   let showReset = $derived.by(() => {
     const { searchString } = myModuleFilter

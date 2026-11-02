@@ -13,20 +13,19 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
   import ErrorMessage from '$lib/components/error-message.svelte'
-  import { renderComponent } from '$lib/components/ui/data-table/index.js'
   import LoadingOverlay from '$lib/components/ui/loading-overlay/loading-overlay.svelte'
   import * as Tabs from '$lib/components/ui/tabs/index.js'
   import { previewExamList, previewExamLoad } from '$lib/preview-action'
   import type { StudyProgram } from '$lib/types/study-program'
   import { FlaskConical } from '@lucide/svelte'
-  import type { ColumnDef } from '@tanstack/table-core'
+  import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import type { PageProps } from './$types'
   import ExamListReleaseDialog from './(components)/exam-list-release-dialog.svelte'
   import ExamListTableActions from './(components)/exam-list-table-actions.svelte'
   import ExamLoadTableActions from './(components)/exam-load-table-actions.svelte'
   import ModuleCatalogTableActions from './(components)/module-catalog-table-actions.svelte'
   import StudyProgramTableStatus from './(components)/studyProgram-table-status.svelte'
-  import StudyProgramTable from './(components)/studyProgram-table.svelte'
+  import StudyProgramTable, { features } from './(components)/studyProgram-table.svelte'
   import type {
     PublishedDocument,
     StudyProgramManagerInfo
@@ -46,8 +45,8 @@
     document.cookie = `${SELECTED_TAB_COOKIE_NAME}=${value}; path=/; max-age=${SELECTED_TAB_COOKIE_MAX_AGE}`
   }
 
-  const columns: ColumnDef<StudyProgramManagerInfo>[] = $derived.by(() => {
-    let cols: ColumnDef<StudyProgramManagerInfo>[] = [
+  const columns: ColumnDef<typeof features, StudyProgramManagerInfo>[] = $derived.by(() => {
+    let cols: ColumnDef<typeof features, StudyProgramManagerInfo>[] = [
       {
         accessorKey: 'title',
         header: 'Studiengang',

@@ -1,5 +1,23 @@
+<script lang="ts" module>
+  import {
+    columnFilteringFeature,
+    createFilteredRowModel,
+    createSortedRowModel,
+    globalFilteringFeature,
+    rowSortingFeature,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  const features = tableFeatures({
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowSortingFeature,
+    filteredRowModel: createFilteredRowModel(),
+    sortedRowModel: createSortedRowModel()
+  })
+</script>
+
 <script lang="ts">
-  import { createSvelteTable, FlexRender } from '$lib/components/ui/data-table/index.js'
   import * as Table from '$lib/components/ui/table/index.js'
   import type { PublishedDocument } from '$lib/schemas/study-program-artifacts'
   import { fmtDate, fmtSemester, fmtStudyProgramWithoutPO } from '$lib/formats'
@@ -10,10 +28,9 @@
   import {
     type ColumnDef,
     type SortingState,
-    getCoreRowModel,
-    getSortedRowModel,
-    getFilteredRowModel
-  } from '@tanstack/table-core'
+    createTable,
+    FlexRender
+  } from '@tanstack/svelte-table'
 
   type DataTableProps = {
     data: PublishedDocument[]
@@ -22,11 +39,11 @@
 
   let { data, fileBasePath }: DataTableProps = $props()
 
-  const columns: ColumnDef<PublishedDocument>[] = [
+  const columns: ColumnDef<typeof features, PublishedDocument>[] = [
     {
       id: 'title',
       accessorFn: (document) => fmtStudyProgramWithoutPO(document.studyProgram),
-      sortingFn: (a, b) =>
+      sortFn: (a, b) =>
         fmtStudyProgramWithoutPO(a.original.studyProgram).localeCompare(
           fmtStudyProgramWithoutPO(b.original.studyProgram),
           'de'
@@ -81,16 +98,14 @@
     }
   }
 
-  const table = createSvelteTable({
+  const table = createTable({
+    features,
     get data() {
       return data
     },
     get columns() {
       return columns
     },
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onSortingChange: (updater) => {
       sorting = typeof updater === 'function' ? updater(sorting) : updater
     },
@@ -188,7 +203,7 @@
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row>
-            {#each row.getVisibleCells() as cell (cell.id)}
+            {#each row.getAllCells() as cell (cell.id)}
               <Table.Cell>
                 {#if cell.column.id === 'download'}
                   <Button
@@ -202,7 +217,7 @@
                     <Download class="size-4" />Öffnen
                   </Button>
                 {:else}
-                  <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                  <FlexRender {cell} />
                 {/if}
               </Table.Cell>
             {/each}

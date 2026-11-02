@@ -39,7 +39,7 @@
           {disabled}
           class={cn(
             buttonVariants({ variant: 'outline' }),
-            'h-10 w-full justify-start text-left font-normal aria-invalid:border-destructive',
+            'aria-invalid:border-destructive h-10 w-full justify-start text-left font-normal',
             !value && 'text-muted-foreground'
           )}
         >

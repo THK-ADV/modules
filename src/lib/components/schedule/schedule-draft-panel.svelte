@@ -111,9 +111,9 @@
           </div>
         </button>
       {:else}
-        <Empty.Root class="min-h-[220px] border border-border/70 bg-background/80 py-6">
+        <Empty.Root class="border-border/70 bg-background/80 min-h-[220px] border py-6">
           <Empty.Header class="gap-2">
-            <Empty.Media variant="icon" class="size-12 rounded-xl bg-muted text-muted-foreground">
+            <Empty.Media variant="icon" class="bg-muted text-muted-foreground size-12 rounded-xl">
               <FileText class="size-6" />
             </Empty.Media>
             <Empty.Title class="text-base font-semibold">Keine Entwürfe vorhanden</Empty.Title>

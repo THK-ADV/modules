@@ -498,7 +498,7 @@
               <RadioGroup.Item id="create-schedule" value="schedule" class="peer sr-only" />
               <Label
                 for="create-schedule"
-                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
               >
                 Stundenplan
               </Label>
@@ -507,7 +507,7 @@
               <RadioGroup.Item id="create-booking" value="booking" class="peer sr-only" />
               <Label
                 for="create-booking"
-                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
               >
                 Einzelbuchung
               </Label>

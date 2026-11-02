@@ -5,7 +5,7 @@
   export interface Action {
     key: ActionKey
     label: string
-    Icon: Component<IconProps, object, ''>
+    Icon: LucideIcon
     onclick: () => void
     variant: ButtonVariant
     className: string
@@ -16,8 +16,7 @@
   import Button, { type ButtonVariant } from '$lib/components/ui/button/button.svelte'
   import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index'
   import { cn } from '$lib/utils'
-  import { Ellipsis, type IconProps } from '@lucide/svelte'
-  import type { Component } from 'svelte'
+  import { Ellipsis, type LucideIcon } from '@lucide/svelte'
 
   let { actions }: { actions: Action[] } = $props()
 </script>

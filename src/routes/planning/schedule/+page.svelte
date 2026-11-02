@@ -25,7 +25,7 @@
   import type { Semester } from '#lib/schemas/semester.js'
   import { fmtSemester } from '#lib/formats.js'
   import { resolve } from '$app/paths'
-  import { goto, invalidateAll } from '$app/navigation'
+  import { goto, refreshAll } from '$app/navigation'
   import {
     createSchedulePlanDraft,
     deleteSchedulePlanDraft,
@@ -80,7 +80,7 @@
       }
 
       confirmationDialogOpen = false
-      await invalidateAll()
+      await refreshAll()
     } catch (err) {
       confirmationDialogOpen = false
       errorMessage = getErrorMessage(err)

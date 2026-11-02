@@ -87,7 +87,7 @@ export const load: PageServerLoad = async ({ fetch, parent }) => {
   if (!res.ok) {
     const err = await res.json()
     const message = `Module konnten nicht geladen werden: ${err.message}`
-    throw error(res.status, { message })
+    throw error(res.status, message)
   }
 
   const parsed: ParsedModuleDrafts = await res.json()

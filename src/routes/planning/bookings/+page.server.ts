@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {
   }
 
   if (!userInfo?.hasScheduleBookingPrivileges) {
-    throw error(403, { message: 'Keine Berechtigung für Einzelbuchungen' })
+    throw error(403, 'Keine Berechtigung für Einzelbuchungen')
   }
 
   const [holidays, semesterEntries, bookingData] = await Promise.all([

@@ -45,7 +45,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
   if (approvalsRes.status === 'rejected') {
     const err = await approvalsRes.reason.json()
     const message = `Änderungsfreigaben konnten nicht geladen werden: ${err.message}`
-    throw error(500, { message })
+    throw error(500, message)
   }
 
   let moduleReviewKeys: ModuleReviewKey[] = []

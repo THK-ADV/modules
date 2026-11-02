@@ -61,7 +61,7 @@ async function getJwks(fetch: typeof globalThis.fetch) {
   if (jwksCache && Date.now() - jwksCache.fetchedAtMs < ttlMs) return jwksCache.jwks
 
   const res = await fetch(jwksEndpoint)
-  if (!res.ok) throw error(res.status, { message: 'Failed to fetch JWKS' })
+  if (!res.ok) throw error(res.status, 'Failed to fetch JWKS')
   const jwks = await res.json()
   jwksCache = { fetchedAtMs: Date.now(), jwks }
   return jwks
@@ -178,7 +178,7 @@ async function refreshAccessToken(
   if (!res.ok) {
     const errorText = await res.text()
     const message = `Failed to refresh token: ${errorText}`
-    throw error(res.status, { message })
+    throw error(res.status, message)
   }
 
   const json = await res.json()
@@ -365,7 +365,7 @@ export async function exchangeToken(
 ): Promise<void> {
   const codeVerifier = cookies.get(PkceVerifierKey)
   if (!codeVerifier) {
-    throw error(400, { message: 'Missing PKCE verifier for login attempt' })
+    throw error(400, 'Missing PKCE verifier for login attempt')
   }
 
   const endpoint = `${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token`
@@ -391,9 +391,7 @@ export async function exchangeToken(
 
   if (!response.ok) {
     const errorText = await response.text()
-    throw error(response.status, {
-      message: `Failed to exchange authorization code: ${errorText}`
-    })
+    throw error(response.status, `Failed to exchange authorization code: ${errorText}`)
   }
 
   const json = await response.json()

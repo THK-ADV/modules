@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { goto, invalidateAll } from '$app/navigation'
+  import { goto, refreshAll } from '$app/navigation'
   import { page } from '$app/state'
   import Button, { type ButtonVariant } from '#lib/components/ui/button/button.svelte'
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
@@ -88,7 +88,7 @@
       }
 
       // refresh the page data
-      await invalidateAll()
+      await refreshAll()
       onActionComplete()
     } catch (error) {
       console.error(`${action} failed:`, error)

@@ -1,6 +1,6 @@
 import { moduleDraftActionRequestSchema } from '#lib/schemas/module-actions.js'
 import { parseRequestJson } from '#lib/server/request.js'
-import { error, json } from '@sveltejs/kit'
+import { error } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'
 
 async function deleteModuleDraft(moduleId: string, fetch: typeof globalThis.fetch) {
@@ -10,14 +10,14 @@ async function deleteModuleDraft(moduleId: string, fetch: typeof globalThis.fetc
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
-    throw error(response.status, {
-      message:
-        errorData.message ||
+    throw error(
+      response.status,
+      errorData.message ||
         `Fehler beim Löschen des Module Drafts: ${response.status} ${response.statusText}`
-    })
+    )
   }
 
-  return json({ success: true })
+  return Response.json({ success: true })
 }
 
 async function createReview(
@@ -31,16 +31,16 @@ async function createReview(
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
-    throw error(response.status, {
-      message:
-        errorData.message ||
+    throw error(
+      response.status,
+      errorData.message ||
         (needsApproval
           ? `Fehler bei der Anfrage des Reviews: ${response.status} ${response.statusText}`
           : `Fehler beim Übernehmen der Änderungen: ${response.status} ${response.statusText}`)
-    })
+    )
   }
 
-  return json({ success: true })
+  return Response.json({ success: true })
 }
 
 async function createFastForwardReview(moduleId: string, fetch: typeof globalThis.fetch) {
@@ -50,14 +50,14 @@ async function createFastForwardReview(moduleId: string, fetch: typeof globalThi
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
-    throw error(response.status, {
-      message:
-        errorData.message ||
+    throw error(
+      response.status,
+      errorData.message ||
         `Fehler beim Überspringen des Reviews: ${response.status} ${response.statusText}`
-    })
+    )
   }
 
-  return json({ success: true })
+  return Response.json({ success: true })
 }
 
 async function cancelReview(moduleId: string, fetch: typeof globalThis.fetch) {
@@ -67,14 +67,14 @@ async function cancelReview(moduleId: string, fetch: typeof globalThis.fetch) {
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}))
-    throw error(response.status, {
-      message:
-        errorData.message ||
+    throw error(
+      response.status,
+      errorData.message ||
         `Fehler beim Zurückziehen des Reviews: ${response.status} ${response.statusText}`
-    })
+    )
   }
 
-  return json({ success: true })
+  return Response.json({ success: true })
 }
 
 export const POST: RequestHandler = async ({ params, request, fetch }) => {

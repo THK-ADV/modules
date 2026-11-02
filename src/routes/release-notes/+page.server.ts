@@ -10,7 +10,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 
   if (!response.ok) {
     const err = await response.json()
-    throw error(response.status, { message: `GitHub API error: ${err.message}` })
+    throw error(response.status, `GitHub API error: ${err.message}`)
   }
 
   const releases: GitHubRelease[] = await response.json()

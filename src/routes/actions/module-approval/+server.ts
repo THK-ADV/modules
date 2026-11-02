@@ -1,6 +1,6 @@
 import { moduleReviewActionRequestSchema } from '#lib/schemas/module-actions.js'
 import { parseRequestJson } from '#lib/server/request.js'
-import { error, json, text, type RequestHandler } from '@sveltejs/kit'
+import { error, type RequestHandler } from '@sveltejs/kit'
 
 export const PUT: RequestHandler = async ({ request, fetch }) => {
   const { action, comment, reviews } = await parseRequestJson(
@@ -23,26 +23,24 @@ export const PUT: RequestHandler = async ({ request, fetch }) => {
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({ message: 'Modul-Review fehlgeschlagen' }))
-    return error(400, {
-      message: err.message || `Modul-Review fehlgeschlagen`
-    })
+    return error(400, err.message || `Modul-Review fehlgeschlagen`)
   }
 
-  return json({ success: true })
+  return Response.json({ success: true })
 }
 
 // fetch the GitLab URL for the given module ID
 export const GET: RequestHandler = async ({ fetch, url }) => {
   const moduleId = url.searchParams.get('moduleId')
   if (!moduleId) {
-    return error(400, { message: 'Modul-ID ist erforderlich' })
+    return error(400, 'Modul-ID ist erforderlich')
   }
   const res = await fetch(`/auth-api/moduleDrafts/${encodeURIComponent(moduleId)}/mrurl`)
   if (!res.ok) {
     const err = await res.json().catch(() => ({ message: 'Fehler beim Abrufen der GitLab URL' }))
-    return error(400, { message: err.message })
+    return error(400, err.message)
   }
   // remove quotes from URL
   const gitLabUrl = (await res.text()).slice(1, -1)
-  return text(gitLabUrl)
+  return new Response(gitLabUrl)
 }

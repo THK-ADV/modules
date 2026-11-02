@@ -7,7 +7,7 @@ export const load: PageServerLoad = async ({ fetch, parent }) => {
   const { userInfo } = await parent()
 
   if (!userInfo?.hasSchedulePlanningViewPrivileges) {
-    throw error(403, { message: 'Keine Berechtigung für die Stundenplanung' })
+    throw error(403, 'Keine Berechtigung für die Stundenplanung')
   }
 
   const [semesters, allDrafts] = await Promise.all([

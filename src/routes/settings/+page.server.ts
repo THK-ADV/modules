@@ -20,5 +20,5 @@ export const load: PageServerLoad = async ({ fetch }) => {
   const err = await res
     .json()
     .catch(() => ({ message: 'Fehler beim Laden der Benutzer-Einstellungen' }))
-  throw error(res.status, { message: err.message })
+  throw error(res.status, err.message)
 }

@@ -46,7 +46,7 @@ export const load: PageLoad = async ({ fetch, url }) => {
     fetch('/api/git/latestModuleUpdate')
   ])
   if (moduleRes.status === 'rejected') {
-    throw error(500, { message: `Module konnten nicht geladen werden: ${moduleRes.reason}` })
+    throw error(500, `Module konnten nicht geladen werden: ${moduleRes.reason}`)
   }
 
   const json: ModuleViewJson[] = await moduleRes.value.json()

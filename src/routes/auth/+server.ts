@@ -12,13 +12,13 @@ export const GET: RequestHandler = async ({ url, cookies, fetch }) => {
   const state = url.searchParams.get('state')
 
   if (!code) {
-    throw error(400, { message: 'Authorization code missing' })
+    throw error(400, 'Authorization code missing')
   }
 
   const expectedState = getExpectedAuthState(cookies)
   if (!state || !expectedState || state !== expectedState) {
     deleteAuthAttemptCookies(cookies)
-    throw error(400, { message: `Invalid login state (${authStateCookieName})` })
+    throw error(400, `Invalid login state (${authStateCookieName})`)
   }
 
   const rawRedirectTo = url.searchParams.get('redirectTo')

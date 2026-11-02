@@ -8,9 +8,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 
   if (!res.ok) {
     const err = await res.json()
-    throw error(res.status, {
-      message: `Prüfungslisten konnten nicht geladen werden: ${err.message}`
-    })
+    throw error(res.status, `Prüfungslisten konnten nicht geladen werden: ${err.message}`)
   }
 
   const examLists: PublishedDocument[] = await res.json()

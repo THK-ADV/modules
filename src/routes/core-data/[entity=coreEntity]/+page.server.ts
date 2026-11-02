@@ -6,7 +6,7 @@ export const load: PageServerLoad = async ({ params, parent }) => {
   const { userInfo } = await parent()
 
   if (!userInfo?.hasCoreDataEditPrivileges) {
-    throw error(403, { message: 'Keine Berechtigung für die Stammdatenpflege' })
+    throw error(403, 'Keine Berechtigung für die Stammdatenpflege')
   }
 
   const entity = getCoreDataEntity(params.entity)!

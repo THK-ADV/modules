@@ -125,13 +125,13 @@ export const load: LayoutServerLoad = async ({ fetch, params, cookies, url }) =>
   if (!moduleDraftStateRes.ok) {
     const err = await moduleDraftStateRes.json()
     const message = `Das Modul kann nicht bearbeitet werden: ${err.message}`
-    throw error(moduleDraftStateRes.status, { message })
+    throw error(moduleDraftStateRes.status, message)
   }
 
   const state: { id: ModuleDraftState } = await moduleDraftStateRes.json()
 
   if (!isReview && !canEdit(state.id)) {
-    throw error(403, { message: 'Das Modul kann nicht bearbeitet werden.' })
+    throw error(403, 'Das Modul kann nicht bearbeitet werden.')
   }
 
   const [
@@ -153,25 +153,25 @@ export const load: LayoutServerLoad = async ({ fetch, params, cookies, url }) =>
   if (moduleRes.status === 'rejected') {
     const err = moduleRes.reason
     const message = `Modul konnte nicht geladen werden: ${err}`
-    throw error(500, { message })
+    throw error(500, message)
   }
 
   if (!moduleRes.value.ok) {
     const err = await moduleRes.value.json()
     const message = `Modul konnte nicht geladen werden: ${err.message}`
-    throw error(moduleRes.value.status, { message })
+    throw error(moduleRes.value.status, message)
   }
 
   if (permittedAssessmentMethodsRes.status === 'rejected') {
     const err = permittedAssessmentMethodsRes.reason
     const message = `Prüfungsformen konnten nicht geladen werden: ${err}`
-    throw error(500, { message })
+    throw error(500, message)
   }
 
   if (!permittedAssessmentMethodsRes.value.ok) {
     const err = await permittedAssessmentMethodsRes.value.json()
     const message = `Prüfungsformen konnten nicht geladen werden: ${err.message}`
-    throw error(permittedAssessmentMethodsRes.value.status, { message })
+    throw error(permittedAssessmentMethodsRes.value.status, message)
   }
 
   const module: ModuleProtocol = await moduleRes.value.json()

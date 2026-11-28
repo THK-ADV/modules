@@ -1,13 +1,19 @@
 <script lang="ts">
-  import * as Command from '$lib/components/ui/command'
+  import { Button } from '$lib/components/ui/button'
 
-  /** Last item of a paged option list; reachable with the arrow keys like the options. */
   let { hidden, onSelect }: { hidden: number; onSelect: () => void } = $props()
 </script>
 
 {#if hidden > 0}
-  <Command.Separator />
-  <Command.Item value="show-more" class="text-muted-foreground justify-center" {onSelect}>
-    Weitere anzeigen ({hidden})
-  </Command.Item>
+  <div class="border-t p-2">
+    <Button
+      variant="ghost"
+      size="sm"
+      class="w-full"
+      onkeydown={(event) => event.stopPropagation()}
+      onclick={onSelect}
+    >
+      Weitere anzeigen ({hidden})
+    </Button>
+  </div>
 {/if}

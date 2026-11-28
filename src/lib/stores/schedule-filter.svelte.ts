@@ -58,6 +58,30 @@ export function createScheduleFilter(prefix: FilterType) {
   let selectedRooms: string[] = $state([])
   let selectedModuleTypes: string[] = $state([])
 
+  // Fields an active filter needs but a source lacks, phrased to follow "<Quelle> haben …".
+  // Campus and faculty events have none of the teaching fields; exams have no course type or module management.
+  const eventsMissing = $derived(
+    [
+      selectedTeachingUnits.length > 0 && 'keine Lehreinheit',
+      selectedSemesters.length > 0 && 'kein Fachsemester',
+      selectedStudyPrograms.length > 0 && 'keinen Studiengang',
+      selectedModules.length > 0 && 'kein Modul',
+      selectedModuleTypes.length > 0 && 'keine Modulart',
+      selectedCourseTypes.length > 0 && 'keine Kursart',
+      showModuleManagementFilter &&
+        selectedModuleManagers.length > 0 &&
+        'keine Modulverantwortlichen'
+    ].filter((field) => field !== false)
+  )
+  const examsMissing = $derived(
+    [
+      selectedCourseTypes.length > 0 && 'keine Kursart',
+      showModuleManagementFilter &&
+        selectedModuleManagers.length > 0 &&
+        'keine Modulverantwortlichen'
+    ].filter((field) => field !== false)
+  )
+
   // A shared link shows its filters without overwriting the viewer's own in local storage.
   let shared = $state(false)
 
@@ -329,24 +353,19 @@ export function createScheduleFilter(prefix: FilterType) {
     get studyProgramsWithSpecialization() {
       return studyProgramsWithSpecialization
     },
-    /** Campus and faculty events have none of the teaching fields, so those filters hide them. */
-    get eventsFilterable() {
-      return (
-        selectedTeachingUnits.length === 0 &&
-        selectedCourseTypes.length === 0 &&
-        selectedModules.length === 0 &&
-        selectedStudyPrograms.length === 0 &&
-        selectedSemesters.length === 0 &&
-        selectedModuleTypes.length === 0 &&
-        (!showModuleManagementFilter || selectedModuleManagers.length === 0)
-      )
+    /** Fields that active filters need but campus and faculty events lack. */
+    get eventsMissing() {
+      return eventsMissing
     },
-    /** Exams have no course type or module management, so those filters hide them. */
+    get eventsFilterable() {
+      return eventsMissing.length === 0
+    },
+    /** Fields that active filters need but exams lack. */
+    get examsMissing() {
+      return examsMissing
+    },
     get examsFilterable() {
-      return (
-        selectedCourseTypes.length === 0 &&
-        (!showModuleManagementFilter || selectedModuleManagers.length === 0)
-      )
+      return examsMissing.length === 0
     },
     // Share
     get shared() {

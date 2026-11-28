@@ -85,12 +85,10 @@
       .join('\n')
   }
 
-  let listEl = $state<HTMLElement>()
-
   // Offers dragged into the calendar show a one-hour appointment at the hovered slot.
-  $effect(() => {
-    if (!canEdit || !listEl) return
-    const draggable = new Draggable(listEl, {
+  function draggableOffers(list: HTMLElement) {
+    if (!canEdit) return
+    const draggable = new Draggable(list, {
       itemSelector: '[data-offer-key]',
       minDistance: 5,
       eventData: (el) => {
@@ -104,7 +102,7 @@
       }
     })
     return () => draggable.destroy()
-  })
+  }
 </script>
 
 <section aria-labelledby="exam-pool-title" class="flex min-h-0 flex-1 flex-col">
@@ -129,7 +127,7 @@
   </div>
 
   {#if groups.length}
-    <ul bind:this={listEl} class="min-h-0 flex-1 divide-y overflow-y-auto">
+    <ul {@attach draggableOffers} class="min-h-0 flex-1 divide-y overflow-y-auto">
       {#each search.page(groups) as group (group[0].exam)}
         <li class="px-4 py-3">
           <p class="text-sm font-medium wrap-anywhere">

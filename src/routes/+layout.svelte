@@ -26,8 +26,10 @@
 <Sidebar.Provider open={data.sidebarOpen} onOpenChange={sideBarOpenChange}>
   <AppSidebar user={data.user} {userInfo} />
   <Sidebar.Inset class="min-w-0">
+    <!-- A sibling selector instead of shadcn's `:has()` on the sidebar wrapper, which made the
+      browser restyle the whole page on every DOM change. -->
     <header
-      class="flex h-14 shrink-0 items-center gap-2 transition-[width,height] ease-linear md:h-16 group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+      class="flex h-14 shrink-0 items-center gap-2 transition-[width,height] ease-linear md:h-16 [.peer[data-collapsible=icon]~*_&]:h-12"
     >
       <div class="flex items-center gap-2 px-3 md:px-4">
         <Sidebar.Trigger class="-ml-1 size-10 [&>svg]:size-5 md:size-7 md:[&>svg]:size-4" />

@@ -4,6 +4,7 @@
   import { Badge } from '$lib/components/ui/badge/index.js'
   import { Button } from '$lib/components/ui/button/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
+  import { PagedSearch } from '$lib/components/paged-search.svelte'
   import type { ExamOffer } from '$lib/schemas/exam-planning'
   import { fmtDate } from '$lib/formats'
   import type { StudyProgram } from '$lib/schemas/study-program'
@@ -27,20 +28,21 @@
     onCreate: (offer: ExamOffer) => void
   } = $props()
 
-  let search = $state('')
+  const search = new PagedSearch()
 
   /** Offers matching the search, grouped by exam in the server's order. */
-  const groups = $derived.by(() => {
-    const query = search.trim().toLocaleLowerCase('de')
-    const visible = offers.filter(
-      (o) =>
-        !query ||
-        `${o.examName} ${o.firstExaminers.map((e) => e.label).join(' ')} ${o.modules.map((m) => `${m.title} ${m.abbrev}`).join(' ')}`
-          .toLocaleLowerCase('de')
-          .includes(query)
-    )
-    return [...Map.groupBy(visible, (o) => o.exam).values()]
-  })
+  const groups = $derived([
+    ...Map.groupBy(
+      offers.filter((o) =>
+        search.matches(
+          o.examName,
+          ...o.firstExaminers.map((e) => e.label),
+          ...o.modules.flatMap((m) => [m.title, m.abbrev])
+        )
+      ),
+      (o) => o.exam
+    ).values()
+  ])
 
   /** Distinct first examiners of the offers of one exam. */
   const examiners = (group: ExamOffer[]) =>
@@ -120,7 +122,7 @@
         type="search"
         placeholder="Prüfung, Prüfende oder Modul suchen …"
         class="h-9 pl-9"
-        bind:value={search}
+        bind:value={search.text}
         aria-label="Prüfungen durchsuchen"
       />
     </div>
@@ -128,7 +130,7 @@
 
   {#if groups.length}
     <ul bind:this={listEl} class="min-h-0 flex-1 divide-y overflow-y-auto">
-      {#each groups as group (group[0].exam)}
+      {#each search.page(groups) as group (group[0].exam)}
         <li class="px-4 py-3">
           <p class="text-sm font-medium wrap-anywhere">
             {group[0].examName}
@@ -179,6 +181,13 @@
           </ul>
         </li>
       {/each}
+      {#if groups.length > search.limit}
+        <li class="p-2">
+          <Button variant="ghost" size="sm" class="w-full" onclick={() => search.showMore()}>
+            Weitere anzeigen ({groups.length - search.limit})
+          </Button>
+        </li>
+      {/if}
     </ul>
   {:else}
     <div class="text-muted-foreground p-6 text-center text-sm">

@@ -6,6 +6,8 @@
   import * as Form from '$lib/components/ui/form/index.js'
   import * as Popover from '$lib/components/ui/popover/index.js'
   import { cn } from '$lib/utils.js'
+  import { PagedSearch } from '$lib/components/paged-search.svelte'
+  import CommandShowMore from '$lib/components/command-show-more.svelte'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
 
   interface Props {
@@ -21,7 +23,7 @@
   let { form, name, label, description, options, value = $bindable(), disabled }: Props = $props()
 
   let open = $state(false)
-  let search = $state('')
+  const query = new PagedSearch()
 
   const sortedOptions = $derived.by(() => {
     const selected = new Set(value)
@@ -30,10 +32,11 @@
       ...options.filter((option) => !selected.has(option.id))
     ]
   })
+  const matches = $derived(sortedOptions.filter((o) => query.matches(o.label, ...o.searchKeywords)))
 
   function toggle(id: string) {
     value = value.includes(id) ? value.filter((entry) => entry !== id) : [...value, id]
-    search = ''
+    query.text = ''
     form.validate(name)
   }
 
@@ -44,7 +47,7 @@
 </script>
 
 <Form.Field {form} {name}>
-  <Popover.Root bind:open onOpenChange={() => (search = '')}>
+  <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
     <Form.Control>
       {#snippet children({ props })}
         <Form.Label>{label}</Form.Label>
@@ -72,19 +75,20 @@
       {/snippet}
     </Form.Control>
     <Popover.Content class="w-[var(--bits-popover-anchor-width)] p-0" align="start">
-      <Command.Root>
+      <Command.Root shouldFilter={false}>
         <Command.Input
-          bind:value={search}
+          bind:value={query.text}
           placeholder="Suchen…"
           class="h-8 border-0 shadow-none focus:ring-0"
         />
         <Command.List>
-          <Command.Empty>Keine Ergebnisse</Command.Empty>
+          {#if !matches.length}
+            <p class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</p>
+          {/if}
           <Command.Group>
-            {#each sortedOptions as option (option.id)}
+            {#each query.page(matches) as option (option.id)}
               <Command.Item
                 value={option.id}
-                keywords={[...option.searchKeywords]}
                 class="items-start gap-2 py-2 pr-1"
                 onSelect={() => toggle(option.id)}
               >
@@ -122,6 +126,10 @@
               </Command.Item>
             {/each}
           </Command.Group>
+          <CommandShowMore
+            hidden={matches.length - query.limit}
+            onSelect={() => query.showMore()}
+          />
         </Command.List>
       </Command.Root>
       {#if value.length > 0}

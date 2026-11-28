@@ -6,11 +6,9 @@
   import * as Popover from '$lib/components/ui/popover'
   import { cn } from '$lib/utils.js'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
+  import { PagedSearch } from '../paged-search.svelte'
+  import CommandShowMore from '../command-show-more.svelte'
   import type { ModuleFilterOption } from './types'
-
-  // Performance pattern for large Command lists: keep the mounted DOM bounded.
-  // Bits UI creates wrapper/state for every mounted item, so rendering all options is the hot path.
-  const MAX_RENDERED_OPTIONS = 80
 
   interface Props {
     form: any // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -39,62 +37,31 @@
   }: Props = $props()
 
   let open = $state(false)
-  let search = $state('')
+  const query = new PagedSearch()
 
   const selectedOption = $derived(options.find((option) => option.id === value))
 
-  // Search input is normalized once here; option.searchText is precomputed in the option model.
-  // This avoids rebuilding labels, badges, ECTS, and management strings on every keystroke.
-  const searchTerms = $derived(
-    search
-      .trim()
-      .toLocaleLowerCase('de-DE')
-      .split(/\s+/)
-      .filter((term) => term.length > 0)
+  // Own filtering replaces Command's internal scoring for this large list. The selection comes
+  // first, so it stays visible when the list pages.
+  const filteredOptions = $derived(
+    options
+      .filter((option) => query.matches(option.searchText))
+      .sort((a, b) => +(b.id === value) - +(a.id === value))
   )
-
-  // Own filtering replaces Command's internal scoring/sorting for this large list.
-  // Keep Command mounted only for keyboard navigation and item selection behavior.
-  const filteredOptions = $derived.by(() => {
-    if (searchTerms.length === 0) {
-      return options
-    }
-
-    return options.filter((option) => searchTerms.every((term) => option.searchText.includes(term)))
-  })
-
-  // Render only the first chunk. When no search is active, keep the current selection mounted
-  // so reopening the combobox still shows the selected row as checked.
-  const visibleOptions = $derived.by(() => {
-    const visible = filteredOptions.slice(0, MAX_RENDERED_OPTIONS)
-
-    if (
-      searchTerms.length > 0 ||
-      !selectedOption ||
-      visible.some((option) => option.id === selectedOption.id)
-    ) {
-      return visible
-    }
-
-    return [selectedOption, ...visible.slice(0, MAX_RENDERED_OPTIONS - 1)]
-  })
-
-  // The count communicates that the result set is intentionally capped, not incomplete.
-  const hiddenOptionCount = $derived(Math.max(filteredOptions.length - visibleOptions.length, 0))
 
   function onSelect(id: string) {
     if (disabled) return
 
     value = id
     form.validate(name)
-    search = ''
+    query.text = ''
     open = false
   }
 
   function handleOpenChange(nextOpen: boolean) {
     open = nextOpen
     if (!nextOpen) {
-      search = ''
+      query.text = ''
     }
   }
 </script>
@@ -157,16 +124,16 @@
         the amount of mounted items; Command still handles focus/selection semantics. -->
       <Command.Root shouldFilter={false}>
         <Command.Input
-          bind:value={search}
+          bind:value={query.text}
           placeholder="Modul suchen..."
           class="h-8 border-0 shadow-none focus:ring-0"
         />
         <Command.List class="max-h-[360px]">
-          {#if visibleOptions.length === 0}
+          {#if filteredOptions.length === 0}
             <div class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</div>
           {:else}
             <Command.Group>
-              {#each visibleOptions as option (option.id)}
+              {#each query.page(filteredOptions) as option (option.id)}
                 <Command.Item
                   value={option.id}
                   class="items-start gap-2 py-2 pr-2"
@@ -216,11 +183,10 @@
               {/each}
             </Command.Group>
 
-            {#if hiddenOptionCount > 0}
-              <div class="text-muted-foreground border-t px-3 py-2 text-xs">
-                {hiddenOptionCount} weitere Ergebnisse. Suche eingrenzen, um mehr zu sehen.
-              </div>
-            {/if}
+            <CommandShowMore
+              hidden={filteredOptions.length - query.limit}
+              onSelect={() => query.showMore()}
+            />
           {/if}
         </Command.List>
       </Command.Root>

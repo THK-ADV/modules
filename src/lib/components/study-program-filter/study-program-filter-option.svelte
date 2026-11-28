@@ -8,6 +8,8 @@
   import { cn } from '$lib/utils.js'
   import { fmtStudyProgramBadge } from '$lib/formats'
   import { Check, CirclePlus } from '@lucide/svelte'
+  import { PagedSearch } from '../paged-search.svelte'
+  import CommandShowMore from '../command-show-more.svelte'
 
   let {
     options,
@@ -25,6 +27,9 @@
     displayVariant?: StudyProgramFilterDisplayVariant
   } = $props()
 
+  let open = $state(false)
+  const query = new PagedSearch()
+
   let sortedOptions = $derived.by(() => {
     const selectedSet = new Set(filterValues)
     const selected: StudyProgramFilterOption[] = []
@@ -39,8 +44,8 @@
     return [...selected, ...unselected]
   })
 
-  let open = $state(false)
-  let search = $state('')
+  const matches = $derived(sortedOptions.filter((o) => query.matches(o.label, ...o.searchKeywords)))
+  const page = $derived(query.page(matches))
 
   function shortBadge(id: string): string {
     const opt = options.find((x) => x.id === id)
@@ -87,7 +92,7 @@
   }
 </script>
 
-<Popover.Root bind:open onOpenChange={() => (search = '')}>
+<Popover.Root bind:open onOpenChange={() => (query.text = '')}>
   <Popover.Trigger
     type="button"
     class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), triggerButtonClass)}
@@ -116,27 +121,28 @@
   </Popover.Trigger>
 
   <Popover.Content class="w-[min(100vw-1.5rem,400px)] p-0" align="start">
-    <Command.Root>
+    <Command.Root shouldFilter={false}>
       <Command.Input
-        bind:value={search}
+        bind:value={query.text}
         placeholder={title}
         class="h-8 border-0 shadow-none focus:ring-0"
       />
 
       <Command.List>
-        <Command.Empty>Keine Ergebnisse</Command.Empty>
+        {#if !matches.length}
+          <p class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</p>
+        {/if}
 
         <Command.Group>
-          {#each sortedOptions as option, i (option.id)}
+          {#each page as option, i (option.id)}
             {@const emphasizePoBadge =
-              displayVariant === 5 && isPoTheOnlyContrastToNeighbor(sortedOptions, i, option)}
+              displayVariant === 5 && isPoTheOnlyContrastToNeighbor(page, i, option)}
             <Command.Item
               value={option.id}
-              keywords={[...option.searchKeywords]}
               class={itemClass}
               onSelect={() => {
                 handleSelect(option.id)
-                search = ''
+                query.text = ''
               }}
             >
               <div
@@ -192,6 +198,7 @@
             </Command.Item>
           {/each}
         </Command.Group>
+        <CommandShowMore hidden={matches.length - query.limit} onSelect={() => query.showMore()} />
       </Command.List>
     </Command.Root>
     {#if filterValues.length > 0}

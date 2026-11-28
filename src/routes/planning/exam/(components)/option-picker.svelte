@@ -48,6 +48,8 @@
   import * as Popover from '$lib/components/ui/popover/index.js'
   import { Separator } from '$lib/components/ui/separator'
   import { cn } from '$lib/utils'
+  import { PagedSearch } from '$lib/components/paged-search.svelte'
+  import CommandShowMore from '$lib/components/command-show-more.svelte'
   import { Check, ChevronsUpDown, CirclePlus } from '@lucide/svelte'
 
   let {
@@ -81,8 +83,7 @@
   } = $props()
 
   let open = $state(false)
-  let search = $state('')
-  let limit = $state(80)
+  const search = new PagedSearch()
   const searchable = $derived(
     options.map((option) => ({
       option,
@@ -93,7 +94,7 @@
   )
   const query = $derived(
     parseSearch(
-      search,
+      search.text,
       options.some((o) => o.range)
     )
   )
@@ -106,16 +107,9 @@
         query.terms.every((term) => text.includes(term))
     )
   )
-  const visible = $derived(matches.slice(0, limit))
 </script>
 
-<Popover.Root
-  bind:open
-  onOpenChange={() => {
-    search = ''
-    limit = 80
-  }}
->
+<Popover.Root bind:open onOpenChange={() => (search.text = '')}>
   <Popover.Trigger>
     {#snippet child({ props })}
       <Button
@@ -158,8 +152,7 @@
   <Popover.Content class="w-80 p-0" align="start">
     <Command.Root shouldFilter={false}>
       <Command.Input
-        bind:value={search}
-        oninput={() => (limit = 80)}
+        bind:value={search.text}
         {placeholder}
         class="h-8 border-0 shadow-none focus:ring-0"
       />
@@ -168,12 +161,12 @@
           <p class="text-muted-foreground py-6 text-center text-sm">Keine Treffer</p>
         {/if}
         <Command.Group>
-          {#each visible as { option } (option.id)}
+          {#each search.page(matches) as { option } (option.id)}
             <Command.Item
               value={option.id}
               onSelect={() => {
                 onSelect(option.id)
-                if (multiple) search = ''
+                if (multiple) search.text = ''
                 else open = false
               }}
             >
@@ -190,13 +183,10 @@
             </Command.Item>
           {/each}
         </Command.Group>
-        {#if matches.length > visible.length}
-          <div class="border-t p-2">
-            <Button variant="ghost" size="sm" class="w-full" onclick={() => (limit += 80)}>
-              Weitere anzeigen ({matches.length - visible.length})
-            </Button>
-          </div>
-        {/if}
+        <CommandShowMore
+          hidden={matches.length - search.limit}
+          onSelect={() => search.showMore()}
+        />
       </Command.List>
     </Command.Root>
   </Popover.Content>

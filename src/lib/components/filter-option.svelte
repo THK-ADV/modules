@@ -14,6 +14,8 @@
   import { Separator } from '$lib/components/ui/separator'
   import { cn } from '$lib/utils.js'
   import { Check, CirclePlus } from '@lucide/svelte'
+  import { PagedSearch } from './paged-search.svelte'
+  import CommandShowMore from './command-show-more.svelte'
 
   let {
     options,
@@ -30,7 +32,7 @@
   } = $props()
 
   let open = $state(false)
-  let search = $state('')
+  const query = new PagedSearch()
 
   let sortedOptions = $derived.by(() => {
     const selectedSet = new Set(filterValues)
@@ -45,6 +47,8 @@
     }
     return [...selected, ...unselected]
   })
+
+  const matches = $derived(sortedOptions.filter((o) => query.matches(o.label, o.id)))
 
   function fmtBadge(option: string): string {
     return options.find((o) => o.id === option)?.badge ?? ''
@@ -64,7 +68,7 @@
   )
 </script>
 
-<Popover.Root bind:open onOpenChange={() => (search = '')}>
+<Popover.Root bind:open onOpenChange={() => (query.text = '')}>
   <Popover.Trigger
     type="button"
     class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), triggerButtonClass)}
@@ -92,22 +96,23 @@
     {/if}
   </Popover.Trigger>
   <Popover.Content class="max-w-md p-0" align="start">
-    <Command.Root>
+    <Command.Root shouldFilter={false}>
       <Command.Input
-        bind:value={search}
+        bind:value={query.text}
         placeholder={title}
         class="h-8 border-0 shadow-none focus:ring-0"
       />
       <Command.List>
-        <Command.Empty>Keine Ergebnisse</Command.Empty>
+        {#if !matches.length}
+          <p class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</p>
+        {/if}
         <Command.Group>
-          {#each sortedOptions as option (option.id)}
+          {#each query.page(matches) as option (option.id)}
             <Command.Item
               value={option.id}
-              keywords={[option.label]}
               onSelect={() => {
                 handleSelect(option.id)
-                search = ''
+                query.text = ''
               }}
             >
               <div
@@ -124,6 +129,7 @@
             </Command.Item>
           {/each}
         </Command.Group>
+        <CommandShowMore hidden={matches.length - query.limit} onSelect={() => query.showMore()} />
       </Command.List>
     </Command.Root>
     {#if filterValues.length > 0}

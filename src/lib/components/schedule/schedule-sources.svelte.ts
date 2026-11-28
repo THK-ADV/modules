@@ -68,7 +68,7 @@ export class ScheduleSources {
     | RemoteQuery<CalendarEvent<ExamEventProps<PublishedExamEntry>>[]>
     | undefined = $derived.by(() => {
     const { filter, exams } = this.#options()
-    return this.range && exams && filter.showExams
+    return this.range && exams && filter.showExams && filter.examsFilterable
       ? fetchPublishedExamEntries(this.range)
       : undefined
   })

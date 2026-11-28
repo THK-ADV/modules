@@ -3,14 +3,14 @@
   import { FilterShareButton, resetFilter } from '$lib/components/filter-share'
   import { ModuleMultiSelect } from '$lib/components/module-filter'
   import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
+  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
   import { Checkbox } from '$lib/components/ui/checkbox/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
   import { Label } from '$lib/components/ui/label/index.js'
   import * as Tooltip from '$lib/components/ui/tooltip/index.js'
   import { IsMobile } from '$lib/hooks/is-mobile.svelte'
   import { cn } from '$lib/utils.js'
-  import { ChevronDown, Funnel, Info, Layers, Search, X } from '@lucide/svelte'
+  import { ChevronDown, EyeOff, Funnel, Layers, Search, X } from '@lucide/svelte'
   import type { ScheduleProps } from './types'
   import { StudyProgramFilter } from '$lib/components/study-program-filter'
 
@@ -55,6 +55,26 @@
       selectedModuleTypes.length > 0
     )
   })
+
+  // Why switched-on sources are hidden: an active filter needs a field they lack.
+  const listFormat = new Intl.ListFormat('de')
+  const hiddenReason = (shown: boolean, label: string, missing: string[]) =>
+    shown && missing.length > 0
+      ? `Ausgeblendet: ${label} haben ${listFormat.format(missing)}.`
+      : undefined
+  const hidden = $derived({
+    campus: hiddenReason(scheduleFilter.showCampus, 'Campus-Events', scheduleFilter.eventsMissing),
+    faculty: hiddenReason(
+      scheduleFilter.showFaculty,
+      'Fakultäts-Events',
+      scheduleFilter.eventsMissing
+    ),
+    exams: hiddenReason(scheduleFilter.showExams, 'Prüfungen', scheduleFilter.examsMissing)
+  })
+
+  // Tooltips open on hover and keyboard focus; a tap toggles them, since touch has neither.
+  let openHint: string | null = $state(null)
+  let tapped = false
 
   // Mobile handling
 
@@ -169,7 +189,7 @@
   <FilterOption
     filterValues={scheduleFilter.selectedSemesters}
     handleSelect={scheduleFilter.selectSemester}
-    title="Semester"
+    title="Fachsemester"
     options={scheduleFilter.semesters}
     clearFilters={scheduleFilter.clearSelectedSemesters}
   />
@@ -228,6 +248,36 @@
   />
 {/snippet}
 
+{#snippet hiddenHint(id: string, reason: string | undefined)}
+  {#if reason}
+    <Tooltip.Provider>
+      <Tooltip.Root
+        disableCloseOnTriggerClick
+        bind:open={
+          () => openHint === id,
+          (open) => (openHint = open ? id : openHint === id ? null : openHint)
+        }
+      >
+        <Tooltip.Trigger
+          class={cn(
+            buttonVariants({ variant: 'ghost', size: 'icon' }),
+            '-ml-1 size-6 text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300'
+          )}
+          onpointerdown={(e: PointerEvent) => (tapped = e.pointerType === 'touch')}
+          onclick={() => {
+            if (tapped) openHint = openHint === id ? null : id
+            tapped = false
+          }}
+        >
+          <EyeOff aria-hidden="true" />
+          <span {id} class="sr-only">{reason}</span>
+        </Tooltip.Trigger>
+        <Tooltip.Content class="max-w-xs">{reason}</Tooltip.Content>
+      </Tooltip.Root>
+    </Tooltip.Provider>
+  {/if}
+{/snippet}
+
 {#snippet sourceOptions()}
   <div class="flex items-center gap-2">
     <Checkbox id="source-semester" bind:checked={scheduleFilter.showSemester} />
@@ -240,40 +290,39 @@
   </div>
 
   <div class="flex items-center gap-2">
-    <Checkbox id="source-campus" bind:checked={scheduleFilter.showCampus} />
+    <Checkbox
+      id="source-campus"
+      bind:checked={scheduleFilter.showCampus}
+      aria-describedby={hidden.campus && 'source-campus-hidden'}
+    />
     <Label for="source-campus" class="cursor-pointer text-sm font-normal">Campus-Events</Label>
+    {@render hiddenHint('source-campus-hidden', hidden.campus)}
   </div>
 
   {#if canShowFaculty}
     <div class="flex items-center gap-2">
-      <Checkbox id="source-faculty" bind:checked={scheduleFilter.showFaculty} />
+      <Checkbox
+        id="source-faculty"
+        bind:checked={scheduleFilter.showFaculty}
+        aria-describedby={hidden.faculty && 'source-faculty-hidden'}
+      />
       <Label for="source-faculty" class="cursor-pointer text-sm font-normal">Fakultäts-Events</Label
       >
-    </div>
-  {:else}
-    <div class="flex items-center gap-2">
-      <Checkbox id="source-faculty" checked={false} disabled={true} />
-      <Label for="source-faculty" class="text-sm font-normal opacity-70">Fakultäts-Events</Label>
-      <!-- Separate focusable trigger: a disabled checkbox cannot receive focus or hover. -->
-      <Tooltip.Root>
-        <Tooltip.Trigger class="text-muted-foreground inline-flex">
-          <Info class="size-3.5" aria-hidden="true" />
-          <span class="sr-only">Nur für Mitarbeitende</span>
-        </Tooltip.Trigger>
-        <Tooltip.Content>Nur für Mitarbeitende</Tooltip.Content>
-      </Tooltip.Root>
+      {@render hiddenHint('source-faculty-hidden', hidden.faculty)}
     </div>
   {/if}
 
-  <div class="flex items-center gap-2">
-    {#if canShowExams}
-      <Checkbox id="source-exams" bind:checked={scheduleFilter.showExams} />
+  {#if canShowExams}
+    <div class="flex items-center gap-2">
+      <Checkbox
+        id="source-exams"
+        bind:checked={scheduleFilter.showExams}
+        aria-describedby={hidden.exams && 'source-exams-hidden'}
+      />
       <Label for="source-exams" class="cursor-pointer text-sm font-normal">Prüfungen</Label>
-    {:else}
-      <Checkbox id="source-exams" checked={false} disabled={true} />
-      <Label for="source-exams" class="text-sm font-normal opacity-70">Prüfungen</Label>
-    {/if}
-  </div>
+      {@render hiddenHint('source-exams-hidden', hidden.exams)}
+    </div>
+  {/if}
 {/snippet}
 
 <div class="min-w-0 space-y-4">
@@ -288,7 +337,7 @@
     <div class="w-full min-w-0 flex-1 md:w-auto">
       <div class="relative w-full md:w-md">
         <Input
-          placeholder="Suche nach Modulbezeichnung oder Kürzel…"
+          placeholder="Suche nach Titel, Modul oder Kürzel…"
           class={cn(
             'border-muted-foreground/20 focus-visible:border-primary focus-visible:ring-primary/20 h-10 w-full border-2 text-sm transition-colors focus-visible:ring-2',
             showSearchShortcut ? 'pr-10' : 'pr-3'

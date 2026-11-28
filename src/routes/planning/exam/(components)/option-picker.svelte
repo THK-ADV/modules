@@ -173,7 +173,8 @@
               value={option.id}
               onSelect={() => {
                 onSelect(option.id)
-                if (!multiple) open = false
+                if (multiple) search = ''
+                else open = false
               }}
             >
               <Check

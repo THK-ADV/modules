@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { StudyProgramFilterOption } from '$lib/components/study-program-filter'
   import { Badge } from '$lib/components/ui/badge/index.js'
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
+  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
   import * as Command from '$lib/components/ui/command/index.js'
   import * as Form from '$lib/components/ui/form/index.js'
   import * as Popover from '$lib/components/ui/popover/index.js'
@@ -21,6 +21,7 @@
   let { form, name, label, description, options, value = $bindable(), disabled }: Props = $props()
 
   let open = $state(false)
+  let search = $state('')
 
   const sortedOptions = $derived.by(() => {
     const selected = new Set(value)
@@ -32,6 +33,7 @@
 
   function toggle(id: string) {
     value = value.includes(id) ? value.filter((entry) => entry !== id) : [...value, id]
+    search = ''
     form.validate(name)
   }
 
@@ -42,7 +44,7 @@
 </script>
 
 <Form.Field {form} {name}>
-  <Popover.Root bind:open>
+  <Popover.Root bind:open onOpenChange={() => (search = '')}>
     <Form.Control>
       {#snippet children({ props })}
         <Form.Label>{label}</Form.Label>
@@ -71,15 +73,13 @@
     </Form.Control>
     <Popover.Content class="w-[var(--bits-popover-anchor-width)] p-0" align="start">
       <Command.Root>
-        <Command.Input placeholder="Suchen…" class="h-8 border-0 shadow-none focus:ring-0" />
+        <Command.Input
+          bind:value={search}
+          placeholder="Suchen…"
+          class="h-8 border-0 shadow-none focus:ring-0"
+        />
         <Command.List>
           <Command.Empty>Keine Ergebnisse</Command.Empty>
-          {#if value.length > 0}
-            <Command.Separator />
-            <Command.Item class="justify-center text-center" onSelect={clear}>
-              Auswahl zurücksetzen
-            </Command.Item>
-          {/if}
           <Command.Group>
             {#each sortedOptions as option (option.id)}
               <Command.Item
@@ -124,6 +124,13 @@
           </Command.Group>
         </Command.List>
       </Command.Root>
+      {#if value.length > 0}
+        <div class="border-t p-1">
+          <Button variant="ghost" size="sm" class="w-full" onclick={clear}>
+            Auswahl zurücksetzen
+          </Button>
+        </div>
+      {/if}
     </Popover.Content>
   </Popover.Root>
   <Form.Description>{description}</Form.Description>

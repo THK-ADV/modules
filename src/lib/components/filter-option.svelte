@@ -8,7 +8,7 @@
 
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button'
+  import { Button, buttonVariants } from '$lib/components/ui/button'
   import * as Command from '$lib/components/ui/command'
   import * as Popover from '$lib/components/ui/popover'
   import { Separator } from '$lib/components/ui/separator'
@@ -30,6 +30,7 @@
   } = $props()
 
   let open = $state(false)
+  let search = $state('')
 
   let sortedOptions = $derived.by(() => {
     const selectedSet = new Set(filterValues)
@@ -63,7 +64,7 @@
   )
 </script>
 
-<Popover.Root bind:open>
+<Popover.Root bind:open onOpenChange={() => (search = '')}>
   <Popover.Trigger
     type="button"
     class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), triggerButtonClass)}
@@ -92,21 +93,22 @@
   </Popover.Trigger>
   <Popover.Content class="max-w-md p-0" align="start">
     <Command.Root>
-      <Command.Input placeholder={title} class="h-8 border-0 shadow-none focus:ring-0" />
+      <Command.Input
+        bind:value={search}
+        placeholder={title}
+        class="h-8 border-0 shadow-none focus:ring-0"
+      />
       <Command.List>
         <Command.Empty>Keine Ergebnisse</Command.Empty>
-        {#if filterValues.length > 0}
-          <Command.Separator />
-          <Command.Item class="justify-center text-center" onSelect={clearFilters}>
-            Filter zurücksetzen
-          </Command.Item>
-        {/if}
         <Command.Group>
           {#each sortedOptions as option (option.id)}
             <Command.Item
               value={option.id}
               keywords={[option.label]}
-              onSelect={() => handleSelect(option.id)}
+              onSelect={() => {
+                handleSelect(option.id)
+                search = ''
+              }}
             >
               <div
                 class={cn(
@@ -124,5 +126,12 @@
         </Command.Group>
       </Command.List>
     </Command.Root>
+    {#if filterValues.length > 0}
+      <div class="border-t p-1">
+        <Button variant="ghost" size="sm" class="w-full" onclick={clearFilters}>
+          Filter zurücksetzen
+        </Button>
+      </div>
+    {/if}
   </Popover.Content>
 </Popover.Root>

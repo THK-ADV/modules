@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button'
+  import { Button, buttonVariants } from '$lib/components/ui/button'
   import * as Command from '$lib/components/ui/command'
   import * as Form from '$lib/components/ui/form'
   import * as Popover from '$lib/components/ui/popover'
@@ -149,6 +149,7 @@
 
     if (handleSelect) {
       handleSelect(id)
+      search = ''
       validate()
       return
     }
@@ -163,6 +164,7 @@
     }
 
     setValue(currentSelection)
+    search = ''
   }
 
   function clear() {
@@ -263,13 +265,6 @@
         class="h-8 border-0 shadow-none focus:ring-0"
       />
       <Command.List class="max-h-[360px]">
-        {#if value.length > 0}
-          <Command.Item class="justify-center text-center" onSelect={clear}>
-            Auswahl zurücksetzen
-          </Command.Item>
-          <Command.Separator />
-        {/if}
-
         {#if visibleOptions.length === 0}
           <div class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</div>
         {:else}
@@ -334,6 +329,13 @@
         {/if}
       </Command.List>
     </Command.Root>
+    {#if value.length > 0}
+      <div class="border-t p-1">
+        <Button variant="ghost" size="sm" class="w-full" onclick={clear}>
+          Auswahl zurücksetzen
+        </Button>
+      </div>
+    {/if}
   </Popover.Content>
 {/snippet}
 

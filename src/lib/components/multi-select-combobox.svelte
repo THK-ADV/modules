@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
+  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
   import * as Command from '$lib/components/ui/command/index.js'
   import * as Form from '$lib/components/ui/form/index.js'
   import * as Popover from '$lib/components/ui/popover/index.js'
@@ -54,6 +54,7 @@
   }: Props = $props()
 
   let open = $state(false)
+  let search = $state('')
 
   function toggle(id: string) {
     const currentSelection = [...value]
@@ -66,6 +67,7 @@
     }
 
     value = currentSelection
+    search = ''
     onValueChange?.(currentSelection)
     form?.validate(name)
   }
@@ -151,15 +153,13 @@
 {#snippet dropdownMenu()}
   <Popover.Content class="{width} p-0" align="start">
     <Command.Root>
-      <Command.Input placeholder="Suchen…" class="h-8 border-0 shadow-none focus:ring-0" />
+      <Command.Input
+        bind:value={search}
+        placeholder="Suchen…"
+        class="h-8 border-0 shadow-none focus:ring-0"
+      />
       <Command.List>
         <Command.Empty>Keine Ergebnisse</Command.Empty>
-        {#if value.length > 0}
-          <Command.Separator />
-          <Command.Item class="justify-center text-center" onSelect={clear}>
-            Auswahl zurücksetzen
-          </Command.Item>
-        {/if}
         <Command.Group>
           {#each sortedOptions as { id, label, abbrev, hint } (id)}
             <Command.Item
@@ -189,11 +189,18 @@
         </Command.Group>
       </Command.List>
     </Command.Root>
+    {#if value.length > 0}
+      <div class="border-t p-1">
+        <Button variant="ghost" size="sm" class="w-full" onclick={clear}>
+          Auswahl zurücksetzen
+        </Button>
+      </div>
+    {/if}
   </Popover.Content>
 {/snippet}
 
 {#if !form}
-  <Popover.Root bind:open>
+  <Popover.Root bind:open onOpenChange={() => (search = '')}>
     {@render popoverContent({ id, 'aria-label': label })}
     {@render dropdownMenu()}
   </Popover.Root>
@@ -205,7 +212,7 @@
       <ModificationIndicator status={modificationStatus} iconOnly={false} inline={true} />
     </div>
     <Form.Field {form} {name}>
-      <Popover.Root bind:open>
+      <Popover.Root bind:open onOpenChange={() => (search = '')}>
         <Form.Control>
           {#snippet children({ props })}
             {@render popoverContent(props)}
@@ -224,7 +231,7 @@
 {:else}
   <!-- Standard version without modification tracking -->
   <Form.Field {form} {name}>
-    <Popover.Root bind:open>
+    <Popover.Root bind:open onOpenChange={() => (search = '')}>
       <Form.Control>
         {#snippet children({ props })}
           <Form.Label>{label}</Form.Label>

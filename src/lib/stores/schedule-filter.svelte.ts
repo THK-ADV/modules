@@ -329,6 +329,25 @@ export function createScheduleFilter(prefix: FilterType) {
     get studyProgramsWithSpecialization() {
       return studyProgramsWithSpecialization
     },
+    /** Campus and faculty events have none of the teaching fields, so those filters hide them. */
+    get eventsFilterable() {
+      return (
+        selectedTeachingUnits.length === 0 &&
+        selectedCourseTypes.length === 0 &&
+        selectedModules.length === 0 &&
+        selectedStudyPrograms.length === 0 &&
+        selectedSemesters.length === 0 &&
+        selectedModuleTypes.length === 0 &&
+        (!showModuleManagementFilter || selectedModuleManagers.length === 0)
+      )
+    },
+    /** Exams have no course type or module management, so those filters hide them. */
+    get examsFilterable() {
+      return (
+        selectedCourseTypes.length === 0 &&
+        (!showModuleManagementFilter || selectedModuleManagers.length === 0)
+      )
+    },
     // Share
     get shared() {
       return shared

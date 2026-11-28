@@ -7,7 +7,6 @@
   import { Checkbox } from '$lib/components/ui/checkbox/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
   import { Label } from '$lib/components/ui/label/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
   import { IsMobile } from '$lib/hooks/is-mobile.svelte'
   import { cn } from '$lib/utils.js'
   import { ChevronDown, Funnel, Info, Layers, Search, X } from '@lucide/svelte'
@@ -54,6 +53,16 @@
       selectedRooms.length > 0 ||
       selectedModuleTypes.length > 0
     )
+  })
+
+  // Sources that are switched on but hidden, since an active filter has no field in them.
+  const hiddenSources = $derived.by(() => {
+    const { showCampus, showFaculty, showExams, eventsFilterable, examsFilterable } = scheduleFilter
+    return [
+      showExams && canShowExams && !examsFilterable && 'Prüfungen',
+      showCampus && !eventsFilterable && 'Campus-Events',
+      showFaculty && canShowFaculty && !eventsFilterable && 'Fakultäts-Events'
+    ].filter((label) => label !== false)
   })
 
   // Mobile handling
@@ -169,7 +178,7 @@
   <FilterOption
     filterValues={scheduleFilter.selectedSemesters}
     handleSelect={scheduleFilter.selectSemester}
-    title="Semester"
+    title="Fachsemester"
     options={scheduleFilter.semesters}
     clearFilters={scheduleFilter.clearSelectedSemesters}
   />
@@ -250,30 +259,25 @@
       <Label for="source-faculty" class="cursor-pointer text-sm font-normal">Fakultäts-Events</Label
       >
     </div>
-  {:else}
-    <div class="flex items-center gap-2">
-      <Checkbox id="source-faculty" checked={false} disabled={true} />
-      <Label for="source-faculty" class="text-sm font-normal opacity-70">Fakultäts-Events</Label>
-      <!-- Separate focusable trigger: a disabled checkbox cannot receive focus or hover. -->
-      <Tooltip.Root>
-        <Tooltip.Trigger class="text-muted-foreground inline-flex">
-          <Info class="size-3.5" aria-hidden="true" />
-          <span class="sr-only">Nur für Mitarbeitende</span>
-        </Tooltip.Trigger>
-        <Tooltip.Content>Nur für Mitarbeitende</Tooltip.Content>
-      </Tooltip.Root>
-    </div>
   {/if}
 
-  <div class="flex items-center gap-2">
-    {#if canShowExams}
+  {#if canShowExams}
+    <div class="flex items-center gap-2">
       <Checkbox id="source-exams" bind:checked={scheduleFilter.showExams} />
       <Label for="source-exams" class="cursor-pointer text-sm font-normal">Prüfungen</Label>
-    {:else}
-      <Checkbox id="source-exams" checked={false} disabled={true} />
-      <Label for="source-exams" class="text-sm font-normal opacity-70">Prüfungen</Label>
-    {/if}
-  </div>
+    </div>
+  {/if}
+{/snippet}
+
+{#snippet hiddenSourcesNote()}
+  {#if hiddenSources.length > 0}
+    <p class="text-muted-foreground flex items-start gap-2 text-xs" aria-live="polite">
+      <Info class="mt-px size-3.5 shrink-0" aria-hidden="true" />
+      <span>
+        Ausgeblendet, da die gewählten Filter dort nicht anwendbar sind: {hiddenSources.join(', ')}
+      </span>
+    </p>
+  {/if}
 {/snippet}
 
 <div class="min-w-0 space-y-4">
@@ -288,7 +292,7 @@
     <div class="w-full min-w-0 flex-1 md:w-auto">
       <div class="relative w-full md:w-md">
         <Input
-          placeholder="Suche nach Modulbezeichnung oder Kürzel…"
+          placeholder="Suche nach Titel, Modul oder Kürzel…"
           class={cn(
             'border-muted-foreground/20 focus-visible:border-primary focus-visible:ring-primary/20 h-10 w-full border-2 text-sm transition-colors focus-visible:ring-2',
             showSearchShortcut ? 'pr-10' : 'pr-3'
@@ -383,6 +387,8 @@
           {@render filterOptions()}
         </div>
       {/if}
+
+      {@render hiddenSourcesNote()}
     </div>
   {:else}
     <div class="flex min-w-0 items-center gap-3">
@@ -407,6 +413,9 @@
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-4">
         {@render sourceOptions()}
       </div>
+    </div>
+    <div class="md:pl-23">
+      {@render hiddenSourcesNote()}
     </div>
   {/if}
 

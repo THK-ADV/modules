@@ -13,7 +13,6 @@
     updateBookingSeries
   } from '$lib/components/schedule/booking.remote'
   import * as RadioGroup from '$lib/components/ui/radio-group/index.js'
-  import { Toggle } from '$lib/components/ui/toggle/index.js'
   import {
     toBookingEdit,
     type BookingCreate,
@@ -55,7 +54,6 @@
     HolidayEventProps,
     SemesterPlanEventProps
   } from '$lib/calendar'
-  import { TriangleAlert } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
 
   interface CalendarData {
@@ -76,7 +74,6 @@
   let { calendarData, api, canEdit, toolbar }: Props = $props()
 
   // UI control
-  let showConflicts = $state(false)
   let createMode = $state<'schedule' | 'booking'>(
     browser && localStorage.getItem('spf-create-mode') === 'booking' ? 'booking' : 'schedule'
   )
@@ -441,57 +438,50 @@
   />
 
   <div class="flex min-h-0 flex-1 flex-col gap-6">
-    <div
-      role="group"
-      aria-label="Kalenderwerkzeuge"
-      class="flex flex-wrap items-center gap-x-6 gap-y-3"
-    >
-      {#if canEdit}
-        <div class="flex flex-wrap items-center gap-3">
-          <span id="create-mode-label" class="text-muted-foreground text-sm font-medium md:w-20">
-            Anlegen
-          </span>
-          <RadioGroup.Root
-            bind:value={() => createMode, setCreateMode}
-            aria-labelledby="create-mode-label"
-            orientation="horizontal"
-            class="bg-muted flex gap-1 rounded-lg p-1"
-          >
-            <div class="relative">
-              <RadioGroup.Item id="create-schedule" value="schedule" class="peer sr-only" />
-              <Label
-                for="create-schedule"
-                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
-              >
-                Stundenplan
-              </Label>
-            </div>
-            <div class="relative">
-              <RadioGroup.Item id="create-booking" value="booking" class="peer sr-only" />
-              <Label
-                for="create-booking"
-                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
-              >
-                Einzelbuchung
-              </Label>
-            </div>
-          </RadioGroup.Root>
-        </div>
-      {/if}
-
-      <Toggle
-        bind:pressed={showConflicts}
-        variant="outline"
-        class="data-[state=on]:border-destructive/40 data-[state=on]:bg-destructive/10 data-[state=on]:text-destructive gap-2"
+    {#if canEdit || toolbar}
+      <div
+        role="group"
+        aria-label="Kalenderwerkzeuge"
+        class="flex flex-wrap items-center gap-x-6 gap-y-3"
       >
-        <TriangleAlert aria-hidden="true" />
-        Konflikte anzeigen
-      </Toggle>
+        {#if canEdit}
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="create-mode-label" class="text-muted-foreground text-sm font-medium md:w-20">
+              Anlegen
+            </span>
+            <RadioGroup.Root
+              bind:value={() => createMode, setCreateMode}
+              aria-labelledby="create-mode-label"
+              orientation="horizontal"
+              class="bg-muted flex gap-1 rounded-lg p-1"
+            >
+              <div class="relative">
+                <RadioGroup.Item id="create-schedule" value="schedule" class="peer sr-only" />
+                <Label
+                  for="create-schedule"
+                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                >
+                  Stundenplan
+                </Label>
+              </div>
+              <div class="relative">
+                <RadioGroup.Item id="create-booking" value="booking" class="peer sr-only" />
+                <Label
+                  for="create-booking"
+                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                >
+                  Einzelbuchung
+                </Label>
+              </div>
+            </RadioGroup.Root>
+          </div>
+        {/if}
 
-      {#if toolbar}
-        {@render toolbar()}
-      {/if}
-    </div>
+        {#if toolbar}
+          {@render toolbar()}
+        {/if}
+      </div>
+    {/if}
 
     <Schedule
       {sources}

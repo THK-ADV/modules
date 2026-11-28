@@ -3,7 +3,7 @@ import type { StudyProgramFilterOption } from './types'
 import { fmtStudyProgramName } from '$lib/formats'
 
 function searchKeywordsFor(sp: StudyProgram): string[] {
-  const parts = [sp.deLabel, sp.abbreviation, sp.degree.deLabel, String(sp.po.version)]
+  const parts = [sp.deLabel, sp.abbreviation, sp.degree.deLabel, `PO${sp.po.version}`]
   if (sp.specialization) {
     parts.push(sp.specialization.deLabel)
   }

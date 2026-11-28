@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button'
+  import { Button, buttonVariants } from '$lib/components/ui/button'
   import * as Command from '$lib/components/ui/command'
   import * as Form from '$lib/components/ui/form'
   import * as Popover from '$lib/components/ui/popover'
@@ -10,10 +10,9 @@
   import { cn } from '$lib/utils.js'
   import { Check, CirclePlus } from '@lucide/svelte'
   import ModificationIndicator from '../modification-indicator.svelte'
+  import { PagedSearch } from '../paged-search.svelte'
+  import CommandShowMore from '../command-show-more.svelte'
   import type { ModuleFilterOption } from './types'
-
-  // Same large-list pattern as ModuleSingleSelect: cap mounted Command items.
-  const MAX_RENDERED_OPTIONS = 80
 
   interface CommonProps {
     label: string
@@ -62,7 +61,7 @@
   }: Props = $props()
 
   let open = $state(false)
-  let search = $state('')
+  const query = new PagedSearch()
 
   const mode = $derived.by(() => {
     assertValidMode({ form, name, handleSelect, clearFilters })
@@ -75,21 +74,9 @@
   const optionById = $derived.by(() => new Map(options.map((option) => [option.id, option])))
   const selectedSet = $derived(new Set(value))
 
-  // Search input is normalized once here; option.searchText is precomputed in the option model.
-  const searchTerms = $derived(
-    search
-      .trim()
-      .toLocaleLowerCase('de-DE')
-      .split(/\s+/)
-      .filter((term) => term.length > 0)
-  )
-
   // Manual filtering keeps Command from scoring/sorting every module on each keystroke.
   const filteredOptions = $derived.by(() => {
-    const matched =
-      searchTerms.length === 0
-        ? options
-        : options.filter((option) => searchTerms.every((term) => option.searchText.includes(term)))
+    const matched = options.filter((option) => query.matches(option.searchText))
 
     if (selectedSet.size === 0) {
       return matched
@@ -106,11 +93,6 @@
     }
     return [...selected, ...unselected]
   })
-
-  const visibleOptions = $derived(filteredOptions.slice(0, MAX_RENDERED_OPTIONS))
-
-  // The count communicates that the result set is intentionally capped, not incomplete.
-  const hiddenOptionCount = $derived(Math.max(filteredOptions.length - visibleOptions.length, 0))
 
   const displayedSelection = $derived.by(() => {
     if (value.length <= maxVisibleBadges) {
@@ -149,6 +131,7 @@
 
     if (handleSelect) {
       handleSelect(id)
+      query.text = ''
       validate()
       return
     }
@@ -163,6 +146,7 @@
     }
 
     setValue(currentSelection)
+    query.text = ''
   }
 
   function clear() {
@@ -174,14 +158,14 @@
     } else {
       setValue([])
     }
-    search = ''
+    query.text = ''
     open = false
   }
 
   function handleOpenChange(nextOpen: boolean) {
     open = nextOpen
     if (!nextOpen) {
-      search = ''
+      query.text = ''
     }
   }
 
@@ -258,23 +242,16 @@
       the amount of mounted items; Command still handles focus/selection semantics. -->
     <Command.Root shouldFilter={false}>
       <Command.Input
-        bind:value={search}
+        bind:value={query.text}
         placeholder="Modul suchen..."
         class="h-8 border-0 shadow-none focus:ring-0"
       />
       <Command.List class="max-h-[360px]">
-        {#if value.length > 0}
-          <Command.Item class="justify-center text-center" onSelect={clear}>
-            Auswahl zurücksetzen
-          </Command.Item>
-          <Command.Separator />
-        {/if}
-
-        {#if visibleOptions.length === 0}
+        {#if filteredOptions.length === 0}
           <div class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</div>
         {:else}
           <Command.Group>
-            {#each visibleOptions as option (option.id)}
+            {#each query.page(filteredOptions) as option (option.id)}
               <Command.Item
                 value={option.id}
                 class="items-start gap-2 py-2 pr-2"
@@ -325,15 +302,20 @@
               </Command.Item>
             {/each}
           </Command.Group>
-
-          {#if hiddenOptionCount > 0}
-            <div class="text-muted-foreground border-t px-3 py-2 text-xs">
-              {hiddenOptionCount} weitere Ergebnisse. Suche eingrenzen, um mehr zu sehen.
-            </div>
-          {/if}
+          <CommandShowMore
+            hidden={filteredOptions.length - query.limit}
+            onSelect={() => query.showMore()}
+          />
         {/if}
       </Command.List>
     </Command.Root>
+    {#if value.length > 0}
+      <div class="border-t p-1">
+        <Button variant="ghost" size="sm" class="w-full" onclick={clear}>
+          Auswahl zurücksetzen
+        </Button>
+      </div>
+    {/if}
   </Popover.Content>
 {/snippet}
 

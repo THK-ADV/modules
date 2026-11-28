@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge } from '$lib/components/ui/badge'
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
+  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
   import * as Command from '$lib/components/ui/command/index.js'
   import * as Form from '$lib/components/ui/form/index.js'
   import * as Popover from '$lib/components/ui/popover/index.js'
@@ -10,6 +10,8 @@
   import { cn } from '$lib/utils.js'
   import { Check, ChevronsUpDown, CirclePlus } from '@lucide/svelte'
   import ModificationIndicator from './modification-indicator.svelte'
+  import { PagedSearch } from './paged-search.svelte'
+  import CommandShowMore from './command-show-more.svelte'
 
   interface Option {
     id: string
@@ -54,6 +56,7 @@
   }: Props = $props()
 
   let open = $state(false)
+  const query = new PagedSearch()
 
   function toggle(id: string) {
     const currentSelection = [...value]
@@ -66,6 +69,7 @@
     }
 
     value = currentSelection
+    query.text = ''
     onValueChange?.(currentSelection)
     form?.validate(name)
   }
@@ -74,6 +78,7 @@
     value = []
     onValueChange?.([])
     form?.validate(name)
+    query.text = ''
     open = false
   }
 
@@ -108,6 +113,10 @@
     }
     return [...selected, ...unselected]
   })
+
+  const matches = $derived(
+    sortedOptions.filter((o) => query.matches(o.label, o.abbrev, o.hint, o.id))
+  )
 </script>
 
 {#snippet popoverContent(props: Record<string, unknown>)}
@@ -150,24 +159,19 @@
 
 {#snippet dropdownMenu()}
   <Popover.Content class="{width} p-0" align="start">
-    <Command.Root>
-      <Command.Input placeholder="Suchen…" class="h-8 border-0 shadow-none focus:ring-0" />
+    <Command.Root shouldFilter={false}>
+      <Command.Input
+        bind:value={query.text}
+        placeholder="Suchen…"
+        class="h-8 border-0 shadow-none focus:ring-0"
+      />
       <Command.List>
-        <Command.Empty>Keine Ergebnisse</Command.Empty>
-        {#if value.length > 0}
-          <Command.Separator />
-          <Command.Item class="justify-center text-center" onSelect={clear}>
-            Auswahl zurücksetzen
-          </Command.Item>
+        {#if !matches.length}
+          <p class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</p>
         {/if}
         <Command.Group>
-          {#each sortedOptions as { id, label, abbrev, hint } (id)}
-            <Command.Item
-              value={id}
-              keywords={[label, abbrev, hint].filter((k) => k !== undefined)}
-              onSelect={() => toggle(id)}
-              {disabled}
-            >
+          {#each query.page(matches) as { id, label, hint } (id)}
+            <Command.Item value={id} onSelect={() => toggle(id)} {disabled}>
               <div
                 class={cn(
                   'border-primary mr-2 flex size-4 shrink-0 items-center justify-center rounded-sm border',
@@ -187,13 +191,21 @@
             </Command.Item>
           {/each}
         </Command.Group>
+        <CommandShowMore hidden={matches.length - query.limit} onSelect={() => query.showMore()} />
       </Command.List>
     </Command.Root>
+    {#if value.length > 0}
+      <div class="border-t p-1">
+        <Button variant="ghost" size="sm" class="w-full" onclick={clear}>
+          Auswahl zurücksetzen
+        </Button>
+      </div>
+    {/if}
   </Popover.Content>
 {/snippet}
 
 {#if !form}
-  <Popover.Root bind:open>
+  <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
     {@render popoverContent({ id, 'aria-label': label })}
     {@render dropdownMenu()}
   </Popover.Root>
@@ -205,7 +217,7 @@
       <ModificationIndicator status={modificationStatus} iconOnly={false} inline={true} />
     </div>
     <Form.Field {form} {name}>
-      <Popover.Root bind:open>
+      <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
         <Form.Control>
           {#snippet children({ props })}
             {@render popoverContent(props)}
@@ -224,7 +236,7 @@
 {:else}
   <!-- Standard version without modification tracking -->
   <Form.Field {form} {name}>
-    <Popover.Root bind:open>
+    <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
       <Form.Control>
         {#snippet children({ props })}
           <Form.Label>{label}</Form.Label>

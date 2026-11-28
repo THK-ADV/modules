@@ -8,6 +8,8 @@
   import { cn } from '$lib/utils.js'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
   import ModificationIndicator from './modification-indicator.svelte'
+  import { PagedSearch } from './paged-search.svelte'
+  import CommandShowMore from './command-show-more.svelte'
 
   interface Option {
     id: string
@@ -43,13 +45,47 @@
   }: Props = $props()
 
   let open = $state(false)
+  const query = new PagedSearch()
+  // The selection comes first, so it stays visible when the list pages.
+  const matches = $derived(
+    options
+      .filter((o) => query.matches(o.deLabel, o.id))
+      .sort((a, b) => +(b.id === value) - +(a.id === value))
+  )
 
   function onSelect(id: string) {
     value = id
     form.validate(name)
+    query.text = ''
     open = false
   }
 </script>
+
+{#snippet dropdownMenu()}
+  <Popover.Content class="{width} p-0" align="start">
+    <Command.Root shouldFilter={false}>
+      <Command.Input
+        bind:value={query.text}
+        placeholder="Suchen…"
+        class="h-8 border-0 shadow-none focus:ring-0"
+      />
+      <Command.List>
+        {#if !matches.length}
+          <p class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</p>
+        {/if}
+        <Command.Group>
+          {#each query.page(matches) as { id, deLabel } (id)}
+            <Command.Item value={id} onSelect={() => onSelect(id)} {disabled}>
+              <Check class={cn('mr-2 size-4', id === value ? 'opacity-100' : 'opacity-0')} />
+              <span>{deLabel}</span>
+            </Command.Item>
+          {/each}
+        </Command.Group>
+        <CommandShowMore hidden={matches.length - query.limit} onSelect={() => query.showMore()} />
+      </Command.List>
+    </Command.Root>
+  </Popover.Content>
+{/snippet}
 
 {#if modificationStatus}
   <!-- Enhanced version with modification tracking -->
@@ -61,7 +97,7 @@
       <ModificationIndicator status={modificationStatus} iconOnly={false} inline={true} />
     </div>
     <Form.Field {form} {name}>
-      <Popover.Root bind:open>
+      <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
         <Form.Control>
           {#snippet children({ props })}
             <Popover.Trigger
@@ -82,27 +118,7 @@
             <input hidden {value} name={props.name} />
           {/snippet}
         </Form.Control>
-        <Popover.Content class="{width} p-0" align="start">
-          <Command.Root>
-            <Command.Input placeholder="Suchen…" class="h-8 border-0 shadow-none focus:ring-0" />
-            <Command.List>
-              <Command.Empty>Keine Ergebnisse</Command.Empty>
-              <Command.Group>
-                {#each options as { id, deLabel } (id)}
-                  <Command.Item
-                    value={id}
-                    keywords={[deLabel]}
-                    onSelect={() => onSelect(id)}
-                    {disabled}
-                  >
-                    <Check class={cn('mr-2 size-4', id === value ? 'opacity-100' : 'opacity-0')} />
-                    <span>{deLabel}</span>
-                  </Command.Item>
-                {/each}
-              </Command.Group>
-            </Command.List>
-          </Command.Root>
-        </Popover.Content>
+        {@render dropdownMenu()}
       </Popover.Root>
       {#if description}
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
@@ -114,7 +130,7 @@
 {:else}
   <!-- Standard version without modification tracking -->
   <Form.Field {form} {name}>
-    <Popover.Root bind:open>
+    <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
       <Form.Control>
         {#snippet children({ props })}
           {#if label}
@@ -138,27 +154,7 @@
           <input hidden {value} name={props.name} />
         {/snippet}
       </Form.Control>
-      <Popover.Content class="{width} p-0" align="start">
-        <Command.Root>
-          <Command.Input placeholder="Suchen…" class="h-8 border-0 shadow-none focus:ring-0" />
-          <Command.List>
-            <Command.Empty>Keine Ergebnisse</Command.Empty>
-            <Command.Group>
-              {#each options as { id, deLabel } (id)}
-                <Command.Item
-                  value={id}
-                  keywords={[deLabel]}
-                  onSelect={() => onSelect(id)}
-                  {disabled}
-                >
-                  <Check class={cn('mr-2 size-4', id === value ? 'opacity-100' : 'opacity-0')} />
-                  <span>{deLabel}</span>
-                </Command.Item>
-              {/each}
-            </Command.Group>
-          </Command.List>
-        </Command.Root>
-      </Popover.Content>
+      {@render dropdownMenu()}
     </Popover.Root>
     {#if description}
       <!-- eslint-disable-next-line svelte/no-at-html-tags -->

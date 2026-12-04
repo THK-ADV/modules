@@ -161,9 +161,9 @@ function renderWeekViewScheduleLikeContent(arg: EventContentArg, props: Schedule
   const durationMinutes = Math.round(
     (new Date(props.end).getTime() - new Date(props.start).getTime()) / (1000 * 60)
   )
-  // Schedule entries carry the module title, teaching bookings their booking title.
+  // Schedule entries carry the course name, teaching bookings their booking title.
   const titleLong = escapeHtml(arg.event.title)
-  const titleShort = props.moduleAbbrev
+  const titleShort = escapeHtml(props.courseAbbrev)
   const location = props.rooms
     .map(({ abbrev }) => abbrev)
     .sort()
@@ -278,7 +278,7 @@ export function renderMonthViewEventContent(arg: EventContentArg) {
   if (isScheduleLike(eventProps)) {
     const props = eventProps.raw
     const titleFull = escapeHtml(arg.event.title)
-    const titleCompact = props.moduleAbbrev || titleFull
+    const titleCompact = escapeHtml(props.courseAbbrev) || titleFull
     const courseType = fmtCourseType(props.courseType).charAt(0)
     const color = COURSE_TYPE_COLORS[props.courseType]
     return wrapMonthRows(

@@ -231,7 +231,7 @@
   {#if selectedScheduleEntry}
     <ScheduleEntryDetailsDialog
       entry={selectedScheduleEntry}
-      studyPrograms={schedulePlanningFilter.studyProgramsWithSpecialization}
+      filter={schedulePlanningFilter}
       onClose={() => (selectedScheduleEntry = null)}
     />
   {/if}

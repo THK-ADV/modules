@@ -1,8 +1,7 @@
 import {
   createScheduleEntries,
   deleteScheduleEntry,
-  fetchLecturerOptions,
-  fetchPOOptions,
+  fetchCourseDefaults,
   fetchScheduleEntriesByRange,
   fetchScheduleEntrySeriesOccurrences,
   updateScheduleEntry,
@@ -17,16 +16,10 @@ import {
 import { command, getRequestEvent, query } from '$app/server'
 import { z } from 'zod/v4'
 
-/** Fetches the lecturers for a given module */
-export const getLecturers = query(z.string().trim().min(1), async (module) => {
+/** Fetches the lecturers and POs a new entry of the course starts with */
+export const getCourseDefaults = query(z.uuid(), async (course) => {
   const { fetch } = getRequestEvent()
-  return fetchLecturerOptions(fetch, module)
-})
-
-/** Fetches the POs for a given module */
-export const getPOs = query(z.string().trim().min(1), async (module) => {
-  const { fetch } = getRequestEvent()
-  return fetchPOOptions(fetch, module)
+  return fetchCourseDefaults(fetch, course)
 })
 
 /** Fetches live schedule entries for a given date range */

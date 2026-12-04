@@ -1,4 +1,5 @@
 import { z } from 'zod/v4'
+import { schedulePoSchema } from './schedule'
 
 export const coursePhases = ['first_half', 'second_half', 'full'] as const
 export type CoursePhase = (typeof coursePhases)[number]
@@ -64,4 +65,24 @@ export const courseMergeSchema = z.object({
   target: z.uuid(),
   sources: z.array(z.uuid()).min(1),
   ...courseFields
+})
+
+/**
+ * A course to choose from in the calendar filter and the schedule entry dialogs. Module management
+ * and teaching units are the union over its modules; schedule entries are filtered by them.
+ */
+export const courseOptionSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  abbrev: z.string(),
+  modules: z.array(z.uuid()),
+  moduleManagement: z.array(z.string()),
+  teachingUnits: z.array(z.string())
+})
+export type CourseOption = z.infer<typeof courseOptionSchema>
+
+/** Lecturers and POs a new schedule entry of the course starts with, over all its modules. */
+export const courseDefaultsSchema = z.object({
+  lecturers: z.array(z.string()),
+  pos: z.array(schedulePoSchema)
 })

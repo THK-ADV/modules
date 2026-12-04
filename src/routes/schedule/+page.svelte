@@ -100,7 +100,7 @@
     <ScheduleEntryDetailsDialog
       onClose={() => (selectedScheduleEntry = null)}
       entry={selectedScheduleEntry}
-      studyPrograms={scheduleFilter.studyProgramsWithSpecialization}
+      filter={scheduleFilter}
       showBookingMetadata={false}
     />
   {/if}

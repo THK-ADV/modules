@@ -55,6 +55,7 @@
       selectedTeachingUnits,
       selectedCourseTypes,
       selectedModules,
+      selectedCourses,
       selectedStudyPrograms,
       selectedSemesters,
       selectedLecturers,
@@ -63,7 +64,8 @@
       selectedRooms,
       selectedModuleTypes,
       examsFilterable,
-      eventsFilterable
+      eventsFilterable,
+      courseIndex
     } = scheduleFilter
     const allEvents: CalendarEvent<CalendarEventProps>[] = [...holidayEventsForView]
     // A set per filter, `null` while the filter is off. Checks allocate nothing per entry.
@@ -71,6 +73,7 @@
     const teachingUnits = set(selectedTeachingUnits)
     const courseTypes = set(selectedCourseTypes)
     const modules = set(selectedModules)
+    const courses = set(selectedCourses)
     const studyPrograms = set(selectedStudyPrograms)
     const semesters = set(selectedSemesters.map((s) => parseInt(s, 10)))
     const moduleTypes = set(selectedModuleTypes)
@@ -88,6 +91,22 @@
     const self = <T,>(value: T) => value
     const id = (item: { id: string } | null) => item?.id
     const hit = (text: string | null) => text !== null && text.toLowerCase().includes(search)
+    // Course, module, module management and teaching unit are course facts: they fold into one set
+    // of course ids per run, so an entry only checks its course.
+    const courseIds =
+      courses || modules || moduleManagers || teachingUnits
+        ? new Set(
+            Array.from(courseIndex.values())
+              .filter(
+                (c) =>
+                  has(courses, c.id) &&
+                  hasAny(modules, c.modules, self) &&
+                  hasAny(moduleManagers, c.moduleManagement, self) &&
+                  hasAny(teachingUnits, c.teachingUnits, self)
+              )
+              .map((c) => c.id)
+          )
+        : null
     // Study program, semester and module type must match on the same PO entry.
     const matchesPo = (pos: Pick<PO, 'po' | 'recommendedSemester' | 'mandatory'>[]) =>
       (!studyPrograms && !semesters && !moduleTypes) ||
@@ -108,13 +127,12 @@
       }
     }
 
-    // Schedule entries and teaching bookings; `title` is the booking title for bookings.
+    // Schedule entries and teaching bookings; `title` is the booking title for bookings. The search
+    // also matches the course name and abbreviation and the titles and abbreviations of its modules.
     const matchesScheduleEntry = (title: string, raw: ScheduleEntry) =>
-      (!search || hit(title) || hit(raw.moduleTitle) || hit(raw.moduleAbbrev)) &&
-      hasAny(teachingUnits, raw.teachingUnits, self) &&
+      (!search || hit(title) || courseIndex.get(raw.course)?.text.includes(search)) &&
+      has(courseIds, raw.course) &&
       has(courseTypes, raw.courseType) &&
-      has(modules, raw.module) &&
-      hasAny(moduleManagers, raw.moduleManagement, id) &&
       hasAny(lecturers, raw.lecturer, id) &&
       hasAny(rooms, raw.rooms, id) &&
       matchesPo(raw.po)

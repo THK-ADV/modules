@@ -6,7 +6,7 @@ import {
   isSameScheduleDate,
   scheduleEntryFormFields,
   scheduleEntryResponseSchema,
-  scheduleManagementResponseSchema,
+  schedulePersonResponseSchema,
   schedulePoSchema,
   scheduleRoomResponseSchema,
   type ScheduleEntry
@@ -53,12 +53,12 @@ const bookingInputFields = {
 }
 
 // Note(BK5B4D): Teaching write input mirrors Note(BK5B4D) scheduleEntryInputFields
-// in schemas/schedule.ts. Keep module/courseType/rooms/po/lecturer/series/date
+// in schemas/schedule.ts. Keep course/courseType/rooms/po/lecturer/series/date
 // constraints in sync; title, note, and kind are booking-specific.
 const teachingBookingInputSchema = z.object({
   kind: z.literal('teaching'),
   ...bookingInputFields,
-  module: z.string().trim().min(1),
+  course: z.uuid(),
   courseType: courseTypeSchema,
   po: z.array(schedulePoSchema).min(1)
 })
@@ -110,7 +110,7 @@ const otherBookingResponseSchema = withDateChecks(
     title: z.string().trim().min(1),
     note: z.string().nullable(),
     rooms: z.array(scheduleRoomResponseSchema).min(1),
-    lecturer: z.array(scheduleManagementResponseSchema),
+    lecturer: z.array(schedulePersonResponseSchema),
     createdBy: z.object({
       id: z.string().trim().min(1),
       label: z.string().trim().min(1)
@@ -163,7 +163,7 @@ export function toBookingEdit(
     return {
       ...base,
       kind: 'teaching',
-      module: raw.module,
+      course: raw.course,
       courseType: raw.courseType,
       po: clonePOs(raw.po)
     }
@@ -195,7 +195,7 @@ export const otherBookingFormSchema = z.object({
 export const teachingBookingFormSchema = z.object({
   kind: z.literal('teaching'),
   ...bookingFormFields,
-  module: scheduleEntryFormFields.module,
+  course: scheduleEntryFormFields.course,
   courseType: scheduleEntryFormFields.courseType,
   pos: scheduleEntryFormFields.pos
 })

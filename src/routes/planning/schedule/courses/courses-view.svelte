@@ -36,6 +36,7 @@
     TriangleAlert
   } from '@lucide/svelte'
   import { getCoreRowModel, getPaginationRowModel } from '@tanstack/table-core'
+  import { isHttpError } from '@sveltejs/kit'
   import type { Snippet } from 'svelte'
   import { MediaQuery, SvelteSet } from 'svelte/reactivity'
   import OptionPicker from '$lib/components/option-picker.svelte'
@@ -44,7 +45,7 @@
   import RefreshButton from '$lib/components/refresh-button.svelte'
   import CoursePanel from './course-panel.svelte'
   import MergeCoursesDialog from './merge-courses-dialog.svelte'
-  import { deleteCourse, getCourses, updateCourse } from './courses.remote'
+  import { addCourseModule, deleteCourse, getCourses } from './courses.remote'
 
   let { header }: { header: Snippet } = $props()
 
@@ -187,17 +188,10 @@
 
   /** Adds the module to an existing course, which removes it from the modules without course. */
   async function addTo(module: CourseModule, courseId: string) {
-    const course = data.courses.find((e) => e.id === courseId)
-    if (adding || !course) return
+    if (adding) return
     adding = module.id
     try {
-      await updateCourse({
-        id: course.id,
-        name: course.name,
-        abbrev: course.abbrev,
-        phase: course.phase,
-        modules: [...course.modules.map((m) => m.id), module.id]
-      })
+      await addCourseModule({ courseId, moduleId: module.id })
     } catch (e) {
       errorMessage = getErrorMessage(e)
     } finally {
@@ -237,10 +231,12 @@
 
   let deleting = $state<Course | null>(null)
   let deleteError = $state<string>()
+  let referenced = $state(false)
   let deletingBusy = $state(false)
 
   function confirmDelete(course: Course) {
     deleteError = undefined
+    referenced = false
     deleting = course
   }
 
@@ -255,9 +251,16 @@
       deleting = null
     } catch (e) {
       deleteError = getErrorMessage(e)
+      referenced = isHttpError(e) && e.status === 409
     } finally {
       deletingBusy = false
     }
+  }
+
+  /** Selects the referenced course for merging instead of deleting it. */
+  function selectForMerge() {
+    if (deleting) selected.add(deleting.id)
+    deleting = null
   }
 </script>
 
@@ -625,22 +628,38 @@
     <Dialog.Header>
       <Dialog.Title>Veranstaltung löschen</Dialog.Title>
       <Dialog.Description>
-        Die Veranstaltung {deleting?.name} wird gelöscht; ihre Module bleiben unverändert.
+        Die Veranstaltung {deleting?.name} wird gelöscht; ihre Module bleiben unverändert. Veranstaltungen
+        mit Terminen oder Buchungen können nicht gelöscht werden.
       </Dialog.Description>
     </Dialog.Header>
     {#if deleteError}
-      <p class="text-destructive text-sm" role="alert">{deleteError}</p>
+      <div class="space-y-1 text-sm" role="alert">
+        <p class="text-destructive">{deleteError}</p>
+        {#if referenced}
+          <p class="text-muted-foreground">
+            Führen Sie die Veranstaltung stattdessen mit einer anderen zusammen, damit alle Verweise
+            erhalten bleiben.
+          </p>
+        {/if}
+      </div>
     {/if}
     <Dialog.Footer class="gap-2">
       <Button variant="outline" onclick={() => (deleting = null)}>Abbrechen</Button>
-      <Button variant="destructive" onclick={remove}>
-        {#if deletingBusy}
-          <LoaderCircle class="animate-spin motion-reduce:animate-none" aria-hidden="true" />
-        {:else}
-          <Trash2 aria-hidden="true" />
-        {/if}
-        Löschen
-      </Button>
+      {#if referenced}
+        <Button onclick={selectForMerge}>
+          <Merge aria-hidden="true" />
+          Zum Zusammenführen auswählen
+        </Button>
+      {:else}
+        <Button variant="destructive" onclick={remove}>
+          {#if deletingBusy}
+            <LoaderCircle class="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          {:else}
+            <Trash2 aria-hidden="true" />
+          {/if}
+          Löschen
+        </Button>
+      {/if}
     </Dialog.Footer>
   </Dialog.Content>
 </Dialog.Root>

@@ -49,7 +49,7 @@ function toBookingWriteRequest(entry: BookingCreate | BookingEdit) {
     end: entry.end.toISOString()
   }
   return isTeachingKind(entry)
-    ? { ...base, module: entry.module, courseType: entry.courseType, po: entry.po }
+    ? { ...base, course: entry.course, courseType: entry.courseType, po: entry.po }
     : base
 }
 

@@ -39,6 +39,22 @@ export const createCourse = command(courseWriteSchema, async (course) => {
   return created
 })
 
+export const addCourseModule = command(
+  z.object({ courseId: z.uuid(), moduleId: z.uuid() }),
+  async ({ courseId, moduleId }) => {
+    const { fetch } = getRequestEvent()
+    await fetchBackend(
+      fetch,
+      `${courses}/${courseId}/modules/${moduleId}`,
+      'Modul konnte nicht hinzugefügt werden',
+      {
+        method: 'PUT'
+      }
+    )
+    await getCourses().refresh()
+  }
+)
+
 /** Replaces name, abbreviation, phase and modules of the course. */
 export const updateCourse = command(
   courseWriteSchema.extend({ id: z.uuid() }),
@@ -56,6 +72,7 @@ export const updateCourse = command(
   }
 )
 
+/** Fails with 409 and the backend message if a schedule entry, draft entry or booking references the course. */
 export const deleteCourse = command(z.uuid(), async (id) => {
   const { fetch } = getRequestEvent()
   await fetchBackend(fetch, `${courses}/${id}`, 'Veranstaltung konnte nicht gelöscht werden', {

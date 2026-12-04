@@ -258,6 +258,7 @@
   import type { Snippet } from 'svelte'
   import * as Avatar from '$lib/components/ui/avatar/index.js'
   import { Badge } from '$lib/components/ui/badge'
+  import StudyProgramRow from '$lib/components/study-program-row.svelte'
   import * as Card from '$lib/components/ui/card/index.js'
   import { Separator } from '$lib/components/ui/separator'
   import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js'
@@ -391,40 +392,37 @@
 {/snippet}
 
 {#snippet studyPrograms(studyPrograms: ReturnType<typeof createStudyPrograms>)}
-  <div class="space-y-1.5">
+  <ul class="space-y-1.5">
     {#each studyPrograms as studyProgram, index (index)}
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-        <div class="flex flex-wrap items-center gap-1">
-          <span class="font-medium">{studyProgram.studyProgram}</span>
-          {#each studyProgram.poVersions as poVersion (poVersion)}
-            <Badge variant="outline">PO-{poVersion}</Badge>
-          {/each}
-          {#each studyProgram.specializations as specialization (specialization.abbrev)}
-            <Tooltip.Provider>
-              <Tooltip.Root>
-                <Tooltip.Trigger>
-                  <Badge
-                    variant="outline"
-                    class="cursor-help border-blue-200 bg-blue-100 text-blue-800"
-                  >
-                    {specialization.abbrev}
-                  </Badge>
-                </Tooltip.Trigger>
-                <Tooltip.Content>
-                  <p>Schwerpunkt: {specialization.label}</p>
-                </Tooltip.Content>
-              </Tooltip.Root>
-            </Tooltip.Provider>
-          {/each}
-        </div>
-        <div class="text-muted-foreground text-sm whitespace-nowrap sm:text-right">
-          {studyProgram.semester.length > 0 ? `Sem. ${studyProgram.semester.join(', ')}` : 'N/A'}
-        </div>
-      </div>
+      <StudyProgramRow
+        label={studyProgram.studyProgram}
+        versions={studyProgram.poVersions}
+        trailing={studyProgram.semester.length > 0
+          ? `Sem. ${studyProgram.semester.join(', ')}`
+          : 'N/A'}
+      >
+        {#each studyProgram.specializations as specialization (specialization.abbrev)}
+          <Tooltip.Provider>
+            <Tooltip.Root>
+              <Tooltip.Trigger>
+                <Badge
+                  variant="outline"
+                  class="cursor-help border-blue-200 bg-blue-100 text-blue-800"
+                >
+                  {specialization.abbrev}
+                </Badge>
+              </Tooltip.Trigger>
+              <Tooltip.Content>
+                <p>Schwerpunkt: {specialization.label}</p>
+              </Tooltip.Content>
+            </Tooltip.Root>
+          </Tooltip.Provider>
+        {/each}
+      </StudyProgramRow>
     {:else}
-      <p class="font-medium">Keine Zuordnung</p>
+      <li class="text-sm font-medium">Keine Zuordnung</li>
     {/each}
-  </div>
+  </ul>
 {/snippet}
 
 {#snippet moduleLinks(modules: ModuleShort[])}

@@ -13,6 +13,7 @@
   import { PagedSearch } from '../paged-search.svelte'
   import CommandShowMore from '../command-show-more.svelte'
   import type { ModuleFilterOption } from './types'
+  import OptionDetail from './option-detail.svelte'
 
   interface CommonProps {
     label: string
@@ -22,6 +23,7 @@
     maxVisibleBadges?: number
     width?: string
     disabled?: boolean
+    searchPlaceholder?: string
   }
 
   type FormProps = CommonProps & {
@@ -56,6 +58,7 @@
     width = 'w-[min(100vw-1.5rem,560px)]',
     modificationStatus,
     disabled = false,
+    searchPlaceholder = 'Modul suchen…',
     handleSelect,
     clearFilters
   }: Props = $props()
@@ -243,7 +246,7 @@
     <Command.Root shouldFilter={false}>
       <Command.Input
         bind:value={query.text}
-        placeholder="Modul suchen..."
+        placeholder={searchPlaceholder}
         class="h-8 border-0 shadow-none focus:ring-0"
       />
       <Command.List class="max-h-[360px]">
@@ -284,20 +287,18 @@
                       >
                         {option.abbreviation}
                       </Badge>
-                      <Badge
-                        variant="outline"
-                        class="text-muted-foreground h-5 shrink-0 rounded-sm px-1.5 text-[0.6875rem] font-normal"
-                      >
-                        {option.ectsLabel}
-                      </Badge>
+                      {#if option.ectsLabel}
+                        <Badge
+                          variant="outline"
+                          class="text-muted-foreground h-5 shrink-0 rounded-sm px-1.5 text-[0.6875rem] font-normal"
+                        >
+                          {option.ectsLabel}
+                        </Badge>
+                      {/if}
                     </div>
                   </div>
 
-                  {#if option.managementLabel}
-                    <span class="text-muted-foreground truncate text-xs leading-snug">
-                      {option.managementLabel}
-                    </span>
-                  {/if}
+                  <OptionDetail {option} />
                 </div>
               </Command.Item>
             {/each}

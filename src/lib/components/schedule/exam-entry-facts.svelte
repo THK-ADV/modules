@@ -1,30 +1,14 @@
 <script lang="ts" module>
   import { examExaminers, type ExamEntry, type ExamPO } from '$lib/schemas/exam-planning'
   import type { StudyProgram } from '$lib/schemas/study-program'
-  import {
-    fmtList,
-    fmtPersonInitialFirst,
-    fmtStudyProgram,
-    fmtStudyProgramName
-  } from '$lib/formats'
-
-  type POKey = Pick<ExamPO, 'po' | 'specialization'>
-  const findStudyProgram = (po: POKey, programs: StudyProgram[]) =>
-    programs.find(
-      (sp) => sp.po.id === po.po && (sp.specialization?.id ?? null) === po.specialization
-    )
+  import { fmtList, fmtPersonInitialFirst, fmtStudyProgram } from '$lib/formats'
+  import StudyProgramFacts, { findStudyProgram, fmtDegrees } from './study-program-facts.svelte'
 
   /** Label of a PO relation, the PO id if the study program is unknown. */
-  export function fmtExamPO(po: POKey, programs: StudyProgram[]) {
+  export function fmtExamPO(po: Pick<ExamPO, 'po' | 'specialization'>, programs: StudyProgram[]) {
     const sp = findStudyProgram(po, programs)
     return sp ? fmtStudyProgram(sp) : (po.specialization ?? po.po)
   }
-
-  /** Degrees of the study programs, e.g. "B.Eng., B.Sc.". */
-  const fmtExamDegrees = (pos: POKey[], programs: StudyProgram[]) =>
-    [...new Set(pos.flatMap((po) => findStudyProgram(po, programs)?.degree.deLabel ?? []))]
-      .toSorted()
-      .join(', ')
 
   /** Degrees, first examiners and assessment methods of an appointment, shown below its name. */
   export const examSubtitle = (
@@ -33,7 +17,7 @@
     programs: StudyProgram[]
   ) =>
     [
-      fmtExamDegrees(entry.po, programs),
+      fmtDegrees(entry.po, programs),
       examExaminers(entry)
         .map((e) => e.label)
         .join(', '),
@@ -44,8 +28,8 @@
 </script>
 
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { BookOpen, GraduationCap, MapPin } from '@lucide/svelte'
+  import { resolve } from '$app/paths'
+  import { BookOpen, MapPin } from '@lucide/svelte'
 
   let {
     entry,
@@ -58,23 +42,6 @@
     editing?: boolean
   } = $props()
 
-  /** Study programs with their POs, as in the module details; the degree is in the subtitle. */
-  const programs = $derived.by(() => {
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local to the derivation
-    const groups = new Map<string, { key: string; label: string; versions: Set<number> }>()
-    for (const po of entry.po) {
-      const sp = findStudyProgram(po, studyPrograms)
-      const label = sp ? fmtStudyProgramName(sp) : (po.specialization ?? po.po)
-      const key = `${sp?.degree.id}|${label}`
-      const group = groups.get(key) ?? { key, label, versions: new Set() }
-      if (sp) group.versions.add(sp.po.version)
-      groups.set(key, group)
-    }
-    return [...groups.values()]
-      .map((g) => ({ ...g, versions: [...g.versions].toSorted((a, b) => a - b) }))
-      .toSorted((a, b) => a.label.localeCompare(b.label, 'de'))
-  })
-
   /** Partition criteria of the rooms; a single one is named once in the section label. */
   const criteria = $derived([...new Set(entry.rooms.flatMap((r) => r.partitionBy ?? []))])
   const partitioned = $derived(entry.rooms.some((r) => r.partitionValue))
@@ -82,7 +49,9 @@
 
 {#snippet label(icon: typeof MapPin, text: string)}
   {@const Icon = icon}
-  <span class="text-muted-foreground flex items-center gap-2 text-xs font-medium">
+  <span
+    class="text-muted-foreground flex items-center gap-2 text-xs font-medium tracking-wide uppercase"
+  >
     <Icon class="size-4" aria-hidden="true" />
     {text}
   </span>
@@ -94,7 +63,11 @@
     <ul class="space-y-1 text-sm">
       {#each entry.modules as module (module.id)}
         <li>
-          {module.title}
+          <a
+            href={resolve('/modules/[id=uuid]', { id: module.id })}
+            class="decoration-muted-foreground/50 hover:decoration-foreground focus-visible:ring-ring/50 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px]"
+            >{module.title}</a
+          >
           <span class="text-muted-foreground"
             >· {module.abbrev} · {module.ects.toLocaleString('de-DE')} ECTS</span
           >
@@ -153,18 +126,4 @@
   </div>
 {/if}
 
-{#if programs.length}
-  <div class="flex flex-col gap-2">
-    {@render label(GraduationCap, 'Studiengänge')}
-    <ul class="space-y-1.5 text-sm">
-      {#each programs as row (row.key)}
-        <li class="flex flex-wrap items-center gap-1">
-          <span class="font-medium">{row.label}</span>
-          {#each row.versions as version (version)}
-            <Badge variant="outline">PO {version}</Badge>
-          {/each}
-        </li>
-      {/each}
-    </ul>
-  </div>
-{/if}
+<StudyProgramFacts pos={entry.po} {studyPrograms} />

@@ -1,5 +1,9 @@
 import { browser } from '$app/environment'
-import type { ModuleFilterOption } from '$lib/components/module-filter/types'
+import {
+  indexCourses,
+  type IndexedCourse,
+  type ModuleFilterOption
+} from '$lib/components/module-filter/types'
 import { type StudyProgramFilterOption } from '$lib/components/study-program-filter'
 import { toStudyProgramFilterOption } from '$lib/components/study-program-filter/options'
 import type { FilterData } from '$lib/components/filter-option.svelte'
@@ -38,6 +42,9 @@ export function createScheduleFilter(prefix: FilterType) {
     { id: 'tutorial', label: 'Tutorium', badge: 'T' }
   ]
   let modules: ModuleFilterOption[] = $state.raw([])
+  let courses: ModuleFilterOption[] = $state.raw([])
+  // Resolves what schedule entries leave to their course; built once per options load.
+  let courseIndex: ReadonlyMap<string, IndexedCourse> = $state.raw(indexCourses([], [], []))
   let studyPrograms: StudyProgramFilterOption[] = $state.raw([])
   let studyProgramsWithSpecialization: StudyProgram[] = $state.raw([])
   const semesters = getSemesterOptions()
@@ -51,6 +58,7 @@ export function createScheduleFilter(prefix: FilterType) {
   let selectedTeachingUnits: string[] = $state([])
   let selectedCourseTypes: string[] = $state([])
   let selectedModules: string[] = $state([])
+  let selectedCourses: string[] = $state([])
   let selectedStudyPrograms: string[] = $state([])
   let selectedSemesters: string[] = $state([])
   let selectedLecturers: string[] = $state([])
@@ -59,13 +67,14 @@ export function createScheduleFilter(prefix: FilterType) {
   let selectedModuleTypes: string[] = $state([])
 
   // Fields an active filter needs but a source lacks, phrased to follow "<Quelle> haben …".
-  // Campus and faculty events have none of the teaching fields; exams have no course type or module management.
+  // Campus and faculty events have none of the teaching fields; exams have no course, course type or module management.
   const eventsMissing = $derived(
     [
       selectedTeachingUnits.length > 0 && 'keine Lehreinheit',
       selectedSemesters.length > 0 && 'kein Fachsemester',
       selectedStudyPrograms.length > 0 && 'keinen Studiengang',
       selectedModules.length > 0 && 'kein Modul',
+      selectedCourses.length > 0 && 'keine Veranstaltung',
       selectedModuleTypes.length > 0 && 'keine Modulart',
       selectedCourseTypes.length > 0 && 'keine Kursart',
       showModuleManagementFilter &&
@@ -75,6 +84,7 @@ export function createScheduleFilter(prefix: FilterType) {
   )
   const examsMissing = $derived(
     [
+      selectedCourses.length > 0 && 'keine Veranstaltung',
       selectedCourseTypes.length > 0 && 'keine Kursart',
       showModuleManagementFilter &&
         selectedModuleManagers.length > 0 &&
@@ -103,6 +113,7 @@ export function createScheduleFilter(prefix: FilterType) {
     selectedTeachingUnits = getArrayFromLocalStorage(`${prefix}-selected-teaching-units`)
     selectedCourseTypes = getArrayFromLocalStorage(`${prefix}-selected-course-types`)
     selectedModules = getArrayFromLocalStorage(`${prefix}-selected-modules`)
+    selectedCourses = getArrayFromLocalStorage(`${prefix}-selected-courses`)
     selectedStudyPrograms = getArrayFromLocalStorage(`${prefix}-selected-study-programs`)
     selectedSemesters = getArrayFromLocalStorage(`${prefix}-selected-semesters`)
     selectedLecturers = getArrayFromLocalStorage(`${prefix}-selected-lecturers`)
@@ -128,6 +139,7 @@ export function createScheduleFilter(prefix: FilterType) {
       sem: selectedSemesters,
       sp: selectedStudyPrograms,
       mod: selectedModules,
+      co: selectedCourses,
       mt: selectedModuleTypes,
       ct: selectedCourseTypes,
       mm: selectedModuleManagers,
@@ -239,6 +251,27 @@ export function createScheduleFilter(prefix: FilterType) {
     clearSelectedModules() {
       selectedModules = []
       save('selected-modules', [])
+    },
+    get courses() {
+      return courses
+    },
+    get courseIndex() {
+      return courseIndex
+    },
+    get selectedCourses() {
+      return selectedCourses
+    },
+    selectCourse(id: string) {
+      if (selectedCourses.includes(id)) {
+        selectedCourses = selectedCourses.filter((x) => x !== id)
+      } else {
+        selectedCourses = [...selectedCourses, id]
+      }
+      save('selected-courses', selectedCourses)
+    },
+    clearSelectedCourses() {
+      selectedCourses = []
+      save('selected-courses', [])
     },
     get studyPrograms() {
       return studyPrograms
@@ -393,6 +426,7 @@ export function createScheduleFilter(prefix: FilterType) {
       selectedSemesters = getShareList(params, 'sem')
       selectedStudyPrograms = getShareList(params, 'sp')
       selectedModules = getShareList(params, 'mod')
+      selectedCourses = getShareList(params, 'co')
       selectedModuleTypes = getShareList(params, 'mt')
       selectedCourseTypes = getShareList(params, 'ct')
       selectedModuleManagers = showModuleManagementFilter ? getShareList(params, 'mm') : []
@@ -414,6 +448,7 @@ export function createScheduleFilter(prefix: FilterType) {
       this.clearSelectedTeachingUnits()
       this.clearSelectedCourseTypes()
       this.clearSelectedModules()
+      this.clearSelectedCourses()
       this.clearSelectedStudyPrograms()
       this.clearSelectedSemesters()
       this.clearSelectedLecturers()
@@ -430,6 +465,7 @@ export function createScheduleFilter(prefix: FilterType) {
       if (
         teachingUnits.length &&
         modules.length &&
+        courses.length &&
         studyPrograms.length &&
         identities.length &&
         rooms.length
@@ -443,6 +479,8 @@ export function createScheduleFilter(prefix: FilterType) {
       if (!browser || !options) return
       teachingUnits = options.teachingUnits
       modules = options.modules
+      courses = options.courses
+      courseIndex = indexCourses(options.courseOptions, options.modules, options.courses)
       studyProgramsWithSpecialization = options.studyPrograms
       // Remove POs with specialization from UI filter
       studyPrograms = options.studyPrograms

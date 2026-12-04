@@ -111,10 +111,10 @@ const scheduleEntryTimeFields = {
 }
 
 // Note(BK5B4D): Write-input fields are a twin of Note(BK5B4D) teachingBookingInputSchema
-// in schemas/booking.ts. Keep module/courseType/rooms/po/lecturer/series/date
+// in schemas/booking.ts. Keep course/courseType/rooms/po/lecturer/series/date
 // constraints in sync.
 const scheduleEntryInputFields = {
-  module: z.string().trim().min(1),
+  course: z.uuid(),
   courseType: courseTypeSchema,
   ...scheduleEntryTimeFields,
   rooms: z.array(z.string().trim().min(1)).min(1),
@@ -188,20 +188,18 @@ export const backendDateTimeResponseSchema = z.iso
   .datetime({ offset: true })
   .transform((value) => new Date(value))
 
-export const scheduleManagementResponseSchema = z.object({
+export const schedulePersonResponseSchema = z.object({
   id: z.string().trim().min(1),
-  kind: z.enum(['person', 'group', 'unknown']),
   label: z.string().trim().min(1),
   abbreviation: z.string().trim().min(1)
 })
-
-export type ModuleManagement = z.infer<typeof scheduleManagementResponseSchema>
 
 export const scheduleRoomResponseSchema = z.object({
   id: z.string().trim().min(1),
   abbrev: z.string().trim().min(1)
 })
 
+/** Carries what the calendar tile shows; the course options resolve modules, managers and teaching units. */
 export const scheduleEntryResponseSchema = z
   .object({
     id: z.string().trim().min(1),
@@ -209,13 +207,11 @@ export const scheduleEntryResponseSchema = z
     end: backendDateTimeResponseSchema,
     courseType: courseTypeSchema,
     rooms: z.array(scheduleRoomResponseSchema).min(1),
-    module: z.string().trim().min(1),
-    moduleTitle: z.string().trim().min(1),
-    moduleAbbrev: z.string().trim().min(1),
-    moduleManagement: z.array(scheduleManagementResponseSchema),
-    lecturer: z.array(scheduleManagementResponseSchema),
-    teachingUnits: z.array(z.string().trim().min(1)),
-    po: z.array(schedulePoSchema).min(1),
+    course: z.uuid(),
+    courseName: z.string().trim().min(1),
+    courseAbbrev: z.string().trim().min(1),
+    lecturer: z.array(schedulePersonResponseSchema),
+    po: z.array(schedulePoSchema),
     seriesId: z.string()
   })
   .refine(({ start, end }) => end > start, {
@@ -253,9 +249,6 @@ export const scheduleSeriesOccurrenceListResponseSchema = z.array(
   scheduleSeriesOccurrenceResponseSchema
 )
 
-export const scheduleLecturerOptionListResponseSchema = z.array(z.string().trim().min(1))
-export const schedulePoOptionListResponseSchema = z.array(schedulePoSchema)
-
 export const calendarHolidayListResponseSchema = z.array(
   z.object({
     date: z.iso.date(),
@@ -280,7 +273,7 @@ export type SemesterPlanEntry = z.infer<typeof semesterPlanEntryListResponseSche
 
 // Client-side forms
 export const scheduleEntryFormFields = {
-  module: z.string().min(1, 'Modulbezeichnung erforderlich'),
+  course: z.string().min(1, 'Veranstaltung erforderlich'),
   rooms: z.array(z.string()).min(1, 'Mindestens ein Raum erforderlich'),
   courseType: courseTypeSchema,
   pos: z

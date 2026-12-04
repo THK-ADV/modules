@@ -59,7 +59,7 @@
         {form}
         name="lecturers"
         label="Dozierende"
-        description="Dozierende sind aktive Lehrende im Modul. Diese Information wird im Stundenplan berücksichtigt."
+        description="Dozierende sind aktive Lehrende im Modul. Diese Information wird im Veranstaltungsplan berücksichtigt."
         options={identityOptions}
         bind:value={$formData.lecturers}
         {errors}

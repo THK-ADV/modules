@@ -18,6 +18,7 @@
     LifeBuoy,
     Megaphone,
     Pencil,
+    Presentation,
     Search,
     Shield,
     Signature,
@@ -121,9 +122,18 @@
   <Sidebar.Group>
     <Sidebar.GroupLabel>Veranstaltungen</Sidebar.GroupLabel>
     <Sidebar.Menu>
+      {#if userInfo?.hasSchedulePlanningPrivileges}
+        <Sidebar.MenuItem>
+          {@render navButton('/planning/schedule/courses', Presentation)}
+        </Sidebar.MenuItem>
+      {/if}
       {#if userInfo?.hasSchedulePlanningViewPrivileges}
         <Sidebar.MenuItem>
-          {@render navButton('/planning/schedule', CalendarCog)}
+          {@render navButton(
+            '/planning/schedule',
+            CalendarCog,
+            isActive('/planning/schedule') && !isActive('/planning/schedule/courses')
+          )}
         </Sidebar.MenuItem>
       {/if}
       {#if userInfo?.hasScheduleBookingPrivileges && !userInfo.hasSchedulePlanningPrivileges}

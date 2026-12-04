@@ -342,8 +342,7 @@
 
     // Misc section
     participants: 'misc',
-    moduleRelation: 'misc',
-    taughtWith: 'misc'
+    moduleRelation: 'misc'
   } as const
 
   // Compile-time check: Ensure every form field has an error-to-section mapping

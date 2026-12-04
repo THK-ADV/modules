@@ -33,6 +33,7 @@
       selectedTeachingUnits,
       selectedCourseTypes,
       selectedModules,
+      selectedCourses,
       selectedStudyPrograms,
       selectedSemesters,
       selectedLecturers,
@@ -47,6 +48,7 @@
       selectedTeachingUnits.length > 0 ||
       selectedCourseTypes.length > 0 ||
       selectedModules.length > 0 ||
+      selectedCourses.length > 0 ||
       selectedStudyPrograms.length > 0 ||
       selectedSemesters.length > 0 ||
       selectedLecturers.length > 0 ||
@@ -99,6 +101,7 @@
       selectedTeachingUnits,
       selectedCourseTypes,
       selectedModules,
+      selectedCourses,
       selectedStudyPrograms,
       selectedSemesters,
       selectedLecturers,
@@ -116,6 +119,9 @@
       count++
     }
     if (selectedModules.length > 0) {
+      count++
+    }
+    if (selectedCourses.length > 0) {
       count++
     }
     if (selectedStudyPrograms.length > 0) {
@@ -209,6 +215,15 @@
     clearFilters={scheduleFilter.clearSelectedModules}
     maxVisibleBadges={2}
   />
+  <ModuleMultiSelect
+    value={scheduleFilter.selectedCourses}
+    handleSelect={scheduleFilter.selectCourse}
+    label="Veranstaltung"
+    searchPlaceholder="Veranstaltung suchen…"
+    options={scheduleFilter.courses}
+    clearFilters={scheduleFilter.clearSelectedCourses}
+    maxVisibleBadges={2}
+  />
   <FilterOption
     filterValues={scheduleFilter.selectedModuleTypes}
     handleSelect={scheduleFilter.selectModuleType}
@@ -286,7 +301,7 @@
 
   <div class="flex items-center gap-2">
     <Checkbox id="source-schedule" bind:checked={scheduleFilter.showSchedule} />
-    <Label for="source-schedule" class="cursor-pointer text-sm font-normal">Stundenplan</Label>
+    <Label for="source-schedule" class="cursor-pointer text-sm font-normal">Veranstaltungen</Label>
   </div>
 
   <div class="flex items-center gap-2">
@@ -337,7 +352,7 @@
     <div class="w-full min-w-0 flex-1 md:w-auto">
       <div class="relative w-full md:w-md">
         <Input
-          placeholder="Suche nach Titel, Modul oder Kürzel…"
+          placeholder="Suche nach Titel, Veranstaltung, Modul oder Kürzel…"
           class={cn(
             'border-muted-foreground/20 focus-visible:border-primary focus-visible:ring-primary/20 h-10 w-full border-2 text-sm transition-colors focus-visible:ring-2',
             showSearchShortcut ? 'pr-10' : 'pr-3'

@@ -81,7 +81,7 @@
   <div class="space-y-2">
     <h2 class="text-3xl font-bold tracking-tight">Semesterkalender</h2>
     <p class="text-muted-foreground text-sm">
-      Kalender mit Einträgen zum Stundenplan, Prüfungen, Semesterplan und Feiertagen.
+      Kalender mit Semesterplan, Veranstaltungen, Campus-Events, Prüfungen und Feiertagen.
     </p>
   </div>
 
@@ -100,7 +100,7 @@
     <ScheduleEntryDetailsDialog
       onClose={() => (selectedScheduleEntry = null)}
       entry={selectedScheduleEntry}
-      studyPrograms={scheduleFilter.studyProgramsWithSpecialization}
+      filter={scheduleFilter}
       showBookingMetadata={false}
     />
   {/if}

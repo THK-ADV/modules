@@ -14,13 +14,13 @@ import {
   missingPartition,
   openPositions,
   overlappingDuties,
-  plural,
   putEntry,
-  stateBadge,
   staffingError,
   type PlanningLabels,
   type Staffing
 } from '../exam-planning'
+import { plural } from '$lib/formats'
+import { stateBadge } from '$lib/utils'
 
 type SavedRoom = ExamEntryDraft['rooms'][number]
 

@@ -28,7 +28,7 @@
     UsersRound
   } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
-  import OptionPicker from '../planning/exam/(components)/option-picker.svelte'
+  import OptionPicker from '$lib/components/option-picker.svelte'
   import {
     getInvigilationLabels,
     getPastInvigilations,

@@ -192,8 +192,8 @@
     <div class="space-y-2">
       <h2 class="text-3xl font-bold tracking-tight">Einzelbuchung</h2>
       <p class="text-muted-foreground text-sm">
-        Lehrveranstaltungen, Campus-Events und Fakultäts-Events außerhalb der Stundenplanung anlegen
-        und bearbeiten.
+        Lehrveranstaltungen, Campus-Events und Fakultäts-Events außerhalb der Veranstaltungsplanung
+        anlegen und bearbeiten.
       </p>
     </div>
     <Button class="shrink-0" onclick={() => (pendingCreate = {})}>
@@ -231,7 +231,7 @@
   {#if selectedScheduleEntry}
     <ScheduleEntryDetailsDialog
       entry={selectedScheduleEntry}
-      studyPrograms={schedulePlanningFilter.studyProgramsWithSpecialization}
+      filter={schedulePlanningFilter}
       onClose={() => (selectedScheduleEntry = null)}
     />
   {/if}

@@ -14,8 +14,6 @@
   // svelte-ignore state_referenced_locally
   const participantsStatus = data.fieldStatuses?.participants
   // svelte-ignore state_referenced_locally
-  const taughtWithStatus = data.fieldStatuses?.taughtWith
-  // svelte-ignore state_referenced_locally
   const moduleRelationStatus = data.fieldStatuses?.moduleRelation
 
   const form = getModuleFormContext()
@@ -58,15 +56,6 @@
       if (!$formData.participants.min && !$formData.participants.max) {
         $formData.participants = null
       }
-    }
-  }
-
-  let taughtWith = {
-    get value() {
-      return $formData.taughtWith ?? []
-    },
-    set value(newValue: string[]) {
-      $formData.taughtWith = newValue
     }
   }
 
@@ -136,34 +125,6 @@
           <Form.FieldErrors />
         </Form.Field>
       </div>
-    </div>
-  </div>
-
-  <div class="space-y-5 {taughtWithStatus ? getFieldHighlightClasses(taughtWithStatus) : ''}">
-    <div class="space-y-2 border-b pb-4">
-      <div class="flex items-center justify-between">
-        <h4 class="text-foreground text-base font-medium">Gemeinsame Veranstaltung (optional)</h4>
-        {#if taughtWithStatus}
-          <ModificationIndicator status={taughtWithStatus} iconOnly={false} inline={true} />
-        {/if}
-      </div>
-      <p class="text-muted-foreground text-sm">
-        Das Modul wird mit einem anderen Modul gemeinsam gelehrt. Wird häufig für inhaltlich
-        verwandte Module verwendet.
-      </p>
-    </div>
-
-    <div class="space-y-5">
-      <ModuleMultiSelect
-        {form}
-        name="taughtWith"
-        label="Wird gelehrt mit"
-        description="Gemeinsam gelehrte Module werden im Stundenplan zusammengefasst und für die unterschiedlichen Studiengänge mit dem jeweiligem Modulnamen angezeigt."
-        options={moduleOptions}
-        bind:value={taughtWith.value}
-        {errors}
-        width="w-[500px]"
-      />
     </div>
   </div>
 

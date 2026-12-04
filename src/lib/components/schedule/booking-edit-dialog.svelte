@@ -46,7 +46,7 @@
   import BookingMetadataView from './booking-metadata.svelte'
   import ScheduleEntryPoField from './schedule-entry-po-field.svelte'
   import ScheduleEntryUpdateScopeDialog from './schedule-entry-update-scope-dialog.svelte'
-  import { getLecturers, getPOs } from './schedule.remote'
+  import { getCourseDefaults } from './schedule.remote'
 
   type PendingAction = 'save' | 'delete'
   type SaveIntent = 'save' | 'duplicate'
@@ -100,7 +100,7 @@
     }
     if (isTeachingKind(lhs) && isTeachingKind(rhs)) {
       return (
-        lhs.module !== rhs.module ||
+        lhs.course !== rhs.course ||
         lhs.courseType !== rhs.courseType ||
         !posEqual(lhs.po, mergePOs(rhs.po))
       )
@@ -123,7 +123,7 @@
           start: entry?.start ?? prefilled?.start ?? null,
           end: entry?.end ?? prefilled?.end ?? null
         },
-        module: teaching?.module ?? '',
+        course: teaching?.course ?? '',
         courseType: teaching?.courseType ?? '',
         pos: teaching ? mergePOs(teaching.po) : []
       },
@@ -132,8 +132,8 @@
         dataType: 'json',
         validators: zod4(isTeaching ? teachingBookingFormSchema : otherBookingFormSchema),
         onChange: async (event) => {
-          if (event.paths.includes('module')) {
-            await prefillModuleFields(event.get('module'))
+          if (event.paths.includes('course')) {
+            await prefillCourseFields(event.get('course'))
           }
         }
       }
@@ -239,7 +239,7 @@
       return {
         ...base,
         kind: 'teaching',
-        module: data.module,
+        course: data.course,
         courseType: data.courseType,
         po: clonePOs(data.pos)
       }
@@ -376,18 +376,15 @@
     )
   }
 
-  /** Prefills lecturers and POs for the given module */
-  async function prefillModuleFields(module: string) {
+  /** Prefills lecturers and POs of the given course */
+  async function prefillCourseFields(course: string) {
+    $formData.lecturer = []
+    $formData.pos = []
     try {
-      $formData.lecturer = []
-      $formData.pos = []
-
-      const [lecturer, pos] = await Promise.allSettled([getLecturers(module), getPOs(module)])
-      if (lecturer.status === 'fulfilled' && $formData.module === module) {
-        $formData.lecturer = lecturer.value
-      }
-      if (pos.status === 'fulfilled' && $formData.module === module) {
-        $formData.pos = mergePOs(pos.value)
+      const { lecturers, pos } = await getCourseDefaults(course)
+      if ($formData.course === course) {
+        $formData.lecturer = lecturers
+        $formData.pos = mergePOs(pos)
       }
     } catch {
       // Just swallow the error, it's not critical
@@ -511,11 +508,12 @@
             disabled={mode.id !== 'create'}
             {form}
             {errors}
-            name="module"
-            label="Modul"
-            placeholder="Modul auswählen…"
-            options={schedulePlanningFilter.modules}
-            bind:value={$formData.module}
+            name="course"
+            label="Veranstaltung"
+            placeholder="Veranstaltung auswählen…"
+            searchPlaceholder="Veranstaltung suchen…"
+            options={schedulePlanningFilter.courses}
+            bind:value={$formData.course}
           />
         {/if}
 

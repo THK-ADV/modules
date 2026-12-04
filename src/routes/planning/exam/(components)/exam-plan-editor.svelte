@@ -50,13 +50,13 @@
     labelMaps,
     offerKey,
     openPositions,
-    plural,
     preselectMethod,
     putEntry
   } from './exam-planning'
+  import { plural } from '$lib/formats'
   import ExamPoolSettings from './exam-pool-settings.svelte'
   import ExamPool from './exam-pool.svelte'
-  import RefreshButton from './refresh-button.svelte'
+  import RefreshButton from '$lib/components/refresh-button.svelte'
 
   let {
     draftId: planId,

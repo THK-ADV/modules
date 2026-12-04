@@ -1,5 +1,8 @@
 import { getRequestEvent, query } from '$app/server'
-import { createModuleFilterOptions } from '$lib/components/module-filter/types'
+import {
+  createCourseFilterOptions,
+  createModuleFilterOptions
+} from '$lib/components/module-filter/types'
 import { fmtPerson, fmtPersonShort, peopleOrdering } from '$lib/formats'
 import {
   identityOptionSchema,
@@ -8,6 +11,7 @@ import {
   roomOptionSchema,
   teachingUnitOptionSchema
 } from '$lib/schemas/module-options'
+import { courseOptionSchema } from '$lib/schemas/courses'
 import { studyProgramSchema } from '$lib/schemas/study-program'
 import { fetchBackendJson } from '$lib/server/backend/http'
 import { z } from 'zod/v4'
@@ -45,9 +49,10 @@ export const getModuleFilterOptions = query(async () => {
 
 /** Options of the calendar filter in one request; planning (`spf`) includes all unexpired POs. */
 export const getScheduleFilterOptions = query(z.enum(['sf', 'spf']), async (prefix) => {
-  const [teachingUnits, modules, studyPrograms, identities, rooms] = await Promise.all([
+  const [teachingUnits, modules, courses, studyPrograms, identities, rooms] = await Promise.all([
     fetchOptions('/api/teachingUnits', teachingUnitOptionSchema),
     fetchOptions('/api/modules?source=live', moduleCoreSchema),
+    fetchOptions('/api/courses/options', courseOptionSchema),
     fetchOptions(
       `/api/studyPrograms?filter=${prefix === 'spf' ? 'not-expired' : 'currently-active'}`,
       studyProgramSchema
@@ -62,6 +67,8 @@ export const getScheduleFilterOptions = query(z.enum(['sf', 'spf']), async (pref
       badge: tu.label.slice(0, 3).toUpperCase()
     })),
     modules: createModuleFilterOptions(modules),
+    courses: createCourseFilterOptions(courses, modules),
+    courseOptions: courses,
     studyPrograms,
     identities,
     rooms: rooms.map((r) => ({ id: r.id, label: r.abbrev, badge: r.abbrev }))

@@ -52,8 +52,9 @@
           </p>
         </div>
         <p class="text-muted-foreground max-w-xl text-lg leading-relaxed">
-          Zentrale Plattform für Modulbeschreibungen, Modulhandbücher, Stundenpläne und
-          Prüfungslisten aller Studiengänge der Fakultät für Informatik und Ingenieurwissenschaften.
+          Zentrale Plattform für Modulbeschreibungen, Modulhandbücher, Prüfungslisten sowie
+          Veranstaltungs- und Prüfungspläne aller Studiengänge der Fakultät für Informatik und
+          Ingenieurwissenschaften.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <Button size="lg" href={resolve('/modules')}>
@@ -62,7 +63,7 @@
           </Button>
           <Button variant="outline" size="lg" href={resolve('/schedule')}>
             <CalendarDays class="mr-2 size-4" />
-            Kalender öffnen
+            Semesterkalender öffnen
           </Button>
         </div>
       </div>
@@ -132,8 +133,8 @@
         <h2 class="text-3xl font-bold tracking-tight">Semesterkalender</h2>
         <p class="text-muted-foreground leading-relaxed">
           Behalten Sie den Überblick über Ihr Studium mit unserem integrierten Kalender. Alle
-          wichtigen Termine an einem Ort: Ihr persönlicher Stundenplan, Campus- und
-          Fakultäts-Events, Prüfungstermine, vorlesungsfreie Zeit und Feiertage.
+          wichtigen Termine an einem Ort: Veranstaltungen Ihres Studiengangs, Campus- und
+          Fakultäts-Events, Prüfungen, vorlesungsfreie Zeit und Feiertage.
         </p>
         <div class="space-y-3 pt-2">
           <div class="flex items-start gap-3">
@@ -141,9 +142,9 @@
               <div class="bg-primary size-2 rounded-full"></div>
             </div>
             <div>
-              <p class="font-medium">Stundenplan</p>
+              <p class="font-medium">Veranstaltungen</p>
               <p class="text-muted-foreground text-sm">
-                Vorlesungen, Übungen und Praktika nach Studiengang
+                Vorlesungen, Übungen, Praktika und mehr nach Studiengang
               </p>
             </div>
           </div>
@@ -154,7 +155,7 @@
             <div>
               <p class="font-medium">Campus-Events</p>
               <p class="text-muted-foreground text-sm">
-                Veranstaltungen und Buchungen rund um den Campus
+                Termine und Raumbuchungen rund um den Campus
               </p>
             </div>
           </div>
@@ -176,7 +177,7 @@
             <div>
               <p class="font-medium">Semesterplan</p>
               <p class="text-muted-foreground text-sm">
-                Vorlesungsfreie Zeit, Blockwochen, Prüfungswochen und Feiertage
+                Vorlesungsfreie Zeit, Blockwochen und Prüfungswochen
               </p>
             </div>
           </div>
@@ -185,14 +186,14 @@
               <div class="bg-primary size-2 rounded-full"></div>
             </div>
             <div>
-              <p class="font-medium">Prüfungsplan</p>
+              <p class="font-medium">Prüfungen</p>
               <p class="text-muted-foreground text-sm">Prüfungstermine aller Studiengänge</p>
             </div>
           </div>
         </div>
         <div class="pt-4">
           <Button href={resolve('/schedule')}>
-            Zum Kalender
+            Semesterkalender öffnen
             <ArrowRight class="ml-2 size-4" />
           </Button>
         </div>
@@ -247,7 +248,7 @@
       <div class="max-w-2xl">
         <h2 class="mb-3 text-3xl font-bold tracking-tight">Was MATE bietet</h2>
         <p class="text-muted-foreground">
-          Module, Studienplanung und Prüfungen auf einer gemeinsamen Plattform
+          Module, Lehrveranstaltungen und Prüfungen auf einer gemeinsamen Plattform
         </p>
       </div>
 
@@ -328,7 +329,7 @@
                   class="text-muted-foreground size-4 opacity-60 transition-transform group-hover:translate-x-0.5"
                 />
               </div>
-              <Card.Title>Module bearbeiten</Card.Title>
+              <Card.Title>{routeLabels['/my-modules']}</Card.Title>
             </Card.Header>
             <Card.Content>
               <p class="text-muted-foreground text-sm leading-relaxed">
@@ -354,24 +355,23 @@
           <h3 class="mb-3 text-xl font-semibold">Studierende</h3>
           <p class="text-muted-foreground text-sm leading-relaxed">
             Jederzeit Zugriff auf alle relevanten Modulinformationen: Von Modulverantwortlichen bis
-            zum Arbeitsaufwand. Planen Sie Ihr Studium fundiert und gestalten Sie Ihren
-            Studienverlauf optimal.
+            zum Arbeitsaufwand. Lehrveranstaltungen, Prüfungen und Semestertermine Ihres
+            Studiengangs finden Sie im Semesterkalender.
           </p>
         </div>
         <div class="bg-card/60 rounded-xl border p-6 shadow-sm">
           <h3 class="mb-3 text-xl font-semibold">Lehrende</h3>
           <p class="text-muted-foreground text-sm leading-relaxed">
-            Pflegen und aktualisieren Sie Ihre Modulbeschreibungen eigenverantwortlich. Stellen Sie
-            sicher, dass Studierende stets aktuelle Informationen erhalten – bei reduziertem
-            administrativen Aufwand.
+            Pflegen Sie Ihre Modulbeschreibungen eigenverantwortlich und reichen Sie Änderungen zur
+            Freigabe ein. Ihre Lehrveranstaltungen, Prüfungen und Klausuraufsichten haben Sie dabei
+            stets im Blick.
           </p>
         </div>
         <div class="bg-card/60 rounded-xl border p-6 shadow-sm">
           <h3 class="mb-3 text-xl font-semibold">Verwaltung</h3>
           <p class="text-muted-foreground text-sm leading-relaxed">
-            Umfassende Übersicht über alle angebotenen Module der Fakultät. Identifizieren Sie
-            Pflicht- und Wahlmodule des aktuellen Semesters und optimieren Sie die
-            Ressourcenplanung.
+            Planen Sie Lehrveranstaltungen und Prüfungen, buchen Sie Räume und koordinieren Sie
+            Klausuraufsichten – mit Überblick über alle angebotenen Module der Fakultät.
           </p>
         </div>
       </div>

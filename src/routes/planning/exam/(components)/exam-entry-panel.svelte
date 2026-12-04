@@ -56,16 +56,16 @@
     missingPartition,
     openPositions,
     partialPartition,
-    plural,
     preselectMethod,
     staffingError,
     trimPartition,
     type LabelMaps,
     type PlanningLabels
   } from './exam-planning'
+  import { plural } from '$lib/formats'
   import ExamPicker from './exam-picker.svelte'
   import InvigilatorPicker from './invigilator-picker.svelte'
-  import OptionPicker from './option-picker.svelte'
+  import OptionPicker from '$lib/components/option-picker.svelte'
   import TimePicker from './time-picker.svelte'
 
   let {

@@ -50,7 +50,6 @@ function createModuleProtocol(form: SuperValidated<ModuleDraft>): ModuleProtocol
         required: form.data.requiredPrerequisites
       },
       po: form.data.po,
-      taughtWith: form.data.taughtWith || [],
       attendanceRequirement: form.data.attendanceRequirement,
       assessmentPrerequisite: form.data.assessmentPrerequisite
     },

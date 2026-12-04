@@ -13,9 +13,9 @@
   import { Input } from '$lib/components/ui/input/index.js'
   import * as Sheet from '$lib/components/ui/sheet/index.js'
   import * as Table from '$lib/components/ui/table/index.js'
-  import type { Exam, ExamModule } from '$lib/schemas/exams'
+  import type { Exam, ExamModule, ExamModuleOption, ExamWrite } from '$lib/schemas/exams'
   import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import { cn, stateBadge } from '$lib/utils'
   import {
     Check,
     ChevronRight,
@@ -30,12 +30,12 @@
   } from '@lucide/svelte'
   import { getCoreRowModel, getPaginationRowModel } from '@tanstack/table-core'
   import { isHttpError } from '@sveltejs/kit'
-  import { untrack, type Snippet } from 'svelte'
+  import type { Snippet } from 'svelte'
   import { MediaQuery, SvelteSet } from 'svelte/reactivity'
-  import OptionPicker from '../(components)/option-picker.svelte'
-  import { plural, stateBadge } from '../(components)/exam-planning'
-  import RefreshButton from '../(components)/refresh-button.svelte'
-  import ExamPanel, { type ExamPanelMode, type ModuleOption } from './exam-panel.svelte'
+  import OptionPicker from '$lib/components/option-picker.svelte'
+  import { plural } from '$lib/formats'
+  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import ExamPanel from './exam-panel.svelte'
   import MergeExamsDialog from './merge-exams-dialog.svelte'
   import { deleteExam, getExams, updateExam } from './exams.remote'
 
@@ -51,7 +51,7 @@
       data.exams.flatMap((e) => e.modules),
       (m) => m.id
     )
-    return new Map<string, ModuleOption>(
+    return new Map<string, ExamModuleOption>(
       [...data.modulesWithoutExam, ...[...assigned.values()].map(([m]) => m)]
         .toSorted((a, b) => a.title.localeCompare(b.title, 'de'))
         .map((m) => [m.id, { ...m, examCount: assigned.get(m.id)?.length ?? 0 }])
@@ -116,29 +116,24 @@
   // side panel
 
   const desktop = new MediaQuery('(min-width: 64rem)')
-  let mode = $state<ExamPanelMode | null>(null)
-  /** Remounts the panel for another exam, so its drafts start fresh. */
+  /** Exam or preset of a new one opened in the side panel. */
+  let opened = $state.raw<Exam | ExamWrite | null>(null)
+  const editedId = $derived(opened && 'id' in opened ? opened.id : null)
+  /** The opened exam as currently listed, or as opened until the list contains it. */
+  const shown = $derived(data.exams.find((e) => e.id === editedId) ?? opened)
+  /** Remounts the panel for another exam, so its fields start fresh. */
   let panelKey = $state(0)
-  let dirty = $state(false)
+  let editor = $state<ReturnType<typeof ExamPanel>>()
   let pendingAction = $state<(() => void) | undefined>()
-  const editedId = $derived(mode?.kind === 'edit' ? mode.exam.id : null)
-  // Reconcile only when the list changes; creation already supplies the saved exam.
-  $effect.pre(() => {
-    const exams = data.exams
-    untrack(() => {
-      if (mode?.kind !== 'edit') return
-      const id = mode.exam.id
-      const exam = exams.find((e) => e.id === id)
-      mode = exam ? { kind: 'edit', exam } : null
-    })
-  })
 
   /** Module shown in the side panel instead of an exam. */
   let previewId = $state<string | null>(null)
 
-  function openPanel(next: ExamPanelMode | null) {
+  const dirty = () => !!shown && !!editor?.isDirty()
+
+  function openPanel(next: Exam | ExamWrite | null) {
     afterDiscard(() => {
-      mode = next
+      opened = next
       previewId = null
       panelKey++
     })
@@ -146,30 +141,34 @@
 
   function openPreview(id: string) {
     afterDiscard(() => {
-      mode = null
+      opened = null
       previewId = id
     })
   }
 
   beforeNavigate((navigation) => {
-    if (!dirty) return
+    if (!dirty()) return
     navigation.cancel()
     const url = navigation.type !== 'leave' && navigation.to?.url
     if (url) pendingAction = () => goto(url)
   })
 
   function afterDiscard(action: () => void) {
-    if (dirty) pendingAction = action
+    if (dirty()) pendingAction = action
     else action()
   }
 
+  /** Closes the panel, dropping its changes, and runs the pending action. */
   function discardAndContinue() {
-    dirty = false
+    opened = null
     pendingAction?.()
     pendingAction = undefined
   }
 
-  const createFor = (m: ExamModule) => openPanel({ kind: 'create', name: m.title, modules: [m.id] })
+  const preset = (m?: ExamModule): ExamWrite => ({
+    name: m?.title ?? '',
+    modules: m ? [m.id] : []
+  })
 
   // modules without exam
 
@@ -208,7 +207,6 @@
   function openMerge() {
     if (selectedExams.length < 2) return
     afterDiscard(() => {
-      mode = null
       mergeSelection = selectedExams
       mergeOpen = true
     })
@@ -217,8 +215,7 @@
   function onMerged(target: Exam) {
     selected.clear()
     // the panel shows the merged exam if it showed one of the merged ones
-    if (editedId && mergeSelection.some((e) => e.id === editedId))
-      openPanel({ kind: 'edit', exam: target })
+    if (editedId && mergeSelection.some((e) => e.id === editedId)) openPanel(target)
     merged = true
     setTimeout(() => (merged = false), 2000)
   }
@@ -243,6 +240,7 @@
     try {
       await deleteExam(exam.id)
       selected.delete(exam.id)
+      if (editedId === exam.id) opened = null
       deleting = null
     } catch (e) {
       deleteError = getErrorMessage(e)
@@ -276,15 +274,15 @@
 {/snippet}
 
 {#snippet panel(closable: boolean)}
-  {#if mode}
+  {#if shown}
     {#key panelKey}
       <ExamPanel
-        {mode}
+        bind:this={editor}
+        value={shown}
         {modules}
         {closable}
-        bind:dirty
         onClose={() => openPanel(null)}
-        onCreated={(exam) => (mode = { kind: 'edit', exam })}
+        onCreated={(exam) => (opened = exam)}
         onDelete={confirmDelete}
       />
     {/key}
@@ -345,7 +343,7 @@
             refresh={() => getExams().refresh()}
             onError={(message) => (errorMessage = message)}
           />
-          <Button onclick={() => openPanel({ kind: 'create', name: '', modules: [] })}>
+          <Button onclick={() => openPanel(preset())}>
             <Plus aria-hidden="true" />
             Prüfung anlegen
           </Button>
@@ -361,7 +359,7 @@
                 <p class="text-muted-foreground text-xs">{m.firstExaminer.label}</p>
               </div>
               <div class="flex items-center gap-2">
-                <Button variant="ghost" size="sm" onclick={() => createFor(m)}>
+                <Button variant="ghost" size="sm" onclick={() => openPanel(preset(m))}>
                   <Plus aria-hidden="true" />
                   <span class="hidden lg:inline">Prüfung anlegen</span>
                   <span class="sr-only lg:hidden">Prüfung für {m.title} anlegen</span>
@@ -380,7 +378,7 @@
       {/if}
     </section>
 
-    <Card.Root class="gap-0 overflow-hidden shadow-none">
+    <Card.Root class="@container gap-0 overflow-hidden shadow-none">
       <Card.Header class="pb-5">
         <div class="relative w-full sm:max-w-md">
           <Search
@@ -404,10 +402,10 @@
               <Table.Head scope="col" class="w-12 pl-4 lg:pl-6">
                 <span class="sr-only">Auswahl</span>
               </Table.Head>
-              <Table.Head scope="col" class="md:w-1/4">Prüfung</Table.Head>
-              <Table.Head scope="col" class="hidden md:table-cell">Module</Table.Head>
-              <Table.Head scope="col" class="hidden w-48 md:table-cell">Erstprüfende</Table.Head>
-              <Table.Head scope="col" class="w-24 pr-4 lg:w-60 lg:pr-6">
+              <Table.Head scope="col" class="@3xl:w-1/4">Prüfung</Table.Head>
+              <Table.Head scope="col" class="hidden @3xl:table-cell">Module</Table.Head>
+              <Table.Head scope="col" class="hidden w-48 @3xl:table-cell">Erstprüfende</Table.Head>
+              <Table.Head scope="col" class="w-24 pr-4 lg:pr-6">
                 <span class="sr-only">Aktionen</span>
               </Table.Head>
             </Table.Row>
@@ -433,7 +431,7 @@
                       >Ohne Module</Badge
                     >
                   {/if}
-                  <div class="text-muted-foreground mt-1 space-y-0.5 text-xs md:hidden">
+                  <div class="text-muted-foreground mt-1 space-y-0.5 text-xs @3xl:hidden">
                     {#each exam.modules as m (m.id)}
                       <p>
                         {m.abbrev} · {m.title}{m.status !== 'active' ? ' (inaktiv)' : ''}
@@ -442,7 +440,7 @@
                     {#if exam.modules.length}<p>{examiners(exam)}</p>{/if}
                   </div>
                 </Table.Cell>
-                <Table.Cell class="hidden py-4 align-top whitespace-normal md:table-cell">
+                <Table.Cell class="hidden py-4 align-top whitespace-normal @3xl:table-cell">
                   <ul class="space-y-1 text-sm">
                     {#each exam.modules as m (m.id)}
                       <li class="flex flex-wrap items-baseline gap-x-1.5">
@@ -451,7 +449,7 @@
                     {/each}
                   </ul>
                 </Table.Cell>
-                <Table.Cell class="hidden py-4 align-top text-sm whitespace-normal md:table-cell">
+                <Table.Cell class="hidden py-4 align-top text-sm whitespace-normal @3xl:table-cell">
                   {examiners(exam)}
                 </Table.Cell>
                 <Table.Cell class="py-2.5 pr-4 text-right align-top whitespace-nowrap lg:pr-6">
@@ -460,7 +458,7 @@
                     size="icon"
                     class="size-8"
                     title="Bearbeiten"
-                    onclick={() => openPanel({ kind: 'edit', exam })}
+                    onclick={() => openPanel(exam)}
                     aria-label="{exam.name} bearbeiten"
                     aria-expanded={editedId === exam.id}
                   >
@@ -540,7 +538,7 @@
     >
       <ModulePreviewPlaceholder id={previewId} onClose={() => (previewId = null)} />
     </aside>
-  {:else if desktop.current && mode}
+  {:else if desktop.current && shown}
     <aside
       aria-label="Prüfung"
       class="bg-background sticky top-6 flex h-[calc(100vh-7rem)] w-[26rem] shrink-0 flex-col overflow-hidden rounded-xl border"
@@ -551,9 +549,12 @@
 </div>
 
 {#if !desktop.current}
+  <!-- closing goes through the view, which keeps the sheet open while changes await discarding -->
   <Sheet.Root
-    open={mode !== null || previewId !== null}
-    onOpenChange={(open) => !open && (previewId ? (previewId = null) : openPanel(null))}
+    bind:open={
+      () => !!shown || previewId !== null,
+      (open) => !open && (previewId ? (previewId = null) : openPanel(null))
+    }
   >
     <Sheet.Content side="right" class="flex w-full flex-col gap-0 p-0 sm:max-w-none">
       {#if previewId}

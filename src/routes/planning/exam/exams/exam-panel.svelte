@@ -1,41 +1,31 @@
-<script lang="ts" module>
-  import type { Exam, ExamModule } from '$lib/schemas/exams'
-
-  export type ExamPanelMode =
-    | { kind: 'create'; name: string; modules: string[] }
-    | { kind: 'edit'; exam: Exam }
-
-  /** A module to choose from with the number of exams it belongs to. */
-  export type ModuleOption = ExamModule & { examCount: number }
-</script>
-
 <script lang="ts">
+  import OptionPicker from '$lib/components/option-picker.svelte'
   import { Badge } from '$lib/components/ui/badge/index.js'
   import { Button } from '$lib/components/ui/button/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
-  import { examWriteSchema } from '$lib/schemas/exams'
+  import {
+    examWriteSchema,
+    type Exam,
+    type ExamModuleOption,
+    type ExamWrite
+  } from '$lib/schemas/exams'
   import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import { cn, stateBadge } from '$lib/utils'
   import { Check, LoaderCircle, Plus, Save, Trash2, X } from '@lucide/svelte'
-  import { untrack } from 'svelte'
-  import OptionPicker from '../(components)/option-picker.svelte'
-  import { stateBadge } from '../(components)/exam-planning'
   import { createExam, updateExam } from './exams.remote'
 
   let {
-    mode,
+    value,
     modules,
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
-    dirty = $bindable(false),
     closable = true,
     onClose,
     onCreated,
     onDelete
   }: {
-    mode: ExamPanelMode
+    /** The exam to edit or the preset of a new one. */
+    value: Exam | ExamWrite
     /** All assignable modules by id. */
-    modules: Map<string, ModuleOption>
-    dirty?: boolean
+    modules: Map<string, ExamModuleOption>
     /** Shows an own close button; a sheet brings its own. */
     closable?: boolean
     onClose: () => void
@@ -43,31 +33,25 @@
     onDelete: (exam: Exam) => void
   } = $props()
 
-  const exam = $derived(mode.kind === 'edit' ? mode.exam : null)
-  const sameModules = (a: string[], b: string[]) =>
-    a.length === b.length && a.every((id) => b.includes(id))
-  let name = $state(untrack(() => (mode.kind === 'edit' ? mode.exam.name : mode.name)))
-  let selected = $state(
-    untrack(() => (mode.kind === 'edit' ? mode.exam.modules.map((m) => m.id) : mode.modules))
-  )
-  let savedName = $state(untrack(() => name))
-  let savedModules = $state(untrack(() => selected))
-  $effect(() => {
-    dirty = name !== savedName || !sameModules(selected, savedModules)
-  })
+  const exam = $derived('id' in value ? value : null)
 
-  // Takes over the refreshed exam, e.g. a module added from the list, keeping unsaved edits.
-  $effect.pre(() => {
-    if (!exam) return
-    const nextName = exam.name
-    const nextModules = exam.modules.map((m) => m.id)
-    untrack(() => {
-      if (name === savedName) name = nextName
-      if (sameModules(selected, savedModules)) selected = nextModules
-      savedName = nextName
-      savedModules = nextModules
-    })
-  })
+  // The fields derive from primitive saved values, so that a refreshed exam, e.g. after saving or
+  // adding a module from the list, only resets the fields whose saved value changed.
+  const savedName = $derived(value.name)
+  const savedModules = $derived(
+    ('id' in value ? value.modules.map((m) => m.id) : value.modules).join()
+  )
+  const savedIds = $derived(savedModules ? savedModules.split(',') : [])
+  let name = $derived(savedName)
+  let selected = $derived(savedIds)
+  const dirty = $derived(
+    name !== savedName ||
+      selected.length !== savedIds.length ||
+      selected.some((id) => !savedIds.includes(id))
+  )
+
+  /** Whether the panel has unsaved changes. */
+  export const isDirty = () => dirty
 
   let busy = $state(false)
   /** Past participle of the action that just succeeded. */
@@ -78,21 +62,14 @@
     if (busy) return
     const parsed = examWriteSchema.safeParse({ name, modules: selected })
     if (!parsed.success) return (error = parsed.error.issues[0].message)
+    // the trimmed name is saved
+    name = parsed.data.name
     busy = true
     error = undefined
-    const submitted = { name, modules: selected }
     const label = exam ? 'Gespeichert' : 'Angelegt'
     try {
-      const saved = exam
-        ? await updateExam({ id: exam.id, ...parsed.data })
-        : await createExam(parsed.data)
-      const savedIds = saved.modules.map((module) => module.id)
-      // Edits made while the request ran stay unsaved.
-      if (name === submitted.name) name = saved.name
-      if (sameModules(selected, submitted.modules)) selected = savedIds
-      savedName = saved.name
-      savedModules = savedIds
-      if (!exam) onCreated(saved)
+      if (exam) await updateExam({ id: exam.id, ...parsed.data })
+      else onCreated(await createExam(parsed.data))
       done = label
       setTimeout(() => done === label && (done = undefined), 2000)
     } catch (e) {
@@ -112,7 +89,8 @@
           ? ' · ohne Prüfung'
           : m.examCount > 1
             ? ` · ${m.examCount} Prüfungen`
-            : '')
+            : ''),
+      keywords: [m.firstExaminer.label]
     }))
   )
   const toggle = (id: string) =>

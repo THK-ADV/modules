@@ -66,7 +66,6 @@ export const moduleProtocolSchema = z.object({
         poRelationSchema.extend({ instanceOf: z.string(), partOfCatalog: z.boolean() })
       )
     }),
-    taughtWith: z.array(z.string()),
     attendanceRequirement: z
       .object({ min: z.string(), reason: z.string(), absence: z.string() })
       .nullable(),

@@ -8,8 +8,10 @@
   import { cn } from '$lib/utils'
   import { LoaderCircle, Settings2, X } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
-  import { plural, stateBadge, type PlanningLabels } from './exam-planning'
-  import OptionPicker from './option-picker.svelte'
+  import { type PlanningLabels } from './exam-planning'
+  import { plural } from '$lib/formats'
+  import { stateBadge } from '$lib/utils'
+  import OptionPicker from '$lib/components/option-picker.svelte'
 
   let {
     config,

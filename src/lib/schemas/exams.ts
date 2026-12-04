@@ -11,6 +11,9 @@ const examModuleSchema = z.object({
 })
 export type ExamModule = z.infer<typeof examModuleSchema>
 
+/** A module to choose from with the number of exams it belongs to. */
+export type ExamModuleOption = ExamModule & { examCount: number }
+
 /** Exam with its modules; `modules` may be empty after the last module was removed. */
 export const examSchema = z.object({
   id: z.uuid(),
@@ -43,6 +46,7 @@ export const examWriteSchema = z.object({
   name: examName,
   modules: z.array(z.uuid()).min(1, 'Mindestens ein Modul auswählen.')
 })
+export type ExamWrite = z.infer<typeof examWriteSchema>
 
 /** Merges the sources into the target, which keeps its id and gets the name. */
 export const examMergeSchema = z.object({

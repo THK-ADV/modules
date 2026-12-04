@@ -1,6 +1,6 @@
 <script lang="ts">
   import { cn } from '$lib/utils'
-  import { plural } from '../exam-planning'
+  import { plural } from '$lib/formats'
   import { fmtHours, type Invigilation } from './invigilation.svelte'
 
   let { inv, class: className }: { inv: Invigilation; class?: string } = $props()

@@ -74,8 +74,7 @@ const SERVER_KEY_TO_FORM_FIELD_MAP: Record<string, FormFieldPath> = {
 
   // Misc mappings
   'metadata.participants': 'participants',
-  'metadata.moduleRelation': 'moduleRelation',
-  'metadata.taughtWith': 'taughtWith'
+  'metadata.moduleRelation': 'moduleRelation'
 }
 
 export type ModificationStatus = 'modified' | 'needs-review' | undefined
@@ -194,7 +193,7 @@ const SECTION_FIELD_MAP: Record<SectionId, FormFieldPath[]> = {
     'attendanceRequirement',
     'assessmentPrerequisite'
   ],
-  misc: ['participants', 'moduleRelation', 'taughtWith']
+  misc: ['participants', 'moduleRelation']
 } as const
 
 export function getSectionStatus(

@@ -132,7 +132,7 @@
       id: 'edit',
       entry: {
         id: raw.id,
-        module: raw.module,
+        course: raw.course,
         courseType: raw.courseType,
         start: new Date(raw.start),
         end: new Date(raw.end),
@@ -193,7 +193,7 @@
     const raw = info.extendedProps.raw
     return {
       id: raw.id,
-      module: raw.module,
+      course: raw.course,
       courseType: raw.courseType,
       start: info.newStart,
       end: info.newEnd,
@@ -291,7 +291,7 @@
     const raw = info.extendedProps.raw
     await createEntry([
       {
-        module: raw.module,
+        course: raw.course,
         courseType: raw.courseType,
         start: info.newStart,
         end: info.newEnd,
@@ -461,7 +461,7 @@
                   for="create-schedule"
                   class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
                 >
-                  Stundenplan
+                  Veranstaltungen
                 </Label>
               </div>
               <div class="relative">
@@ -532,7 +532,7 @@
   {#if selectedScheduleEntry}
     <ScheduleEntryDetailsDialog
       entry={selectedScheduleEntry}
-      studyPrograms={schedulePlanningFilter.studyProgramsWithSpecialization}
+      filter={schedulePlanningFilter}
       onClose={() => (selectedScheduleEntry = null)}
     />
   {/if}

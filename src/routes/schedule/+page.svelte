@@ -81,7 +81,7 @@
   <div class="space-y-2">
     <h2 class="text-3xl font-bold tracking-tight">Semesterkalender</h2>
     <p class="text-muted-foreground text-sm">
-      Kalender mit Einträgen zum Veranstaltungsplan, Prüfungen, Semesterplan und Feiertagen.
+      Kalender mit Semesterplan, Veranstaltungen, Campus-Events, Prüfungen und Feiertagen.
     </p>
   </div>
 

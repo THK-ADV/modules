@@ -181,7 +181,6 @@ export const moduleDraftSchema = z.object({
       children: z.array(z.string()).min(1, 'Mindestens ein Teilmodul erforderlich')
     })
     .nullable(),
-  taughtWith: z.array(z.string()).nullable(),
   deContent: z.object({
     learningOutcome: z.string(),
     content: z.string(),

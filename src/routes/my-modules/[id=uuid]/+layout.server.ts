@@ -92,7 +92,6 @@ function createForm(
       },
       participants: module.metadata.participants,
       moduleRelation: module.metadata.moduleRelation,
-      taughtWith: module.metadata.taughtWith,
       deContent: module.deContent,
       enContent: module.enContent,
       attendanceRequirement: module.metadata.attendanceRequirement,

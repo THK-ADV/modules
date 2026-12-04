@@ -97,7 +97,6 @@ export const moduleDetailResponseSchema = z.object({
       instanceOf: moduleShortResponseSchema
     })
   ),
-  taughtWith: z.array(moduleShortResponseSchema),
   requiredPrerequisites: prerequisiteResponseSchema,
   recommendedPrerequisites: prerequisiteResponseSchema,
   deContent: contentResponseSchema,

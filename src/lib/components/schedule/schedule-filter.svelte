@@ -286,7 +286,7 @@
 
   <div class="flex items-center gap-2">
     <Checkbox id="source-schedule" bind:checked={scheduleFilter.showSchedule} />
-    <Label for="source-schedule" class="cursor-pointer text-sm font-normal">Stundenplan</Label>
+    <Label for="source-schedule" class="cursor-pointer text-sm font-normal">Veranstaltungen</Label>
   </div>
 
   <div class="flex items-center gap-2">

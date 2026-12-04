@@ -7,7 +7,8 @@
   import { getErrorMessage } from '$lib/errors'
   import { cn } from '$lib/utils'
   import { LoaderCircle, Merge } from '@lucide/svelte'
-  import { plural, stateBadge } from '../(components)/exam-planning'
+  import { plural } from '$lib/formats'
+  import { stateBadge } from '$lib/utils'
   import { mergeExams } from './exams.remote'
 
   let {

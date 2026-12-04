@@ -10,7 +10,7 @@
   <div class="space-y-2">
     <h2 class="text-3xl font-bold tracking-tight">Live-Daten bearbeiten</h2>
     <p class="text-muted-foreground text-sm">
-      Veröffentlichte Stundenplaneinträge und Einzelbuchungen direkt im Kalender bearbeiten.
+      Veröffentlichte Veranstaltungstermine und Einzelbuchungen direkt im Kalender bearbeiten.
     </p>
   </div>
 

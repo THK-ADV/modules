@@ -171,3 +171,8 @@ export const fmtWeekdayDate = dateFormat({
   month: '2-digit',
   year: 'numeric'
 })
+
+/** Singular or plural noun with its count, e.g. `1 Termin`, `3 Termine`. */
+export function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`
+}

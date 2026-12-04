@@ -105,7 +105,7 @@
         name="moduleType"
         label="Modulart"
         placeholder="Modulart auswählen…"
-        description="Ein normales Modul kann von Studierenden belegt werden und taucht im Studienverlaufs- und Stundenplan auf. Ein generisches Modul ist ein Platzhalter, worauf andere Module einzahlen bzw. welches von anderen konkreten Modulen instanziert wird. <a href='/help#module-types' class='text-primary underline hover:no-underline' target='_blank' rel='noopener noreferrer'>Mehr Infos.</a>"
+        description="Ein normales Modul kann von Studierenden belegt werden und taucht im Studienverlaufs- und Veranstaltungsplan auf. Ein generisches Modul ist ein Platzhalter, worauf andere Module einzahlen bzw. welches von anderen konkreten Modulen instanziert wird. <a href='/help#module-types' class='text-primary underline hover:no-underline' target='_blank' rel='noopener noreferrer'>Mehr Infos.</a>"
         options={moduleTypes}
         bind:value={$formData.moduleType}
         {errors}
@@ -129,7 +129,7 @@
         name="status"
         label="Modulstatus"
         placeholder="Status auswählen…"
-        description="Status darüber, ob das Modul gemäß der Semesterangabe angeboten wird. Inaktive Module werden bei der Stundenplanung nicht berücksichtigt."
+        description="Status darüber, ob das Modul gemäß der Semesterangabe angeboten wird. Inaktive Module werden bei der Veranstaltungsplanung nicht berücksichtigt."
         options={status}
         bind:value={$formData.status}
         {errors}

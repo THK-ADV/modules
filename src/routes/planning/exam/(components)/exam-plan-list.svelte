@@ -25,8 +25,10 @@
   } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
   import { createExamPlan, deleteExamPlan, getExamPlans } from '../exam-planning.remote'
-  import { plural, semesterLabel, semesterOrder, stateBadge } from './exam-planning'
-  import RefreshButton from './refresh-button.svelte'
+  import { semesterLabel, semesterOrder } from './exam-planning'
+  import { plural } from '$lib/formats'
+  import { stateBadge } from '$lib/utils'
+  import RefreshButton from '$lib/components/refresh-button.svelte'
 
   let { header, canEdit }: { header: Snippet; canEdit: boolean } = $props()
 

@@ -185,9 +185,9 @@
   const description = $derived.by(() => {
     switch (mode.id) {
       case 'create':
-        return 'Neuen Stundenplan-Eintrag anlegen.'
+        return 'Neuen Veranstaltungstermin anlegen.'
       case 'duplicate':
-        return 'Neuen Stundenplan-Eintrag basierend auf dem ausgewählten Modul anlegen.'
+        return 'Neuen Veranstaltungstermin basierend auf dem ausgewählten Modul anlegen.'
       case 'edit':
         return 'Bestehenden Eintrag bearbeiten und anpassen.'
     }

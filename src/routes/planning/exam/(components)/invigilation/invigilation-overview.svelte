@@ -14,9 +14,9 @@
     getExamPoolConfig,
     saveExamPoolConfig
   } from '../../exam-planning.remote'
-  import { plural } from '../exam-planning'
+  import { plural } from '$lib/formats'
   import ExamPoolSettings from '../exam-pool-settings.svelte'
-  import RefreshButton from '../refresh-button.svelte'
+  import RefreshButton from '$lib/components/refresh-button.svelte'
   import { Invigilation } from './invigilation.svelte'
   import SelectionBar from './selection-bar.svelte'
   import InvigilationList from './invigilation-list.svelte'

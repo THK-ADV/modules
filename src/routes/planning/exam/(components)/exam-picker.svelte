@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ExamChoice } from '$lib/schemas/exams'
   import { getExamChoices } from '../exams/exams.remote'
-  import OptionPicker from './option-picker.svelte'
+  import OptionPicker from '$lib/components/option-picker.svelte'
 
   let {
     id,

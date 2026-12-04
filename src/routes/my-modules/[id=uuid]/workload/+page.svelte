@@ -168,7 +168,7 @@
     {#if consideredScheduleEntries.length > 0}
       <div class="bg-muted/50 rounded-md border p-4">
         <h4 class="text-foreground mb-2 text-sm font-medium">
-          Im Stundenplan berücksichtigte Einträge:
+          Im Veranstaltungsplan berücksichtigte Einträge:
         </h4>
         <div class="flex flex-wrap gap-2">
           {#each consideredScheduleEntries as entry (entry)}
@@ -180,13 +180,14 @@
           {/each}
         </div>
         <p class="text-muted-foreground mt-2 text-xs">
-          Einträge mit einem Workload größer als 0 werden automatisch im Stundenplan berücksichtigt.
+          Einträge mit einem Workload größer als 0 werden automatisch im Veranstaltungsplan
+          berücksichtigt.
         </p>
       </div>
     {:else}
       <div class="bg-muted/50 rounded-md border p-4">
         <p class="text-muted-foreground text-sm">
-          Noch keine Einträge für den Stundenplan (alle Workload-Werte sind 0)
+          Noch keine Einträge für den Veranstaltungsplan (alle Workload-Werte sind 0)
         </p>
       </div>
     {/if}

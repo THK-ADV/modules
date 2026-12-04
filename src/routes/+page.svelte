@@ -132,7 +132,7 @@
         <h2 class="text-3xl font-bold tracking-tight">Semesterkalender</h2>
         <p class="text-muted-foreground leading-relaxed">
           Behalten Sie den Überblick über Ihr Studium mit unserem integrierten Kalender. Alle
-          wichtigen Termine an einem Ort: Ihr persönlicher Stundenplan, Campus- und
+          wichtigen Termine an einem Ort: Ihr persönlicher Veranstaltungsplan, Campus- und
           Fakultäts-Events, Prüfungstermine, vorlesungsfreie Zeit und Feiertage.
         </p>
         <div class="space-y-3 pt-2">
@@ -141,7 +141,7 @@
               <div class="bg-primary size-2 rounded-full"></div>
             </div>
             <div>
-              <p class="font-medium">Stundenplan</p>
+              <p class="font-medium">Veranstaltungsplan</p>
               <p class="text-muted-foreground text-sm">
                 Vorlesungen, Übungen und Praktika nach Studiengang
               </p>

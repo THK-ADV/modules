@@ -1,19 +1,8 @@
 import { getExamEntries, type getExamPlanningLabels } from '../exam-planning.remote'
 import type { ExamEntryDraft } from '$lib/schemas/exam-planning'
 import type { Semester } from '$lib/schemas/semester'
-import { fmtSemester, TIME_ZONE } from '$lib/formats'
+import { fmtSemester, plural, TIME_ZONE } from '$lib/formats'
 import { fromDate, parseDateTime, toCalendarDateTime } from '@internationalized/date'
-
-/** Text-only outline state badges as used on admin pages. */
-export const stateBadge = {
-  ok: 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300',
-  changed:
-    'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/25 dark:bg-sky-400/10 dark:text-sky-300',
-  warning:
-    'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300',
-  destructive:
-    'border-red-200 bg-red-50 text-red-800 dark:border-red-400/25 dark:bg-red-400/10 dark:text-red-300'
-} as const
 
 /** Label of a semester id such as `wise_2026`, the id itself if it is unknown. */
 export function semesterLabel(id: string, semesters: Semester[]): string {
@@ -25,11 +14,6 @@ export function semesterLabel(id: string, semesters: Semester[]): string {
 export function semesterOrder(id: string): number {
   const [kind, year] = id.split('_')
   return Number(year) * 2 + (kind === 'wise' ? 1 : 0)
-}
-
-/** Singular or plural noun with its count, e.g. `1 Termin`, `3 Termine`. */
-export function plural(n: number, one: string, many: string): string {
-  return `${n} ${n === 1 ? one : many}`
 }
 
 /**

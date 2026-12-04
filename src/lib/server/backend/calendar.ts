@@ -164,7 +164,7 @@ export async function fetchScheduleEntriesByRange(
   const input = parseBackendRequestInput(
     scheduleEntriesRangeInputSchema,
     { start, end, bypassCache },
-    'Ungültiger Stundenplan-Zeitraum'
+    'Ungültiger Veranstaltungsplan-Zeitraum'
   )
   const params = new URLSearchParams({
     from: String(input.start),
@@ -180,7 +180,7 @@ export async function fetchScheduleEntriesByRange(
     fetch,
     `/api/scheduleEntries?${params}`,
     scheduleEntryListResponseSchema,
-    'Fehler beim Laden des Stundenplans',
+    'Fehler beim Laden des Veranstaltungsplans',
     { headers }
   )
   return toScheduleEvents(entries)
@@ -211,7 +211,11 @@ export async function deleteScheduleEntry(
   fetch: typeof globalThis.fetch,
   id: string
 ): Promise<void> {
-  const entryId = parseBackendRequestInput(z.string().trim().min(1), id, 'Ungültige Stundenplan-ID')
+  const entryId = parseBackendRequestInput(
+    z.string().trim().min(1),
+    id,
+    'Ungültige Veranstaltungstermin-ID'
+  )
   await fetchBackend(
     fetch,
     `/auth-api/scheduleEntries/${encodeURIComponent(entryId)}`,
@@ -229,7 +233,7 @@ export async function createScheduleEntries(
   const parsedEntries = parseBackendRequestInput(
     createScheduleEntriesInputSchema,
     entries,
-    'Ungültige Stundenplan-Einträge'
+    'Ungültige Veranstaltungstermine'
   )
   const payload = parsedEntries.map(toScheduleEntryWriteRequest)
   const createdEntries = await fetchBackendJson(
@@ -253,7 +257,7 @@ export async function updateScheduleEntry(
   const parsedEntry = parseBackendRequestInput(
     updateScheduleEntryInputSchema,
     entry,
-    'Ungültiger Stundenplan-Eintrag'
+    'Ungültiger Veranstaltungstermin'
   )
   const payload = toScheduleEntryWriteRequest(parsedEntry)
   const updatedEntries = await fetchBackendJson(
@@ -277,7 +281,7 @@ export async function updateScheduleEntrySeries(
   const parsedEntry = parseBackendRequestInput(
     updateScheduleEntryInputSchema,
     entry,
-    'Ungültiger Stundenplan-Eintrag'
+    'Ungültiger Veranstaltungstermin'
   )
   const payload = toScheduleEntryWriteRequest(parsedEntry)
   const updatedEntries = await fetchBackendJson(

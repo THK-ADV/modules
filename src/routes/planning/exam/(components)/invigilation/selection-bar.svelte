@@ -2,7 +2,7 @@
   import { Button } from '$lib/components/ui/button/index.js'
   import { cn } from '$lib/utils'
   import { Check, LoaderCircle, UserRoundPlus } from '@lucide/svelte'
-  import { plural } from '../exam-planning'
+  import { plural } from '$lib/formats'
   import type { Invigilation } from './invigilation.svelte'
 
   let { inv }: { inv: Invigilation } = $props()

@@ -11,7 +11,8 @@
   import { cn } from '$lib/utils'
   import { Draggable } from '@fullcalendar/interaction'
   import { CalendarPlus, GripVertical, Search } from '@lucide/svelte'
-  import { offerKey, stateBadge, type LabelMaps } from './exam-planning'
+  import { offerKey, type LabelMaps } from './exam-planning'
+  import { stateBadge } from '$lib/utils'
 
   let {
     offers,

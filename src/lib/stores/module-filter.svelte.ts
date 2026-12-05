@@ -4,7 +4,7 @@ import { toStudyProgramFilterOption } from '$lib/components/study-program-filter
 import type { FilterData } from '$lib/components/filter-option.svelte'
 import type { ModuleView } from '$lib/schemas/module-view'
 import { getFullPOId } from '$lib/schemas/study-program'
-import type { PaginationState } from '@tanstack/table-core'
+import type { PaginationState } from '@tanstack/svelte-table'
 import { getShareList, type FilterShareParams } from '$lib/components/filter-share'
 import {
   clearItemFromLocalStorage,

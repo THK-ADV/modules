@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@tanstack/svelte-table@9.3.2':
+    hash: 1ce864a0eed62efb6cb3f142b978f4f3ddb7fd0c8c2cc4d17c502549b229d2a9
+    path: patches/@tanstack__svelte-table@9.3.2.patch
+
 importers:
 
   .:
@@ -26,9 +31,9 @@ importers:
       '@pierre/diffs':
         specifier: ^1.7.2
         version: 1.7.2(@shikijs/themes@4.6.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
-      '@tanstack/table-core':
-        specifier: ^8.21.3
-        version: 8.21.3
+      '@tanstack/svelte-table':
+        specifier: ^9.3.2
+        version: 9.3.2(patch_hash=1ce864a0eed62efb6cb3f142b978f4f3ddb7fd0c8c2cc4d17c502549b229d2a9)(svelte@5.60.2(@typescript-eslint/types@8.74.0))
       isomorphic-dompurify:
         specifier: ^4.10.0
         version: 4.10.0
@@ -958,9 +963,23 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/table-core@8.21.3':
-    resolution: {integrity: sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg==}
-    engines: {node: '>=12'}
+  '@tanstack/store@0.11.3':
+    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
+
+  '@tanstack/svelte-store@0.12.4':
+    resolution: {integrity: sha512-WVEI3u8452msPICA6FNzs2hhcTG0XTZDdh9HvxCoIecR1aNMiYNIVKnb4SiGJWhRSK6Fv2kSn08/x1tBCuHa2w==}
+    peerDependencies:
+      svelte: ^5.0.0
+
+  '@tanstack/svelte-table@9.3.2':
+    resolution: {integrity: sha512-V59MBv0mT79jrvJRZRpFiV3sXQUXZiDVXTcDVUcp80wIGMWaJ2UH1nUq99dU9DPrw+D13IpSWr0LR08C6f5U4A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      svelte: ^5.0.0
+
+  '@tanstack/table-core@9.3.1':
+    resolution: {integrity: sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==}
+    engines: {node: '>=20'}
 
   '@types/cookie@0.6.0':
     resolution: {integrity: sha512-4Kh9a6B2bQciAhf7FSuMRRkUWecJgJu9nPnx3yzpsfXX/c50REIqpHY4C82bXP90qrLtXtkDxTZosYO3UpOwlA==}
@@ -2909,7 +2928,22 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.1(esbuild@0.27.7)(jiti@2.7.0)
 
-  '@tanstack/table-core@8.21.3': {}
+  '@tanstack/store@0.11.3': {}
+
+  '@tanstack/svelte-store@0.12.4(svelte@5.60.2(@typescript-eslint/types@8.74.0))':
+    dependencies:
+      '@tanstack/store': 0.11.3
+      svelte: 5.60.2(@typescript-eslint/types@8.74.0)
+
+  '@tanstack/svelte-table@9.3.2(patch_hash=1ce864a0eed62efb6cb3f142b978f4f3ddb7fd0c8c2cc4d17c502549b229d2a9)(svelte@5.60.2(@typescript-eslint/types@8.74.0))':
+    dependencies:
+      '@tanstack/svelte-store': 0.12.4(svelte@5.60.2(@typescript-eslint/types@8.74.0))
+      '@tanstack/table-core': 9.3.1
+      svelte: 5.60.2(@typescript-eslint/types@8.74.0)
+
+  '@tanstack/table-core@9.3.1':
+    dependencies:
+      '@tanstack/store': 0.11.3
 
   '@types/cookie@0.6.0': {}
 

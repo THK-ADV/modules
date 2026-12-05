@@ -1,3 +1,16 @@
+<script lang="ts" module>
+  import {
+    createPaginatedRowModel,
+    rowPaginationFeature,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  const features = tableFeatures({
+    rowPaginationFeature,
+    paginatedRowModel: createPaginatedRowModel()
+  })
+</script>
+
 <script lang="ts">
   import { beforeNavigate, goto } from '$app/navigation'
   import ErrorMessage from '$lib/components/error-message.svelte'
@@ -7,7 +20,6 @@
   import { Button } from '$lib/components/ui/button/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
   import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { createSvelteTable } from '$lib/components/ui/data-table/index.js'
   import * as Dialog from '$lib/components/ui/dialog/index.js'
   import * as Empty from '$lib/components/ui/empty/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
@@ -28,7 +40,7 @@
     Trash2,
     TriangleAlert
   } from '@lucide/svelte'
-  import { getCoreRowModel, getPaginationRowModel } from '@tanstack/table-core'
+  import { createTable } from '@tanstack/svelte-table'
   import { isHttpError } from '@sveltejs/kit'
   import type { Snippet } from 'svelte'
   import { MediaQuery, SvelteSet } from 'svelte/reactivity'
@@ -77,14 +89,13 @@
     return query ? data.exams.filter((e) => searchTexts.get(e.id)!.includes(query)) : data.exams
   })
 
-  const table = createSvelteTable<Exam>({
+  const table = createTable({
+    features,
     get data() {
       return visible
     },
     columns: [],
     getRowId: (row) => row.id,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     // the page is kept when commands refresh the exams and reset on search and filter changes
     autoResetPageIndex: false,
     onPaginationChange: (update) =>

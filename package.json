@@ -52,7 +52,7 @@
     "@fullcalendar/timegrid": "^6.1.22",
     "@internationalized/date": "^3.12.4",
     "@pierre/diffs": "^1.7.2",
-    "@tanstack/table-core": "^8.21.3",
+    "@tanstack/svelte-table": "^9.3.2",
     "isomorphic-dompurify": "^4.10.0",
     "marked": "^18.4.0",
     "mode-watcher": "^1.1.0"

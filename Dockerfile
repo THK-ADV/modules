@@ -20,7 +20,8 @@ WORKDIR /app
 RUN corepack enable
 
 # Copy package files
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches ./patches
 
 # Install dependencies (including devDependencies needed for build)
 RUN pnpm install --frozen-lockfile

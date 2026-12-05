@@ -1,16 +1,33 @@
+<script lang="ts" module>
+  import {
+    columnFilteringFeature,
+    createFilteredRowModel,
+    createPaginatedRowModel,
+    globalFilteringFeature,
+    rowPaginationFeature,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  export const features = tableFeatures({
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowPaginationFeature,
+    filteredRowModel: createFilteredRowModel(),
+    paginatedRowModel: createPaginatedRowModel()
+  })
+</script>
+
 <script lang="ts">
   import TablePagination from '$lib/components/table-pagination.svelte'
-  import { createSvelteTable, FlexRender } from '$lib/components/ui/data-table/index.js'
   import * as Table from '$lib/components/ui/table/index.js'
   import { myModuleFilter } from '$lib/stores/my-module-filter.svelte'
   import type { ModuleDraft } from '$lib/schemas/module-draft'
   import {
     type ColumnDef,
     type ColumnFiltersState,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel
-  } from '@tanstack/table-core'
+    createTable,
+    FlexRender
+  } from '@tanstack/svelte-table'
   import ModuleDraftTableFilter from './module-draft-table-filter.svelte'
   import type { Selection } from './types'
 
@@ -29,7 +46,7 @@
     selectedModuleId = null
   }: {
     moduleDrafts: ModuleDraft[]
-    columns: ColumnDef<ModuleDraft>[]
+    columns: ColumnDef<typeof features, ModuleDraft>[]
     hasAdditionalModules: boolean
     selectedModuleId?: string | null
   } = $props()
@@ -40,7 +57,8 @@
   let columnFilters = $state<ColumnFiltersState>(getInitialColumnFilters())
   let globalFilter = $derived(myModuleFilter.currentSelection)
 
-  const table = createSvelteTable({
+  const table = createTable({
+    features,
     // data
     get data() {
       return moduleDrafts
@@ -48,9 +66,7 @@
     get columns() {
       return columns
     },
-    getCoreRowModel: getCoreRowModel(),
     // pagination
-    getPaginationRowModel: getPaginationRowModel(),
     onPaginationChange: (updater) => {
       if (typeof updater === 'function') {
         pagination = updater(pagination)
@@ -60,7 +76,6 @@
       myModuleFilter.pagination = pagination
     },
     // filter
-    getFilteredRowModel: getFilteredRowModel(),
     onColumnFiltersChange: (updater) => {
       if (typeof updater === 'function') {
         columnFilters = updater(columnFilters)
@@ -115,10 +130,7 @@
             {#each headerGroup.headers as header (header.id)}
               <Table.Head>
                 {#if !header.isPlaceholder}
-                  <FlexRender
-                    content={header.column.columnDef.header}
-                    context={header.getContext()}
-                  />
+                  <FlexRender {header} />
                 {/if}
               </Table.Head>
             {/each}
@@ -128,15 +140,14 @@
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row
-            data-state={(row.original.module.id === selectedModuleId || row.getIsSelected()) &&
-              'selected'}
+            data-state={row.original.module.id === selectedModuleId && 'selected'}
             class={row.original.moduleDraftState === 'waiting_for_changes'
               ? 'border-l-4 border-l-amber-400 bg-amber-50/50 hover:bg-amber-50/70 dark:border-l-amber-500 dark:bg-amber-950/30 dark:hover:bg-amber-950/40'
               : ''}
           >
-            {#each row.getVisibleCells() as cell (cell.id)}
+            {#each row.getAllCells() as cell (cell.id)}
               <Table.Cell>
-                <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                <FlexRender {cell} />
               </Table.Cell>
             {/each}
           </Table.Row>

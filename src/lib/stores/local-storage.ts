@@ -1,5 +1,5 @@
 import { browser } from '$app/environment'
-import type { PaginationState } from '@tanstack/table-core'
+import type { PaginationState } from '@tanstack/svelte-table'
 
 export function getArrayFromLocalStorage(key: string): string[] {
   if (!browser) {

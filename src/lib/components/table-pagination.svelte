@@ -2,10 +2,25 @@
   import Button from '$lib/components/ui/button/button.svelte'
   import * as Select from '$lib/components/ui/select/index'
   import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight } from '@lucide/svelte'
-  import type { Table } from '@tanstack/table-core'
+  import { rowPaginationFeature, type RowData, type Table } from '@tanstack/svelte-table'
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let { table, pages }: { table: Table<any>; pages: string[] } = $props()
+  type PaginationTable = Pick<
+    Table<{ rowPaginationFeature: typeof rowPaginationFeature }, RowData>,
+    | 'atoms'
+    | 'getRowCount'
+    | 'getPageCount'
+    | 'setPageSize'
+    | 'firstPage'
+    | 'previousPage'
+    | 'nextPage'
+    | 'lastPage'
+    | 'getCanPreviousPage'
+    | 'getCanNextPage'
+  >
+
+  let { table, pages }: { table: PaginationTable; pages: string[] } = $props()
+
+  const pagination = $derived(table.atoms.pagination.get())
 </script>
 
 <div class="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center md:gap-0">
@@ -22,10 +37,10 @@
         onValueChange={(a) => {
           table.setPageSize(a === 'Alle' ? table.getRowCount() : +a)
         }}
-        value={table.getState().pagination.pageSize.toString()}
+        value={pagination.pageSize.toString()}
       >
         <Select.Trigger class="h-8 w-[60px] md:w-[70px]">
-          {table.getState().pagination.pageSize}
+          {pagination.pageSize}
         </Select.Trigger>
         <Select.Content>
           {#each pages as page (page)}
@@ -35,7 +50,7 @@
       </Select.Root>
     </div>
     <div class="flex w-auto items-center justify-center text-sm font-medium">
-      Seite {table.getState().pagination.pageIndex + 1} von {table.getPageCount()}
+      Seite {pagination.pageIndex + 1} von {table.getPageCount()}
     </div>
     <div class="flex items-center space-x-2">
       <Button

@@ -1,4 +1,4 @@
-import { buildLoginRedirect } from '$lib/server/auth'
+import { buildLoginRedirect } from '#lib/server/auth.ts'
 import { KEYCLOAK_URL } from '$app/env/private'
 import { redirect } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'

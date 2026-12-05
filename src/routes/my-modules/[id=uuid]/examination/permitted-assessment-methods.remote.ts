@@ -1,6 +1,6 @@
 import { command, getRequestEvent } from '$app/server'
-import { permittedAssessmentMethodsSchema } from '$lib/schemas/module'
-import { fetchBackend } from '$lib/server/backend/http'
+import { permittedAssessmentMethodsSchema } from '#lib/schemas/module.ts'
+import { fetchBackend } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 export const updateModulePermittedAssessmentMethods = command(

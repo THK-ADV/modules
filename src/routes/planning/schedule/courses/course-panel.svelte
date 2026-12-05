@@ -1,17 +1,17 @@
 <script lang="ts">
-  import OptionPicker from '$lib/components/option-picker.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
+  import OptionPicker from '#lib/components/option-picker.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
   import {
     courseWriteSchema,
     managers,
     type Course,
     type CourseModuleOption,
     type CourseWrite
-  } from '$lib/schemas/courses'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn, stateBadge } from '$lib/utils'
+  } from '#lib/schemas/courses.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn, stateBadge } from '#lib/utils.ts'
   import { Check, LoaderCircle, Plus, Save, Trash2, X } from '@lucide/svelte'
   import PhaseSelect from './phase-select.svelte'
   import { createCourse, updateCourse } from './courses.remote'

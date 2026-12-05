@@ -3,11 +3,11 @@ import type {
   CalendarEvent,
   ExamEventProps,
   ScheduleEventProps
-} from '$lib/calendar'
-import type { PublishedExamEntry } from '$lib/schemas/exam-planning'
-import type { ScheduleFilter } from '$lib/stores/schedule-filter.svelte'
-import type { BookingKind } from '$lib/schemas/booking'
-import { semesterIdOf } from '$lib/schemas/semester'
+} from '#lib/calendar/index.ts'
+import type { PublishedExamEntry } from '#lib/schemas/exam-planning.ts'
+import type { ScheduleFilter } from '#lib/stores/schedule-filter.svelte.ts'
+import type { BookingKind } from '#lib/schemas/booking.ts'
+import { semesterIdOf } from '#lib/schemas/semester.ts'
 import type { RemoteQuery } from '$app/server'
 import { fetchBookings } from './booking.remote'
 import type { ScheduleEntryEditorApi } from './schedule-entry-editor-api'

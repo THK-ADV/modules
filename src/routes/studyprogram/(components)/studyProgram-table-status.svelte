@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
   import { CircleCheck, CircleDashed } from '@lucide/svelte'
 
   let {

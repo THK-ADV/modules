@@ -4,7 +4,7 @@ import {
   identityTitleSchema,
   roomEquipmentSchema,
   roomSeatingSchema
-} from '$lib/schemas/core-data'
+} from '#lib/schemas/core-data.ts'
 import type {
   CoreDataKey,
   CoreDataRow,
@@ -12,8 +12,8 @@ import type {
   EmploymentType,
   RoomEquipment,
   RoomSeating
-} from '$lib/schemas/core-data'
-import { fmtPersonName } from '$lib/formats'
+} from '#lib/schemas/core-data.ts'
+import { fmtPersonName } from '#lib/formats.ts'
 
 export interface CoreDataOption {
   id: string

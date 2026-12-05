@@ -1,7 +1,7 @@
 <script lang="ts" module>
-  import { examExaminers, type ExamEntry, type ExamPO } from '$lib/schemas/exam-planning'
-  import type { StudyProgram } from '$lib/schemas/study-program'
-  import { fmtList, fmtPersonInitialFirst, fmtStudyProgram } from '$lib/formats'
+  import { examExaminers, type ExamEntry, type ExamPO } from '#lib/schemas/exam-planning.ts'
+  import type { StudyProgram } from '#lib/schemas/study-program.ts'
+  import { fmtList, fmtPersonInitialFirst, fmtStudyProgram } from '#lib/formats.ts'
   import StudyProgramFacts, { findStudyProgram, fmtDegrees } from './study-program-facts.svelte'
 
   /** Label of a PO relation, the PO id if the study program is unknown. */

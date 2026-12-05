@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
   import type { PageProps } from './$types'
   import ExamListEditor from './(components)/exam-list-editor.svelte'
   import { getExamListConfig, getExamListOptions } from './exam-list.remote'

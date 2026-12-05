@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { StudyProgramFilterOption } from '$lib/components/study-program-filter'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Command from '$lib/components/ui/command/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { cn } from '$lib/utils.js'
-  import { PagedSearch } from '$lib/components/paged-search.svelte'
-  import CommandShowMore from '$lib/components/command-show-more.svelte'
+  import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Command from '#lib/components/ui/command/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { cn } from '#lib/utils.js'
+  import { PagedSearch } from '#lib/components/paged-search.svelte.ts'
+  import CommandShowMore from '#lib/components/command-show-more.svelte'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
 
   interface Props {

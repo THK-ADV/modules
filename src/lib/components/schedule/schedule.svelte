@@ -4,14 +4,14 @@
     type CalendarEvent,
     type CalendarEventProps,
     type DateRangeInfo
-  } from '$lib/calendar'
-  import type { ScheduleProps } from '$lib/components/schedule/types'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import type { PublishedExamEntry } from '$lib/schemas/exam-planning'
-  import { uiStore } from '$lib/stores/ui.svelte.js'
-  import type { PO, ScheduleEntry } from '$lib/schemas/schedule'
-  import { isTeachingKind, type CampusBooking } from '$lib/schemas/booking'
+  } from '#lib/calendar/index.ts'
+  import type { ScheduleProps } from '#lib/components/schedule/types.ts'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import type { PublishedExamEntry } from '#lib/schemas/exam-planning.ts'
+  import { uiStore } from '#lib/stores/ui.svelte.js'
+  import type { PO, ScheduleEntry } from '#lib/schemas/schedule.ts'
+  import { isTeachingKind, type CampusBooking } from '#lib/schemas/booking.ts'
   import { RefreshCw, TriangleAlert } from '@lucide/svelte'
   import { untrack } from 'svelte'
 

@@ -11,17 +11,17 @@
     type EventDropInfo,
     type HolidayEventProps,
     type SemesterPlanEventProps
-  } from '$lib/calendar'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Resizable from '$lib/components/ui/resizable/index.js'
-  import * as Sheet from '$lib/components/ui/sheet/index.js'
-  import type { ExamEntryDraft, ExamOffer } from '$lib/schemas/exam-planning'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtDateTime } from '$lib/formats'
-  import { uiStore } from '$lib/stores/ui.svelte.js'
-  import { cn } from '$lib/utils'
+  } from '#lib/calendar/index.ts'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Resizable from '#lib/components/ui/resizable/index.js'
+  import * as Sheet from '#lib/components/ui/sheet/index.js'
+  import type { ExamEntryDraft, ExamOffer } from '#lib/schemas/exam-planning.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtDateTime } from '#lib/formats.ts'
+  import { uiStore } from '#lib/stores/ui.svelte.js'
+  import { cn } from '#lib/utils.ts'
   import {
     CalendarClock,
     CircleCheck,
@@ -53,10 +53,10 @@
     preselectMethod,
     putEntry
   } from './exam-planning'
-  import { plural } from '$lib/formats'
+  import { plural } from '#lib/formats.ts'
   import ExamPoolSettings from './exam-pool-settings.svelte'
   import ExamPool from './exam-pool.svelte'
-  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import RefreshButton from '#lib/components/refresh-button.svelte'
 
   let {
     draftId: planId,

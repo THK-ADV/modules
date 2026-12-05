@@ -57,5 +57,9 @@
     "isomorphic-dompurify": "^4.10.0",
     "marked": "^18.4.0",
     "mode-watcher": "^1.1.0"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

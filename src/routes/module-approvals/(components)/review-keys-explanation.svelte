@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getModuleReviewKeys } from '$lib/components/module-review.remote'
+  import { getModuleReviewKeys } from '#lib/components/module-review.remote.ts'
 
   const { showComponent }: { showComponent: boolean } = $props()
   // Loaded only once the explanation is shown.

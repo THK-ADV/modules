@@ -6,13 +6,13 @@ import {
   fetchScheduleEntrySeriesOccurrences,
   updateScheduleEntry,
   updateScheduleEntrySeries
-} from '$lib/server/backend/calendar'
-import { fetchPublishedExamEvents } from '$lib/server/backend/exam-entry'
+} from '#lib/server/backend/calendar.ts'
+import { fetchPublishedExamEvents } from '#lib/server/backend/exam-entry.ts'
 import {
   createScheduleEntriesInputSchema,
   scheduleEntriesRangeInputSchema,
   updateScheduleEntryInputSchema
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.ts'
 import { command, getRequestEvent, query } from '$app/server'
 import { z } from 'zod/v4'
 

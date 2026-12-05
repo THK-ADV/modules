@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import type { ExamEntryDraft, ExamOffer } from '$lib/schemas/exam-planning'
+  import type { ExamEntryDraft, ExamOffer } from '#lib/schemas/exam-planning.ts'
 
   /** Exam and phase a new appointment is prefilled with, e.g. from an offer or another appointment. */
   export type ExamTarget = Pick<
@@ -13,18 +13,18 @@
 </script>
 
 <script lang="ts">
-  import ExamEntryFacts, { examSubtitle } from '$lib/components/schedule/exam-entry-facts.svelte'
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Calendar } from '$lib/components/ui/calendar/index.js'
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtTime, fmtWeekdayDate } from '$lib/formats'
-  import { examMethodLabels, examRoomLabel } from '$lib/schemas/exam-planning'
-  import { cn } from '$lib/utils'
+  import ExamEntryFacts, { examSubtitle } from '#lib/components/schedule/exam-entry-facts.svelte'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Calendar } from '#lib/components/ui/calendar/index.js'
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtTime, fmtWeekdayDate } from '#lib/formats.ts'
+  import { examMethodLabels, examRoomLabel } from '#lib/schemas/exam-planning.ts'
+  import { cn } from '#lib/utils.ts'
   import { parseDate } from '@internationalized/date'
   import {
     Armchair,
@@ -62,10 +62,10 @@
     type LabelMaps,
     type PlanningLabels
   } from './exam-planning'
-  import { plural } from '$lib/formats'
+  import { plural } from '#lib/formats.ts'
   import ExamPicker from './exam-picker.svelte'
   import InvigilatorPicker from './invigilator-picker.svelte'
-  import OptionPicker from '$lib/components/option-picker.svelte'
+  import OptionPicker from '#lib/components/option-picker.svelte'
   import TimePicker from './time-picker.svelte'
 
   let {

@@ -1,5 +1,5 @@
-import { fmtStudyProgram } from '$lib/formats'
-import type { StudyProgram } from '$lib/schemas/study-program'
+import { fmtStudyProgram } from '#lib/formats.ts'
+import type { StudyProgram } from '#lib/schemas/study-program.ts'
 
 export function showPO(
   studyPrograms: StudyProgram[]

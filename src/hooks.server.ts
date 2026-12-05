@@ -1,7 +1,7 @@
 import { dev } from '$app/env'
 import type { RouteId } from '$app/types'
 import { BACKEND_URL_PREFIX } from '$app/env/private'
-import { getValidAccessToken } from '$lib/server/auth'
+import { getValidAccessToken } from '#lib/server/auth.ts'
 import { redirect } from '@sveltejs/kit'
 import type { Handle } from '@sveltejs/kit/hooks'
 

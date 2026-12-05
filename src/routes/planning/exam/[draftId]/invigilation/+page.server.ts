@@ -1,5 +1,5 @@
-import { EXAM_PLAN_ROUTE_ID } from '$lib/routes'
-import { fmtSemester } from '$lib/formats'
+import { EXAM_PLAN_ROUTE_ID } from '#lib/routes.ts'
+import { fmtSemester } from '#lib/formats.ts'
 import { error } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 import { getExamPlan } from '../../exam-planning.remote'

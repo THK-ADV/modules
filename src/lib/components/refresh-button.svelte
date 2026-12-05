@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
   import { Check, LoaderCircle, RefreshCw } from '@lucide/svelte'
 
   let {

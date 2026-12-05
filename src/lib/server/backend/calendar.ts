@@ -3,14 +3,14 @@ import type {
   HolidayEventProps,
   ScheduleEventProps,
   SemesterPlanEventProps
-} from '$lib/calendar'
+} from '#lib/calendar/index.ts'
 import {
   SELECTED_CALENDAR_DATE_COOKIE_NAME,
   SELECTED_CALENDAR_VIEW_COOKIE_NAME,
   CALENDAR_VISIBLE_DAY_END,
   CALENDAR_VISIBLE_DAY_START,
   SEMESTER_PLAN_TYPE_COLORS
-} from '$lib/calendar/types'
+} from '#lib/calendar/types.ts'
 import {
   calendarHolidayListResponseSchema,
   createScheduleEntriesInputSchema,
@@ -24,8 +24,8 @@ import {
   type ScheduleEntryEdit,
   type SemesterPlanEntry,
   type SeriesOccurrence
-} from '$lib/schemas/schedule'
-import { courseDefaultsSchema } from '$lib/schemas/courses'
+} from '#lib/schemas/schedule.ts'
+import { courseDefaultsSchema } from '#lib/schemas/courses.ts'
 import type { Cookies } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'

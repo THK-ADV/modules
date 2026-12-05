@@ -13,18 +13,18 @@
 
 <script lang="ts">
   import { beforeNavigate, goto } from '$app/navigation'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { ModulePreviewPlaceholder } from '$lib/components/module-detail'
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import * as Sheet from '$lib/components/ui/sheet/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { ModulePreviewPlaceholder } from '#lib/components/module-detail/index.ts'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as Sheet from '#lib/components/ui/sheet/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
   import {
     coursePhaseLabels,
     managers,
@@ -32,9 +32,9 @@
     type CourseModule,
     type CourseModuleOption,
     type CourseWrite
-  } from '$lib/schemas/courses'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  } from '#lib/schemas/courses.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
   import {
     Check,
     ChevronRight,
@@ -51,10 +51,10 @@
   import { isHttpError } from '@sveltejs/kit'
   import type { Snippet } from 'svelte'
   import { MediaQuery, SvelteSet } from 'svelte/reactivity'
-  import OptionPicker from '$lib/components/option-picker.svelte'
-  import { plural } from '$lib/formats'
-  import { stateBadge } from '$lib/utils'
-  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import OptionPicker from '#lib/components/option-picker.svelte'
+  import { plural } from '#lib/formats.ts'
+  import { stateBadge } from '#lib/utils.ts'
+  import RefreshButton from '#lib/components/refresh-button.svelte'
   import CoursePanel from './course-panel.svelte'
   import MergeCoursesDialog from './merge-courses-dialog.svelte'
   import { addCourseModule, deleteCourse, getCourses } from './courses.remote'

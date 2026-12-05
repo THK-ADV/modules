@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { cn } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { cn } from '#lib/utils.ts'
   import { Check, LoaderCircle, UserRoundPlus } from '@lucide/svelte'
-  import { plural } from '$lib/formats'
+  import { plural } from '#lib/formats.ts'
   import type { Invigilation } from './invigilation.svelte'
 
   let { inv }: { inv: Invigilation } = $props()

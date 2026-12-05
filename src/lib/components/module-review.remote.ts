@@ -1,7 +1,7 @@
 import { command, getRequestEvent, query } from '$app/server'
-import { moduleReviewActionRequestSchema } from '$lib/schemas/module-actions'
-import { moduleReviewKeySchema } from '$lib/schemas/module-review'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+import { moduleReviewActionRequestSchema } from '#lib/schemas/module-actions.ts'
+import { moduleReviewKeySchema } from '#lib/schemas/module-review.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 import { getCurrentUserInfo } from '../../routes/user-info.remote'
 

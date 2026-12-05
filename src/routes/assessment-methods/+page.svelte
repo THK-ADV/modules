@@ -1,6 +1,6 @@
 <script lang="ts">
   import { navigating, page } from '$app/state'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
   import { ChartLine } from '@lucide/svelte'
   import { getAssessmentMethodCounts } from './assessment-methods.remote'
 

@@ -1,11 +1,11 @@
 import { browser } from '$app/env'
-import type { StudyProgramFilterOption } from '$lib/components/study-program-filter'
-import { toStudyProgramFilterOption } from '$lib/components/study-program-filter/options'
-import type { FilterData } from '$lib/components/filter-option.svelte'
-import type { ModuleView } from '$lib/schemas/module-view'
-import { getFullPOId } from '$lib/schemas/study-program'
+import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
+import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/options.ts'
+import type { FilterData } from '#lib/components/filter-option.svelte'
+import type { ModuleView } from '#lib/schemas/module-view.ts'
+import { getFullPOId } from '#lib/schemas/study-program.ts'
 import type { PaginationState } from '@tanstack/svelte-table'
-import { getShareList, type FilterShareParams } from '$lib/components/filter-share'
+import { getShareList, type FilterShareParams } from '#lib/components/filter-share/index.ts'
 import {
   clearItemFromLocalStorage,
   getArrayFromLocalStorage,

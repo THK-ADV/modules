@@ -1,8 +1,8 @@
 <script lang="ts">
-  import MateLogo from '$lib/components/mate-logo.svelte'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import { routeLabels } from '$lib/routes'
+  import MateLogo from '#lib/components/mate-logo.svelte'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import { routeLabels } from '#lib/routes.ts'
   import {
     Book,
     CalendarDays,

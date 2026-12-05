@@ -1,12 +1,12 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import { routeLabels } from '$lib/routes'
-  import type { User } from '$lib/auth'
-  import type { UserInfo } from '$lib/schemas/user-info'
-  import * as Avatar from '$lib/components/ui/avatar/index.js'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js'
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js'
+  import { routeLabels } from '#lib/routes.ts'
+  import type { User } from '#lib/auth.ts'
+  import type { UserInfo } from '#lib/schemas/user-info.ts'
+  import * as Avatar from '#lib/components/ui/avatar/index.js'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js'
   import { ChevronsUpDown, LogOut, LogIn, Settings } from '@lucide/svelte'
 
   let { user, userInfo }: { user?: User; userInfo?: UserInfo } = $props()

@@ -1,4 +1,4 @@
-import { getCoreDataEntity } from '$lib/core-data/entities'
+import { getCoreDataEntity } from '#lib/core-data/entities.ts'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

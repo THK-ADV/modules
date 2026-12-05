@@ -3,14 +3,14 @@ import {
   type Booking,
   type CampusBooking,
   type TeachingBooking
-} from '$lib/schemas/booking'
+} from '#lib/schemas/booking.ts'
 import type {
   CourseType,
   ScheduleEntry,
   SemesterPlanEntry,
   SemesterPlanType
-} from '$lib/schemas/schedule'
-import type { ExamEntry } from '$lib/schemas/exam-planning'
+} from '#lib/schemas/schedule.ts'
+import type { ExamEntry } from '#lib/schemas/exam-planning.ts'
 import type { EventInput } from '@fullcalendar/core'
 
 export const SELECTED_CALENDAR_VIEW_COOKIE_NAME = 'calendar:selected-view'

@@ -1,4 +1,4 @@
-import { TIME_ZONE } from '$lib/formats'
+import { TIME_ZONE } from '#lib/formats.ts'
 import { z } from 'zod/v4'
 
 const scheduleDateFormatter = new Intl.DateTimeFormat('de-DE', {

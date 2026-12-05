@@ -2,18 +2,18 @@ import { getRequestEvent, query } from '$app/server'
 import {
   createCourseFilterOptions,
   createModuleFilterOptions
-} from '$lib/components/module-filter/types'
-import { fmtPerson, fmtPersonShort, peopleOrdering } from '$lib/formats'
+} from '#lib/components/module-filter/types.ts'
+import { fmtPerson, fmtPersonShort, peopleOrdering } from '#lib/formats.ts'
 import {
   identityOptionSchema,
   labelOptionSchema,
   moduleCoreSchema,
   roomOptionSchema,
   teachingUnitOptionSchema
-} from '$lib/schemas/module-options'
-import { courseOptionSchema } from '$lib/schemas/courses'
-import { studyProgramSchema } from '$lib/schemas/study-program'
-import { fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/module-options.ts'
+import { courseOptionSchema } from '#lib/schemas/courses.ts'
+import { studyProgramSchema } from '#lib/schemas/study-program.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 /** Filter options are optional: a list that fails to load stays empty. */

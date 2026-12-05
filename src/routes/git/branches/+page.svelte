@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
   import { GitBranch } from '@lucide/svelte'
   import BranchConsistency from './(components)/branch-consistency.svelte'
 </script>

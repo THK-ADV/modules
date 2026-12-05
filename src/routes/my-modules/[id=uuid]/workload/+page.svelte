@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ModificationIndicator from '$lib/components/modification-indicator.svelte'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { getFieldHighlightClasses } from '$lib/components/forms/module-draft-keys'
+  import ModificationIndicator from '#lib/components/modification-indicator.svelte'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import type { PageProps } from './$types'
   import { getModuleFormContext } from '../context'
   import { getEctsFactors } from './ects-factors.remote'

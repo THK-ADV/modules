@@ -4,12 +4,12 @@
   // rooms/contacts grid, optional note, and footer in sync. Domain-specific
   // differences (course modules, study programs, teaching-booking title/metadata) are expected.
   import { resolve } from '$app/paths'
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { isTeachingBooking, type TeachingBooking } from '$lib/schemas/booking'
-  import type { ScheduleEntry } from '$lib/schemas/schedule'
-  import type { ScheduleFilter } from '$lib/stores/schedule-filter.svelte'
-  import { fmtCourseType, fmtWeekdayDate, fmtTime } from '$lib/formats'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { isTeachingBooking, type TeachingBooking } from '#lib/schemas/booking.ts'
+  import type { ScheduleEntry } from '#lib/schemas/schedule.ts'
+  import type { ScheduleFilter } from '#lib/stores/schedule-filter.svelte.ts'
+  import { fmtCourseType, fmtWeekdayDate, fmtTime } from '#lib/formats.ts'
   import { BookOpen, CalendarDays, Clock, MapPin, StickyNote, Users } from '@lucide/svelte'
   import BookingMetadata from './booking-metadata.svelte'
   import StudyProgramFacts, { fmtDegrees } from './study-program-facts.svelte'

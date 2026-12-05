@@ -1,16 +1,16 @@
 <script lang="ts">
-  import OptionPicker from '$lib/components/option-picker.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
+  import OptionPicker from '#lib/components/option-picker.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
   import {
     examWriteSchema,
     type Exam,
     type ExamModuleOption,
     type ExamWrite
-  } from '$lib/schemas/exams'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn, stateBadge } from '$lib/utils'
+  } from '#lib/schemas/exams.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn, stateBadge } from '#lib/utils.ts'
   import { Check, LoaderCircle, Plus, Save, Trash2, X } from '@lucide/svelte'
   import { createExam, updateExam } from './exams.remote'
 

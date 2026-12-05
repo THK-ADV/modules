@@ -23,12 +23,12 @@
 </script>
 
 <script lang="ts">
-  import * as Table from '$lib/components/ui/table/index.js'
-  import type { PublishedDocument } from '$lib/schemas/study-program-artifacts'
-  import { fmtDate, fmtSemester, fmtStudyProgramWithoutPO } from '$lib/formats'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import type { PublishedDocument } from '#lib/schemas/study-program-artifacts.ts'
+  import { fmtDate, fmtSemester, fmtStudyProgramWithoutPO } from '#lib/formats.ts'
   import DataTableTitleButton from './modules-table-title-button.svelte'
-  import { Button } from '$lib/components/ui/button'
-  import { Input } from '$lib/components/ui/input'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import { Input } from '#lib/components/ui/input/index.ts'
   import { Download, Search } from '@lucide/svelte'
   import {
     type ColumnDef,

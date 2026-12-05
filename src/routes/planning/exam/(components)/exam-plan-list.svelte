@@ -1,18 +1,18 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import * as Select from '$lib/components/ui/select/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtDateTime } from '$lib/formats'
-  import { cn } from '$lib/utils'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtDateTime } from '#lib/formats.ts'
+  import { cn } from '#lib/utils.ts'
   import {
     CalendarClock,
     CalendarPlus,
@@ -26,9 +26,9 @@
   import type { Snippet } from 'svelte'
   import { createExamPlan, deleteExamPlan, getExamPlans } from '../exam-planning.remote'
   import { semesterLabel, semesterOrder } from './exam-planning'
-  import { plural } from '$lib/formats'
-  import { stateBadge } from '$lib/utils'
-  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import { plural } from '#lib/formats.ts'
+  import { stateBadge } from '#lib/utils.ts'
+  import RefreshButton from '#lib/components/refresh-button.svelte'
 
   let { header, canEdit }: { header: Snippet; canEdit: boolean } = $props()
 

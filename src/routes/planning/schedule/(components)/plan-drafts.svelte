@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import * as Select from '$lib/components/ui/select/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import {
     CalendarPlus,
     ChevronDown,
@@ -22,8 +22,8 @@
     Upload
   } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
-  import type { Semester } from '$lib/schemas/semester'
-  import { fmtSemester } from '$lib/formats'
+  import type { Semester } from '#lib/schemas/semester.ts'
+  import { fmtSemester } from '#lib/formats.ts'
   import { resolve } from '$app/paths'
   import { goto, refreshAll } from '$app/navigation'
   import { navigating } from '$app/state'
@@ -33,9 +33,9 @@
     getSchedulePlanDrafts,
     publishSchedulePlanDraft
   } from '../planning.remote'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
 
   const { canEdit, header }: { canEdit: boolean; header: Snippet<[Snippet?]> } = $props()
   const planDrafts = getSchedulePlanDrafts()

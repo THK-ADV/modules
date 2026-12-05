@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import type { ExamEventProps } from '$lib/calendar'
-  import { fmtTime, fmtWeekdayDate } from '$lib/formats'
-  import type { StudyProgram } from '$lib/schemas/study-program'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import type { ExamEventProps } from '#lib/calendar/index.ts'
+  import { fmtTime, fmtWeekdayDate } from '#lib/formats.ts'
+  import type { StudyProgram } from '#lib/schemas/study-program.ts'
   import { CalendarDays, Clock } from '@lucide/svelte'
   import ExamEntryFacts, { examSubtitle } from './exam-entry-facts.svelte'
 

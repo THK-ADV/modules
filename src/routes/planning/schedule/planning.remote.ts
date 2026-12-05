@@ -5,8 +5,8 @@ import {
   fetchPlanDrafts,
   fetchPlanningSemesters,
   publishPlanDraft
-} from '$lib/server/backend/plan-draft'
-import { createPlanDraftViews } from '$lib/schemas/plan-draft'
+} from '#lib/server/backend/plan-draft.ts'
+import { createPlanDraftViews } from '#lib/schemas/plan-draft.ts'
 import { z } from 'zod/v4'
 
 /** The plannable semesters and all schedule plan drafts. */

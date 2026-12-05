@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Calendar } from '$lib/components/ui/calendar/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { ScrollArea } from '$lib/components/ui/scroll-area/index.js'
-  import { cn } from '$lib/utils'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Calendar } from '#lib/components/ui/calendar/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { ScrollArea } from '#lib/components/ui/scroll-area/index.js'
+  import { cn } from '#lib/utils.ts'
   import { fromDate, getLocalTimeZone } from '@internationalized/date'
-  import { fmtDateTime } from '$lib/formats'
+  import { fmtDateTime } from '#lib/formats.ts'
   import { Calendar1 } from '@lucide/svelte'
 
   interface Props {

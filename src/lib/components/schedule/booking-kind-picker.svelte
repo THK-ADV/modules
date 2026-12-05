@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { BOOKING_KIND_LABELS, bookingKindSchema, type BookingKind } from '$lib/schemas/booking'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { BOOKING_KIND_LABELS, bookingKindSchema, type BookingKind } from '#lib/schemas/booking.ts'
 
   let {
     open,

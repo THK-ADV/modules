@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button'
-  import * as ToggleGroup from '$lib/components/ui/toggle-group'
-  import { uiStore } from '$lib/stores/ui.svelte.js'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import * as ToggleGroup from '#lib/components/ui/toggle-group/index.ts'
+  import { uiStore } from '#lib/stores/ui.svelte.js'
   import { Calendar } from '@fullcalendar/core'
   import dayGridPlugin from '@fullcalendar/daygrid'
   import interactionPlugin from '@fullcalendar/interaction'

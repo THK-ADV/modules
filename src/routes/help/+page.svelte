@@ -2,7 +2,7 @@
   import { resolve } from '$app/paths'
   import { page } from '$app/state'
   import { FileText, Settings } from '@lucide/svelte'
-  import { getModuleReviewKeys } from '$lib/components/module-review.remote'
+  import { getModuleReviewKeys } from '#lib/components/module-review.remote.ts'
 
   const moduleReviewKeys = $derived(
     (await getModuleReviewKeys())

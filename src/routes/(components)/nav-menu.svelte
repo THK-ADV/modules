@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import { resolve } from '$app/paths'
-  import { CORE_DATA_ROUTE_ID, routeLabels } from '$lib/routes'
+  import { CORE_DATA_ROUTE_ID, routeLabels } from '#lib/routes.ts'
   import {
     Book,
     CalendarClock,
@@ -25,7 +25,7 @@
     UserRoundCheck,
     type LucideIcon
   } from '@lucide/svelte'
-  import { coreDataEntities } from '$lib/core-data/entities'
+  import { coreDataEntities } from '#lib/core-data/entities.ts'
 
   type NavPath = Exclude<keyof typeof routeLabels, `${string}[${string}`>
 
@@ -51,11 +51,11 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation'
   import { page } from '$app/state'
-  import { isProfessor, type User } from '$lib/auth'
-  import type { UserInfo } from '$lib/schemas/user-info'
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js'
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js'
-  import { useSidebar } from '$lib/components/ui/sidebar/context.svelte.js'
+  import { isProfessor, type User } from '#lib/auth.ts'
+  import type { UserInfo } from '#lib/schemas/user-info.ts'
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js'
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js'
+  import { useSidebar } from '#lib/components/ui/sidebar/context.svelte.js'
 
   let { user, userInfo }: { user?: User; userInfo?: UserInfo } = $props()
 

@@ -3,10 +3,10 @@
   // schedule-entry-details-dialog.svelte. Keep dialog chrome, date/time banner,
   // rooms/contacts grid, optional note, and footer in sync. Domain-specific
   // differences (booking kind vs module/course type, no study programs/metadata) are expected.
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { BOOKING_KIND_LABELS, type CampusBooking } from '$lib/schemas/booking'
-  import { fmtWeekdayDate, fmtTime } from '$lib/formats'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { BOOKING_KIND_LABELS, type CampusBooking } from '#lib/schemas/booking.ts'
+  import { fmtWeekdayDate, fmtTime } from '#lib/formats.ts'
   import { CalendarDays, Clock, MapPin, StickyNote, Users } from '@lucide/svelte'
 
   interface Props {

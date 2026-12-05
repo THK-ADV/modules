@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { examMergeSchema, type Exam, type ExamModule } from '$lib/schemas/exams'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { examMergeSchema, type Exam, type ExamModule } from '#lib/schemas/exams.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
   import { LoaderCircle, Merge } from '@lucide/svelte'
-  import { plural } from '$lib/formats'
-  import { stateBadge } from '$lib/utils'
+  import { plural } from '#lib/formats.ts'
+  import { stateBadge } from '#lib/utils.ts'
   import { mergeExams } from './exams.remote'
 
   let {

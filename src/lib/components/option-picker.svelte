@@ -42,14 +42,14 @@
 </script>
 
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Command from '$lib/components/ui/command/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { Separator } from '$lib/components/ui/separator'
-  import { cn } from '$lib/utils'
-  import { PagedSearch } from '$lib/components/paged-search.svelte'
-  import CommandShowMore from '$lib/components/command-show-more.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Command from '#lib/components/ui/command/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.ts'
+  import { cn } from '#lib/utils.ts'
+  import { PagedSearch } from '#lib/components/paged-search.svelte.ts'
+  import CommandShowMore from '#lib/components/command-show-more.svelte'
   import { Check, ChevronsUpDown, CirclePlus } from '@lucide/svelte'
 
   let {

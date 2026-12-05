@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Select from '$lib/components/ui/select/index.js'
-  import { coursePhaseLabels, coursePhases, type CoursePhase } from '$lib/schemas/courses'
-  import { cn } from '$lib/utils'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import { coursePhaseLabels, coursePhases, type CoursePhase } from '#lib/schemas/courses.ts'
+  import { cn } from '#lib/utils.ts'
 
   let {
     id,

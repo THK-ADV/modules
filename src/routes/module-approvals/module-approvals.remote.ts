@@ -1,6 +1,6 @@
 import { getRequestEvent, query } from '$app/server'
-import { moduleReviewEntrySchema, type ModuleReview } from '$lib/schemas/module-review'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { moduleReviewEntrySchema, type ModuleReview } from '#lib/schemas/module-review.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 const statusOrder = { waiting_for_review: 0, waiting_for_changes: 1 } as const

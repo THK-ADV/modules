@@ -1,5 +1,5 @@
 <script lang="ts">
-  import MultiSelectCombobox from '$lib/components/multi-select-combobox.svelte'
+  import MultiSelectCombobox from '#lib/components/multi-select-combobox.svelte'
 
   let {
     id,

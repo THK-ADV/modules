@@ -5,9 +5,9 @@
 </script>
 
 <script lang="ts">
-  import * as Table from '$lib/components/ui/table/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
   import { type ColumnDef, createTable, FlexRender } from '@tanstack/svelte-table'
-  import type { StudyProgramManagerInfo } from '$lib/schemas/study-program-artifacts'
+  import type { StudyProgramManagerInfo } from '#lib/schemas/study-program-artifacts.ts'
 
   type DataTableProps = {
     columns: ColumnDef<typeof features, StudyProgramManagerInfo>[]

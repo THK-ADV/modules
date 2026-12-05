@@ -3,7 +3,7 @@
   import {
     getFieldHighlightClasses,
     type ModificationStatus
-  } from '$lib/components/forms/module-draft-keys'
+  } from '#lib/components/forms/module-draft-keys.ts'
   import type { Snippet } from 'svelte'
 
   interface Props {

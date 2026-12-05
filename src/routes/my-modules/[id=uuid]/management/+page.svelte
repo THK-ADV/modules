@@ -1,5 +1,5 @@
 <script lang="ts">
-  import MultiSelectCombobox from '$lib/components/multi-select-combobox.svelte'
+  import MultiSelectCombobox from '#lib/components/multi-select-combobox.svelte'
   import { getModuleFormContext } from '../context'
   import { getIdentityOptions } from '../module-options.remote'
   import { loadEditorOptions } from '../editor-options'

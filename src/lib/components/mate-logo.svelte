@@ -25,7 +25,7 @@
 
 <script lang="ts">
   import { asset } from '$app/paths'
-  import { cn } from '$lib/utils.js'
+  import { cn } from '#lib/utils.js'
 
   let {
     variant = 'full',

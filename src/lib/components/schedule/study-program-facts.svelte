@@ -1,7 +1,7 @@
 <script lang="ts" module>
-  import type { PO } from '$lib/schemas/schedule'
-  import type { StudyProgram } from '$lib/schemas/study-program'
-  import { fmtStudyProgramName } from '$lib/formats'
+  import type { PO } from '#lib/schemas/schedule.ts'
+  import type { StudyProgram } from '#lib/schemas/study-program.ts'
+  import { fmtStudyProgramName } from '#lib/formats.ts'
 
   type POKey = Pick<PO, 'po' | 'specialization'>
 
@@ -18,7 +18,7 @@
 </script>
 
 <script lang="ts">
-  import StudyProgramRow from '$lib/components/study-program-row.svelte'
+  import StudyProgramRow from '#lib/components/study-program-row.svelte'
   import { GraduationCap } from '@lucide/svelte'
 
   let {

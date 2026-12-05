@@ -18,10 +18,10 @@
 </script>
 
 <script lang="ts">
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { myModuleFilter } from '$lib/stores/my-module-filter.svelte'
-  import type { ModuleDraft } from '$lib/schemas/module-draft'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { myModuleFilter } from '#lib/stores/my-module-filter.svelte.ts'
+  import type { ModuleDraft } from '#lib/schemas/module-draft.ts'
   import {
     type ColumnDef,
     type ColumnFiltersState,

@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { StudyProgram } from '$lib/schemas/study-program'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import Input from '$lib/components/ui/input/input.svelte'
+  import type { StudyProgram } from '#lib/schemas/study-program.ts'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import Input from '#lib/components/ui/input/input.svelte'
   import { LoaderCircle } from '@lucide/svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtStudyProgram } from '$lib/formats'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtStudyProgram } from '#lib/formats.ts'
   import {
     INTRODUCTION_FILE_TYPE,
     moduleCatalogUploadSchema
-  } from '$lib/schemas/study-program-artifacts'
+  } from '#lib/schemas/study-program-artifacts.ts'
   import { uploadModuleCatalogIntroduction } from '../studyprogram.remote'
 
   let {

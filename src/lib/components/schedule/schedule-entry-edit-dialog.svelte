@@ -3,14 +3,14 @@
   // booking-edit-dialog.svelte. Keep dialog chrome, create/edit/duplicate
   // modes, form/repeat/save/delete flow, and field layout in sync. Domain-specific
   // differences (always-course entries, no title/note/metadata) are expected.
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { ModuleSingleSelect } from '$lib/components/module-filter'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { Separator } from '$lib/components/ui/separator/index.js'
-  import { Switch } from '$lib/components/ui/switch/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { ModuleSingleSelect } from '#lib/components/module-filter/index.ts'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import { Switch } from '#lib/components/ui/switch/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
   import {
     arraysEqual,
     clonePOs,
@@ -22,8 +22,8 @@
     type ScheduleEntryFormData,
     type ScheduleEntryUpdateScope,
     type SeriesOccurrence
-  } from '$lib/schemas/schedule'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  } from '#lib/schemas/schedule.ts'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import { fromDate, getLocalTimeZone, type DateValue } from '@internationalized/date'
   import { Copy, Trash2, TriangleAlert } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'

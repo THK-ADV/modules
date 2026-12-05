@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import Button, { type ButtonVariant } from '$lib/components/ui/button/button.svelte'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index'
-  import LoadingOverlay from '$lib/components/ui/loading-overlay/loading-overlay.svelte'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
+  import Button, { type ButtonVariant } from '#lib/components/ui/button/button.svelte'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts'
+  import LoadingOverlay from '#lib/components/ui/loading-overlay/loading-overlay.svelte'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import {
     canCancelReview,
     canDiscardChanges,
@@ -12,11 +12,11 @@
     canPublish,
     canRequestReview,
     type ModuleDraftState
-  } from '$lib/schemas/module-draft'
-  import { cn } from '$lib/utils'
+  } from '#lib/schemas/module-draft.ts'
+  import { cn } from '#lib/utils.ts'
   import { SquarePen, Ellipsis, Eye, Trash2, Upload, X, Zap, type LucideIcon } from '@lucide/svelte'
-  import type { ModuleDraftTableAction } from '$lib/schemas/module-actions'
-  import { getErrorMessage } from '$lib/errors'
+  import type { ModuleDraftTableAction } from '#lib/schemas/module-actions.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
   import { runModuleDraftAction } from '../module-drafts.remote'
 
   type ActionKey = ModuleDraftTableAction | 'edit'

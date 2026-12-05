@@ -7,13 +7,13 @@
     FileView,
     EventInfoCard,
     downloadModuleVersion
-  } from '$lib/components/history'
-  import { isParsed, type ModuleVersion } from '$lib/schemas/module-version'
-  import { fmtDateLong } from '$lib/formats'
-  import * as Card from '$lib/components/ui/card'
-  import * as Empty from '$lib/components/ui/empty'
-  import * as Tabs from '$lib/components/ui/tabs'
-  import { Button } from '$lib/components/ui/button'
+  } from '#lib/components/history/index.ts'
+  import { isParsed, type ModuleVersion } from '#lib/schemas/module-version.ts'
+  import { fmtDateLong } from '#lib/formats.ts'
+  import * as Card from '#lib/components/ui/card/index.ts'
+  import * as Empty from '#lib/components/ui/empty/index.ts'
+  import * as Tabs from '#lib/components/ui/tabs/index.ts'
+  import { Button } from '#lib/components/ui/button/index.ts'
   import {
     ArrowLeftRight,
     Check,
@@ -25,7 +25,7 @@
     RotateCcw,
     X
   } from '@lucide/svelte'
-  import { cn } from '$lib/utils'
+  import { cn } from '#lib/utils.ts'
 
   type ContentView = 'diff' | 'rendered'
   type Side = 'left' | 'right'

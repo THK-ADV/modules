@@ -1,12 +1,12 @@
-import { PLAN_ROUTE_ID } from '$lib/routes'
-import { fmtSemester } from '$lib/formats'
-import { bookingAccess } from '$lib/server/backend/booking'
+import { PLAN_ROUTE_ID } from '#lib/routes.ts'
+import { fmtSemester } from '#lib/formats.ts'
+import { bookingAccess } from '#lib/server/backend/booking.ts'
 import {
   fetchHolidays,
   fetchSemesterEntries,
   getCalendarCookies
-} from '$lib/server/backend/calendar'
-import { fetchPlanDraft } from '$lib/server/backend/plan-draft'
+} from '#lib/server/backend/calendar.ts'
+import { fetchPlanDraft } from '#lib/server/backend/plan-draft.ts'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 

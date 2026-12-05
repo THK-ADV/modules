@@ -1,6 +1,6 @@
 <script lang="ts">
-  import QueryError from '$lib/components/query-error.svelte'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
+  import QueryError from '#lib/components/query-error.svelte'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import { GitPullRequestArrow } from '@lucide/svelte'
   import ModulePublication from './(components)/module-publication.svelte'
   import { getModuleChanges } from './publication.remote'

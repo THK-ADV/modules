@@ -158,10 +158,11 @@
       ? 'w-[min(42vw,48rem)]'
       : 'w-0 border-l-0'}"
   >
-    {#if selectedModule}
+    {#if selectedModuleId && selectedModule}
       <div class="h-full w-[min(42vw,48rem)]">
+        <!-- the id must not depend on the draft object: a refreshed draft would restart the preview query -->
         <ModulePreviewPlaceholder
-          id={selectedModule.module.id}
+          id={selectedModuleId}
           moduleDraftState={selectedModule.moduleDraftState}
           onClose={() => (selectedModuleId = null)}
         />

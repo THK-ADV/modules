@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {
   const { user, userInfo } = await parent()
 
   if (!userInfo?.hasSchedulePlanningPrivileges) {
-    throw error(403, { message: 'Keine Berechtigung für die Veranstaltungsplanung' })
+    throw error(403, 'Keine Berechtigung für die Veranstaltungsplanung')
   }
 
   const [holidays, semesterEntries] = await Promise.all([

@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, params, parent }) =
   const { user, userInfo } = await parent()
 
   if (!userInfo?.hasSchedulePlanningViewPrivileges) {
-    throw error(403, { message: 'Keine Berechtigung für die Veranstaltungsplanung' })
+    throw error(403, 'Keine Berechtigung für die Veranstaltungsplanung')
   }
 
   const [holidays, semesterEntries, draft] = await Promise.all([
@@ -24,7 +24,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, params, parent }) =
   ])
 
   if (draft.planDraft.publishedAt !== null) {
-    throw error(409, { message: 'Veröffentlichte Planungen können nicht bearbeitet werden' })
+    throw error(409, 'Veröffentlichte Planungen können nicht bearbeitet werden')
   }
 
   const { timeGrid, monthBg } = holidays

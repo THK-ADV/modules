@@ -129,7 +129,7 @@ export const load: LayoutServerLoad = async ({ fetch, params, cookies, url }) =>
   const state = await fetchModuleDraftState(fetch, params.id)
 
   if (!isReview && !canEdit(state)) {
-    throw error(403, { message: 'Das Modul kann nicht bearbeitet werden.' })
+    throw error(403, 'Das Modul kann nicht bearbeitet werden.')
   }
 
   const get = <Schema extends z.ZodType>(path: string, schema: Schema, message: string) =>

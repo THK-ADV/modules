@@ -8,7 +8,7 @@ import type { PageServerLoad } from './$types'
 export const load: PageServerLoad = async ({ params, parent }) => {
   const { userInfo } = await parent()
   if (!userInfo?.hasExamPlanningViewPrivileges) {
-    error(403, { message: 'Keine Berechtigung für die Prüfungsplanung' })
+    error(403, 'Keine Berechtigung für die Prüfungsplanung')
   }
   if (!z.uuid().safeParse(params.draftId).success) error(404, 'Prüfungsplan nicht gefunden')
   const plan = await getExamPlan(params.draftId)

@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
   const latestVersion = history.findLast(isParsed)
 
   if (!latestVersion) {
-    throw error(404, { message: 'Keine aktuelle Version gefunden' })
+    throw error(404, 'Keine aktuelle Version gefunden')
   }
 
   const latestModule = latestVersion.content.module

@@ -108,8 +108,10 @@
             class="text-foreground decoration-muted-foreground/40 hover:decoration-foreground underline underline-offset-2 transition-colors"
             href="/help#review-process"
             target="_blank"
-            rel="noopener noreferrer">Änderungen bestimmter Attribute</a
+            rel="noopener noreferrer"
           >
+            Änderungen bestimmter Attribute
+          </a>
           notwendig.
         </p>
       </div>

@@ -193,13 +193,13 @@
       </Tabs.List>
       <Tabs.Content value="exam-list" class="ml-1">
         <p class="text-muted-foreground text-sm">
-          PAVs haben darüber hinaus die Möglichkeit, Prüfungslisten für <span class="font-bold"
-            >alle öffentlich freizugeben</span
-          >. Hierfür wird ein Datum der Freigabe und ein Semester, für die die Prüfungsliste gilt,
-          ausgewählt. Die PDF wird anschließend unter
-          <a href={resolve('/exam-lists')} class="text-primary underline hover:no-underline"
-            >Prüfungslisten</a
-          >
+          PAVs haben darüber hinaus die Möglichkeit, Prüfungslisten für <span class="font-bold">
+            alle öffentlich freizugeben
+          </span>. Hierfür wird ein Datum der Freigabe und ein Semester, für die die Prüfungsliste
+          gilt, ausgewählt. Die PDF wird anschließend unter
+          <a href={resolve('/exam-lists')} class="text-primary underline hover:no-underline">
+            Prüfungslisten
+          </a>
           veröffentlicht. Pro Studiengang, PO und Semester kann es nur eine Prüfungsliste geben. Erneute
           Freigaben überschreiben die vorherige Prüfungsliste.
         </p>
@@ -208,9 +208,9 @@
         <p class="text-muted-foreground text-sm">
           Über den jeweiligen Studiengang kann das Modulhandbuch konfiguriert, in der Vorschau
           geprüft und freigegeben werden. Die Freigabe veröffentlicht diese Fassung. Sie ist unter
-          <a href={resolve('/module-catalogs')} class="text-primary underline hover:no-underline"
-            >Modulhandbücher</a
-          >
+          <a href={resolve('/module-catalogs')} class="text-primary underline hover:no-underline">
+            Modulhandbücher
+          </a>
           öffentlich abrufbar. Eine erneute Freigabe ersetzt die vorherige Fassung.
         </p>
       </Tabs.Content>

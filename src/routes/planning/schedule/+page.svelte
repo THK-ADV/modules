@@ -335,18 +335,18 @@
                                   class="size-8 p-0 shadow-sm"
                                   disabled={isMutatingDraft}
                                 >
-                                  <span class="sr-only"
-                                    >Aktionen für {draft.semesterLabel} öffnen</span
-                                  >
+                                  <span class="sr-only">
+                                    Aktionen für {draft.semesterLabel} öffnen
+                                  </span>
                                   <Ellipsis class="size-4" />
                                 </Button>
                               {/snippet}
                             </DropdownMenu.Trigger>
                             <DropdownMenu.Content align="end" class="w-60">
                               <DropdownMenu.Group>
-                                <DropdownMenu.GroupHeading
-                                  >Planungsaktionen</DropdownMenu.GroupHeading
-                                >
+                                <DropdownMenu.GroupHeading>
+                                  Planungsaktionen
+                                </DropdownMenu.GroupHeading>
                                 <DropdownMenu.Item
                                   class="font-medium text-blue-600 focus:text-blue-700 dark:text-blue-400 dark:focus:text-blue-300"
                                   onclick={() => goto(draftHref)}
@@ -381,8 +381,10 @@
                   {:else}
                     <span
                       class="text-muted-foreground text-sm"
-                      aria-label="Keine Aktionen verfügbar">—</span
+                      aria-label="Keine Aktionen verfügbar"
                     >
+                      —
+                    </span>
                   {/if}
                 </Table.Cell>
               </Table.Row>
@@ -415,8 +417,10 @@
         <Button
           variant="outline"
           disabled={isMutatingDraft}
-          onclick={() => (confirmationDialogOpen = false)}>Abbrechen</Button
+          onclick={() => (confirmationDialogOpen = false)}
         >
+          Abbrechen
+        </Button>
         <Button
           variant={actionTarget.action === 'delete' ? 'destructive' : 'default'}
           disabled={isMutatingDraft}

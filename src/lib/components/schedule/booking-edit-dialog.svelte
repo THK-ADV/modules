@@ -435,9 +435,9 @@
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0 flex-1">
           <Dialog.Title class="text-lg font-semibold">{title}</Dialog.Title>
-          <Dialog.Description class="text-muted-foreground mt-1 text-sm"
-            >{description}</Dialog.Description
-          >
+          <Dialog.Description class="text-muted-foreground mt-1 text-sm">
+            {description}
+          </Dialog.Description>
         </div>
 
         {#if mode.id === 'edit'}
@@ -479,12 +479,13 @@
                   </Button>
                 {/snippet}
               </Tooltip.Trigger>
-              <Tooltip.Content
-                >Buchung löschen <kbd
+              <Tooltip.Content>
+                Buchung löschen <kbd
                   class="bg-muted text-muted-foreground ml-1 rounded px-1.5 py-0.5 text-xs font-medium"
-                  >Del</kbd
-                ></Tooltip.Content
-              >
+                >
+                  Del
+                </kbd>
+              </Tooltip.Content>
             </Tooltip.Root>
           </div>
         {/if}

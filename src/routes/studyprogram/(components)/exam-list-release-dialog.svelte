@@ -29,7 +29,7 @@
     semesters,
     showExamListReleaseDialog = $bindable(),
     isPublishing = $bindable(),
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     showErrorMessage = $bindable()
   }: Props = $props()
 
@@ -95,13 +95,13 @@
 >
   <Dialog.Content class="max-w-lg">
     <Dialog.Header>
-      <Dialog.Title class="text-lg font-semibold"
-        >Prüfungsliste freigeben für {showExamListReleaseDialog &&
-          fmtStudyProgramWithoutPO(showExamListReleaseDialog)}</Dialog.Title
-      >
-      <Dialog.Description
-        >Zur Freigabe der Prüfungsliste werden folgende Informationen benötigt:</Dialog.Description
-      >
+      <Dialog.Title class="text-lg font-semibold">
+        Prüfungsliste freigeben für {showExamListReleaseDialog &&
+          fmtStudyProgramWithoutPO(showExamListReleaseDialog)}
+      </Dialog.Title>
+      <Dialog.Description>
+        Zur Freigabe der Prüfungsliste werden folgende Informationen benötigt:
+      </Dialog.Description>
     </Dialog.Header>
 
     <div class="space-y-4 py-4">
@@ -154,9 +154,9 @@
             />
           </Popover.Content>
         </Popover.Root>
-        <Form.Description
-          >Das Datum, das auf der PDF als Freigabedatum angezeigt wird.</Form.Description
-        >
+        <Form.Description>
+          Das Datum, das auf der PDF als Freigabedatum angezeigt wird.
+        </Form.Description>
         <Form.FieldErrors />
       </Form.Field>
     </div>

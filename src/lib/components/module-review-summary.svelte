@@ -10,7 +10,7 @@
 
   let {
     reviews,
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     reviewInProgress = $bindable(),
     moduleId
   }: {
@@ -126,9 +126,9 @@
           >
             <Eye class="size-4" />
           </span>
-          <span class="text-foreground text-sm"
-            >Änderungen, die im Review geprüft werden müssen</span
-          >
+          <span class="text-foreground text-sm">
+            Änderungen, die im Review geprüft werden müssen
+          </span>
         </div>
         <div class="flex items-center gap-2.5">
           <span
@@ -145,8 +145,10 @@
           href="/help#review-process"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary font-medium underline-offset-2 hover:underline">Hilfe</a
-        >.
+          class="text-primary font-medium underline-offset-2 hover:underline"
+        >
+          Hilfe
+        </a>.
       </p>
     </div>
 
@@ -191,9 +193,9 @@
               />
               <span class="text-foreground text-sm font-medium select-none">
                 {review.studyProgram}
-                <span class="text-muted-foreground ml-1 text-xs font-normal"
-                  >(als {review.role})</span
-                >
+                <span class="text-muted-foreground ml-1 text-xs font-normal">
+                  (als {review.role})
+                </span>
               </span>
             </Label>
           {/each}

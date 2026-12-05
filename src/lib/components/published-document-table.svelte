@@ -168,8 +168,9 @@
       {#if !search.trim()}
         <kbd
           class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-          >/</kbd
         >
+          /
+        </kbd>
       {/if}
     </div>
   </div>
@@ -229,9 +230,9 @@
           </Table.Row>
         {:else}
           <Table.Row>
-            <Table.Cell colspan={columns.length} class="h-24 text-center"
-              >Keine Ergebnisse.</Table.Cell
-            >
+            <Table.Cell colspan={columns.length} class="h-24 text-center">
+              Keine Ergebnisse.
+            </Table.Cell>
           </Table.Row>
         {/each}
       </Table.Body>

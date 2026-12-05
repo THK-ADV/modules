@@ -19,8 +19,9 @@
         {#each reviewKeys as key (key.id)}
           <span
             class="inline-flex items-center rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800"
-            >{key.label}</span
           >
+            {key.label}
+          </span>
         {/each}
       </div>
     </div>

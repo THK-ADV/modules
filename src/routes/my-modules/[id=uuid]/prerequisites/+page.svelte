@@ -227,9 +227,9 @@
             />
           {/snippet}
         </Form.Control>
-        <Form.Description
-          >Textuelle Beschreibung empfohlener Vorkenntnisse oder Fähigkeiten.</Form.Description
-        >
+        <Form.Description>
+          Textuelle Beschreibung empfohlener Vorkenntnisse oder Fähigkeiten.
+        </Form.Description>
         <Form.FieldErrors />
       </Form.Field>
 
@@ -282,9 +282,9 @@
             />
           {/snippet}
         </Form.Control>
-        <Form.Description
-          >Textuelle Beschreibung zwingend erforderlicher Vorkenntnisse</Form.Description
-        >
+        <Form.Description>
+          Textuelle Beschreibung zwingend erforderlicher Vorkenntnisse
+        </Form.Description>
         <Form.FieldErrors />
       </Form.Field>
 
@@ -323,8 +323,10 @@
           href="/help#attendance-requirement"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">Mehr Infos.</a
+          class="text-primary underline hover:no-underline"
         >
+          Mehr Infos.
+        </a>
       </p>
     </div>
 
@@ -346,9 +348,9 @@
               />
             {/snippet}
           </Form.Control>
-          <Form.Description
-            >Mindestpräsenzzeit als Zulassungsvoraussetzung zur (Teil) Modulprüfung.</Form.Description
-          >
+          <Form.Description>
+            Mindestpräsenzzeit als Zulassungsvoraussetzung zur (Teil) Modulprüfung.
+          </Form.Description>
           <Form.FieldErrors />
         </Form.Field>
 
@@ -410,8 +412,10 @@
           href="/help#assessment-prerequisite"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">Mehr Infos.</a
+          class="text-primary underline hover:no-underline"
         >
+          Mehr Infos.
+        </a>
       </p>
     </div>
 
@@ -433,9 +437,9 @@
               />
             {/snippet}
           </Form.Control>
-          <Form.Description
-            >Prüfungsvorleistung als Zulassungsvoraussetzung zur Modulprüfung.</Form.Description
-          >
+          <Form.Description>
+            Prüfungsvorleistung als Zulassungsvoraussetzung zur Modulprüfung.
+          </Form.Description>
           <Form.FieldErrors />
         </Form.Field>
 

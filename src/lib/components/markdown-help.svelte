@@ -3,7 +3,9 @@
   <a
     class="hover:text-foreground underline transition-colors"
     href="https://www.markdownguide.org/basic-syntax/"
-    target="_blank">Markdown-Syntax</a
-  >. Nutzen Sie die Toolbar für schnelle Formatierung oder den "Vorschau"-Button zum Überprüfen der
-  Darstellung.
+    target="_blank"
+  >
+    Markdown-Syntax
+  </a>. Nutzen Sie die Toolbar für schnelle Formatierung oder den "Vorschau"-Button zum Überprüfen
+  der Darstellung.
 </p>

@@ -308,17 +308,21 @@
           href="/help#review-process"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">PAV geprüft</a
+          class="text-primary underline hover:no-underline"
         >
+          PAV geprüft
+        </a>
         werden. Es können nur Prüfungsformen aus den zulässigen Prüfungsformen des Moduls gewählt werden.
         Die
         <a
           href={resolve('/assessment-methods')}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">Rahmenprüfungsordnung (RPO)</a
-        > enthält eine Übersicht der Prüfungsformen. Bei mehreren Prüfungsformen bietet es sich an, die
-        prozentuale Aufteilung aufzuschlüsseln.
+          class="text-primary underline hover:no-underline"
+        >
+          Rahmenprüfungsordnung (RPO)
+        </a> enthält eine Übersicht der Prüfungsformen. Bei mehreren Prüfungsformen bietet es sich an,
+        die prozentuale Aufteilung aufzuschlüsseln.
       </Form.Description>
     </Form.Field>
   </div>
@@ -344,16 +348,20 @@
         href="/help#review-process"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-primary underline hover:no-underline">PAV geprüft</a
+        class="text-primary underline hover:no-underline"
       >
+        PAV geprüft
+      </a>
       werden. Es können nur Prüfungsformen aus den zulässigen Prüfungsformen des Moduls gewählt werden.
       Die
       <a
         href={resolve('/assessment-methods')}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-primary underline hover:no-underline">Rahmenprüfungsordnung (RPO)</a
-      > enthält eine Übersicht der Prüfungsformen. Bei mehreren Prüfungsformen bietet es sich an, die
+        class="text-primary underline hover:no-underline"
+      >
+        Rahmenprüfungsordnung (RPO)
+      </a> enthält eine Übersicht der Prüfungsformen. Bei mehreren Prüfungsformen bietet es sich an, die
       prozentuale Aufteilung aufzuschlüsseln.
     </Form.Description>
   </Form.Field>

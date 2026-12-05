@@ -174,9 +174,9 @@
                   <Badge variant="outline" class="rounded-sm px-1.5 font-normal">Wahl</Badge>
                 {/if}
                 {#if isGenericModule(module)}
-                  <Badge variant="outline" class="rounded-sm px-1.5 font-normal"
-                    >Platzhalter-Modul</Badge
-                  >
+                  <Badge variant="outline" class="rounded-sm px-1.5 font-normal">
+                    Platzhalter-Modul
+                  </Badge>
                 {/if}
                 {#each module.specializations as specialization (specialization)}
                   <Badge
@@ -190,9 +190,9 @@
             </Table.Cell>
             <Table.Cell>
               {#if !config.studyPlanEnabled}
-                <span class="text-muted-foreground" title="Studienverlaufsplan ausgeschaltet"
-                  >–</span
-                >
+                <span class="text-muted-foreground" title="Studienverlaufsplan ausgeschaltet">
+                  –
+                </span>
               {:else if module.recommendedSemesters.length === 0}
                 <span
                   class="text-muted-foreground"

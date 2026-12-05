@@ -74,8 +74,10 @@
             onclick={() => {
               value = ''
               open = false
-            }}>Datum entfernen</Button
+            }}
           >
+            Datum entfernen
+          </Button>
         </div>
       {/if}
     </Popover.Content>

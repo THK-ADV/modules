@@ -61,7 +61,7 @@
     "@internationalized/date": "^3.12.4",
     "@pierre/diffs": "^1.7.2",
     "@tanstack/table-core": "^8.21.3",
-    "isomorphic-dompurify": "^3.19.0",
+    "isomorphic-dompurify": "^4.10.0",
     "marked": "^18.4.0",
     "mode-watcher": "^1.1.0"
   }

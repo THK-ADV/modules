@@ -41,7 +41,6 @@ export const routeLabels = {
   [STUDYPROGRAM_ROUTE_ID]: 'Modulhandbuch konfigurieren',
   '/schedule': 'Semesterkalender',
   '/planning/schedule': 'Stundenplanung',
-  '/planning/exam': 'Prüfungsplanung',
   '/planning/schedule/live': 'Veröffentlichter Stundenplan',
   '/planning/bookings': 'Einzelbuchung',
   [PLAN_ROUTE_ID]: 'Stundenplanung',

@@ -145,15 +145,11 @@
         <Sidebar.MenuItem>
           <Tooltip.Root>
             <Tooltip.Trigger class="w-full">
-              <Sidebar.MenuButton
-                aria-disabled="true"
-                class="opacity-50"
-                isActive={isActive('/planning/exam')}
-              >
+              <Sidebar.MenuButton aria-disabled="true" class="opacity-50">
                 {#snippet child({ props })}
                   <span {...props}>
                     <CalendarClock />
-                    <span>{routeLabels['/planning/exam']}</span>
+                    <span>Prüfungsplanung</span>
                   </span>
                 {/snippet}
               </Sidebar.MenuButton>

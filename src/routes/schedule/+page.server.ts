@@ -1,9 +1,9 @@
-import { bookingAccess } from '$lib/server/backend/booking'
+import { bookingAccess } from '#lib/server/backend/booking.ts'
 import {
   fetchHolidays,
   fetchSemesterEntries,
   getCalendarCookies
-} from '$lib/server/backend/calendar'
+} from '#lib/server/backend/calendar.ts'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {

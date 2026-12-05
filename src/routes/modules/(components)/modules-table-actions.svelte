@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Ellipsis } from '@lucide/svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
 
   let { id }: { id: string } = $props()
 </script>

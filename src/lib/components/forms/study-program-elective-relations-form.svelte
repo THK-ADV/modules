@@ -10,19 +10,19 @@
 </script>
 
 <script lang="ts">
-  import Combobox from '$lib/components/combobox.svelte'
-  import MultiSelectCombobox from '$lib/components/multi-select-combobox.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { fmtStudyProgram } from '$lib/formats'
-  import { electiveStudyProgramRelationFormSchema } from '$lib/schemas/module'
-  import type { GenericModule } from '$lib/schemas/module-options'
-  import type { ModificationStatus } from '$lib/components/forms/module-draft-keys'
-  import { getFieldHighlightClasses } from '$lib/components/forms/module-draft-keys'
-  import type { POOptional } from '$lib/schemas/module-protocol'
-  import { getFullPOId, type StudyProgram } from '$lib/schemas/study-program'
+  import Combobox from '#lib/components/combobox.svelte'
+  import MultiSelectCombobox from '#lib/components/multi-select-combobox.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { fmtStudyProgram } from '#lib/formats.ts'
+  import { electiveStudyProgramRelationFormSchema } from '#lib/schemas/module.ts'
+  import type { GenericModule } from '#lib/schemas/module-options.ts'
+  import type { ModificationStatus } from '#lib/components/forms/module-draft-keys.ts'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
+  import type { POOptional } from '#lib/schemas/module-protocol.ts'
+  import { getFullPOId, type StudyProgram } from '#lib/schemas/study-program.ts'
   import { SquarePen, Plus, Trash2 } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'
   import { zod4Client } from 'sveltekit-superforms/adapters'
@@ -336,9 +336,9 @@
   <!-- Enhanced version with modification tracking -->
   <div class="space-y-2 {getFieldHighlightClasses(modificationStatus)}">
     <div class="flex items-center justify-between">
-      <span class="text-foreground text-base font-medium"
-        >Verwendung in Studiengängen als Wahlmodul (optional)</span
-      >
+      <span class="text-foreground text-base font-medium">
+        Verwendung in Studiengängen als Wahlmodul (optional)
+      </span>
       <ModificationIndicator status={modificationStatus} iconOnly={false} inline={true} />
     </div>
     <p class="text-muted-foreground text-sm">
@@ -356,8 +356,10 @@
           href="/help#review-process"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">PAV geprüft</a
-        > werden.
+          class="text-primary underline hover:no-underline"
+        >
+          PAV geprüft
+        </a> werden.
       </Form.Description>
     </Form.Field>
   </div>
@@ -368,9 +370,9 @@
       {#snippet children({ props })}
         <div class="space-y-4">
           <div class="border-b pb-2">
-            <Form.Label class="text-foreground text-base font-medium"
-              >Verwendung in Studiengängen als Wahlmodul (optional)</Form.Label
-            >
+            <Form.Label class="text-foreground text-base font-medium">
+              Verwendung in Studiengängen als Wahlmodul (optional)
+            </Form.Label>
             <Form.Description class="text-muted-foreground mt-1 text-sm">
               Hier wird festgelegt, in welchen Studiengängen das Modul als Wahlmodul / WPF gelehrt
               wird.
@@ -386,8 +388,10 @@
         href="/help#review-process"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-primary underline hover:no-underline">PAV geprüft</a
-      > werden.
+        class="text-primary underline hover:no-underline"
+      >
+        PAV geprüft
+      </a> werden.
     </Form.Description>
   </Form.Field>
 {/if}

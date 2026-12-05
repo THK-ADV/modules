@@ -1,14 +1,14 @@
 <script lang="ts">
-  import FilterOption from '$lib/components/filter-option.svelte'
-  import { FilterShareButton, resetFilter, syncShare } from '$lib/components/filter-share'
-  import { StudyProgramFilter } from '$lib/components/study-program-filter'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Collapsible from '$lib/components/ui/collapsible/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte.js'
-  import { moduleFilter } from '$lib/stores/module-filter.svelte'
-  import { cn } from '$lib/utils.js'
+  import FilterOption from '#lib/components/filter-option.svelte'
+  import { FilterShareButton, resetFilter, syncShare } from '#lib/components/filter-share/index.ts'
+  import { StudyProgramFilter } from '#lib/components/study-program-filter/index.ts'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Collapsible from '#lib/components/ui/collapsible/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
+  import { moduleFilter } from '#lib/stores/module-filter.svelte.ts'
+  import { cn } from '#lib/utils.js'
   import { ChevronDown, Funnel, Search, X } from '@lucide/svelte'
 
   let showReset = $derived.by(() => {
@@ -171,8 +171,9 @@
             {#if showSearchShortcut}
               <kbd
                 class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-                >/</kbd
               >
+                /
+              </kbd>
             {/if}
           </div>
         </div>
@@ -235,8 +236,9 @@
           {#if showSearchShortcut}
             <kbd
               class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-              >/</kbd
             >
+              /
+            </kbd>
           {/if}
         </div>
       </div>

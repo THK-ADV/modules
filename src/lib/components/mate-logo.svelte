@@ -1,20 +1,20 @@
 <script lang="ts" module>
   const logos = {
     full: {
-      light: '/brand/mate-logo-light.png',
-      dark: '/brand/mate-logo-dark.png',
+      light: 'brand/mate-logo-light.png',
+      dark: 'brand/mate-logo-dark.png',
       width: 2459,
       height: 1634
     },
     landscape: {
-      light: '/brand/mate-sidebar-light.png',
-      dark: '/brand/mate-sidebar-dark.png',
+      light: 'brand/mate-sidebar-light.png',
+      dark: 'brand/mate-sidebar-dark.png',
       width: 3988,
       height: 946
     },
     compact: {
-      light: '/brand/mate-icon-light.svg',
-      dark: '/brand/mate-icon-dark.svg',
+      light: 'brand/mate-icon-light.svg',
+      dark: 'brand/mate-icon-dark.svg',
       width: 367,
       height: 179
     }
@@ -25,7 +25,7 @@
 
 <script lang="ts">
   import { asset } from '$app/paths'
-  import { cn } from '$lib/utils.js'
+  import { cn } from '#lib/utils.js'
 
   let {
     variant = 'full',

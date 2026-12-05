@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { fmtCredits } from '$lib/formats'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import InactiveModuleIcon from '$lib/components/inactive-module-icon.svelte'
+  import { fmtCredits } from '#lib/formats.ts'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import InactiveModuleIcon from '#lib/components/inactive-module-icon.svelte'
 
-  import type { ModuleDraft } from '$lib/schemas/module-draft'
+  import type { ModuleDraft } from '#lib/schemas/module-draft.ts'
   import { Star } from '@lucide/svelte'
 
   let {

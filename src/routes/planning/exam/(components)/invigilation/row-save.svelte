@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { cn } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { cn } from '#lib/utils.ts'
   import { Check, LoaderCircle, Save, Undo2 } from '@lucide/svelte'
   import type { Invigilation, Row } from './invigilation.svelte'
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
 
   type Props = {
     title: string
@@ -22,6 +22,8 @@
       /** The remounted content awaits this query and lets the boundary display any new error. */
       void query.refresh().catch(() => {})
       reset()
-    }}>Erneut versuchen</Button
+    }}
   >
+    Erneut versuchen
+  </Button>
 </div>

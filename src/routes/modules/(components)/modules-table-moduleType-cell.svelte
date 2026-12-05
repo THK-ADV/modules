@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ModuleType } from '$lib/schemas/module-view'
+  import type { ModuleType } from '#lib/schemas/module-view.ts'
   import { CircleFadingPlus, CircleQuestionMark, CirclePlus } from '@lucide/svelte'
 
   let { moduleType }: { moduleType: ModuleType | undefined } = $props()

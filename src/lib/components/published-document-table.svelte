@@ -1,19 +1,41 @@
+<script lang="ts" module>
+  import {
+    columnFilteringFeature,
+    createFilteredRowModel,
+    createSortedRowModel,
+    globalFilteringFeature,
+    rowSortingFeature,
+    sortFn_alphanumeric,
+    sortFn_datetime,
+    sortFn_text,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  const features = tableFeatures({
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowSortingFeature,
+    filteredRowModel: createFilteredRowModel(),
+    sortedRowModel: createSortedRowModel(),
+    // register the built-ins that the 'auto' sortFn can pick, otherwise v9 falls back to case-sensitive basic
+    sortFns: { alphanumeric: sortFn_alphanumeric, datetime: sortFn_datetime, text: sortFn_text }
+  })
+</script>
+
 <script lang="ts">
-  import { createSvelteTable, FlexRender } from '$lib/components/ui/data-table/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import type { PublishedDocument } from '$lib/schemas/study-program-artifacts'
-  import { fmtDate, fmtSemester, fmtStudyProgramWithoutPO } from '$lib/formats'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import type { PublishedDocument } from '#lib/schemas/study-program-artifacts.ts'
+  import { fmtDate, fmtSemester, fmtStudyProgramWithoutPO } from '#lib/formats.ts'
   import DataTableTitleButton from './modules-table-title-button.svelte'
-  import { Button } from '$lib/components/ui/button'
-  import { Input } from '$lib/components/ui/input'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import { Input } from '#lib/components/ui/input/index.ts'
   import { Download, Search } from '@lucide/svelte'
   import {
     type ColumnDef,
     type SortingState,
-    getCoreRowModel,
-    getSortedRowModel,
-    getFilteredRowModel
-  } from '@tanstack/table-core'
+    createTable,
+    FlexRender
+  } from '@tanstack/svelte-table'
 
   type DataTableProps = {
     data: PublishedDocument[]
@@ -22,11 +44,11 @@
 
   let { data, fileBasePath }: DataTableProps = $props()
 
-  const columns: ColumnDef<PublishedDocument>[] = [
+  const columns: ColumnDef<typeof features, PublishedDocument>[] = [
     {
       id: 'title',
       accessorFn: (document) => fmtStudyProgramWithoutPO(document.studyProgram),
-      sortingFn: (a, b) =>
+      sortFn: (a, b) =>
         fmtStudyProgramWithoutPO(a.original.studyProgram).localeCompare(
           fmtStudyProgramWithoutPO(b.original.studyProgram),
           'de'
@@ -81,16 +103,14 @@
     }
   }
 
-  const table = createSvelteTable({
+  const table = createTable({
+    features,
     get data() {
       return data
     },
     get columns() {
       return columns
     },
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onSortingChange: (updater) => {
       sorting = typeof updater === 'function' ? updater(sorting) : updater
     },
@@ -148,8 +168,9 @@
       {#if !search.trim()}
         <kbd
           class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-          >/</kbd
         >
+          /
+        </kbd>
       {/if}
     </div>
   </div>
@@ -188,7 +209,7 @@
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row>
-            {#each row.getVisibleCells() as cell (cell.id)}
+            {#each row.getAllCells() as cell (cell.id)}
               <Table.Cell>
                 {#if cell.column.id === 'download'}
                   <Button
@@ -202,16 +223,16 @@
                     <Download class="size-4" />Öffnen
                   </Button>
                 {:else}
-                  <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                  <FlexRender {cell} />
                 {/if}
               </Table.Cell>
             {/each}
           </Table.Row>
         {:else}
           <Table.Row>
-            <Table.Cell colspan={columns.length} class="h-24 text-center"
-              >Keine Ergebnisse.</Table.Cell
-            >
+            <Table.Cell colspan={columns.length} class="h-24 text-center">
+              Keine Ergebnisse.
+            </Table.Cell>
           </Table.Row>
         {/each}
       </Table.Body>

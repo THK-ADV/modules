@@ -1,6 +1,6 @@
-import type { DateRange, ExamListConfig, ExamListModuleOption } from '$lib/schemas/exam-list'
-import type { Semester } from '$lib/schemas/semester'
-import { TIME_ZONE } from '$lib/formats'
+import type { DateRange, ExamListConfig, ExamListModuleOption } from '#lib/schemas/exam-list.ts'
+import type { Semester } from '#lib/schemas/semester.ts'
+import { TIME_ZONE } from '#lib/formats.ts'
 import { today } from '@internationalized/date'
 import { SvelteMap, SvelteSet } from 'svelte/reactivity'
 

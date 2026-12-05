@@ -1,5 +1,5 @@
 <script lang="ts">
-  import QueryError from '$lib/components/query-error.svelte'
+  import QueryError from '#lib/components/query-error.svelte'
   import type { Snippet } from 'svelte'
   import type { PageProps } from './$types'
   import PlanDrafts from './(components)/plan-drafts.svelte'

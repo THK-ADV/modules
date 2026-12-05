@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import MateLogo from '$lib/components/mate-logo.svelte'
-  import { useSidebar } from '$lib/components/ui/sidebar/context.svelte.js'
-  import * as Sidebar from '$lib/components/ui/sidebar/index.js'
+  import MateLogo from '#lib/components/mate-logo.svelte'
+  import { useSidebar } from '#lib/components/ui/sidebar/context.svelte.js'
+  import * as Sidebar from '#lib/components/ui/sidebar/index.js'
 
   const sidebar = useSidebar()
   const isSidebarCollapsed = $derived(sidebar.state === 'collapsed' && !sidebar.isMobile)

@@ -5,8 +5,8 @@ import {
   examSchema,
   examsSchema,
   examWriteSchema
-} from '$lib/schemas/exams'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/exams.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 const exams = '/auth-api/exams'

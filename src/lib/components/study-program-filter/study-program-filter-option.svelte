@@ -1,12 +1,12 @@
 <script lang="ts">
   import type { StudyProgramFilterDisplayVariant, StudyProgramFilterOption } from './types'
-  import { Badge } from '$lib/components/ui/badge'
-  import { Button, buttonVariants } from '$lib/components/ui/button'
-  import * as Command from '$lib/components/ui/command'
-  import * as Popover from '$lib/components/ui/popover'
-  import { Separator } from '$lib/components/ui/separator'
-  import { cn } from '$lib/utils.js'
-  import { fmtStudyProgramBadge } from '$lib/formats'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.ts'
+  import * as Command from '#lib/components/ui/command/index.ts'
+  import * as Popover from '#lib/components/ui/popover/index.ts'
+  import { Separator } from '#lib/components/ui/separator/index.ts'
+  import { cn } from '#lib/utils.js'
+  import { fmtStudyProgramBadge } from '#lib/formats.ts'
   import { Check, CirclePlus } from '@lucide/svelte'
   import { PagedSearch } from '../paged-search.svelte'
   import CommandShowMore from '../command-show-more.svelte'
@@ -159,20 +159,20 @@
 
               {#if displayVariant === 2}
                 <div class="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
-                  <span class="text-sm leading-snug font-medium wrap-break-word"
-                    >{option.label}</span
-                  >
-                  <span class="text-muted-foreground text-xs leading-snug"
-                    >{option.studyProgram.degree.deLabel} · PO{option.studyProgram.po.version}</span
-                  >
+                  <span class="text-sm leading-snug font-medium wrap-break-word">
+                    {option.label}
+                  </span>
+                  <span class="text-muted-foreground text-xs leading-snug">
+                    {option.studyProgram.degree.deLabel} · PO{option.studyProgram.po.version}
+                  </span>
                 </div>
               {:else}
                 <div
                   class="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                 >
-                  <span class="min-w-0 text-sm leading-snug font-medium wrap-break-word"
-                    >{option.label}</span
-                  >
+                  <span class="min-w-0 text-sm leading-snug font-medium wrap-break-word">
+                    {option.label}
+                  </span>
 
                   <div class="flex shrink-0 flex-wrap items-center gap-1 sm:justify-end sm:pl-1">
                     <Badge

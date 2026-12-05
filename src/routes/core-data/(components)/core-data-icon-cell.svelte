@@ -1,14 +1,13 @@
 <script lang="ts">
-  import { cn } from '$lib/utils.js'
-  import type { IconProps } from '@lucide/svelte'
-  import type { Component } from 'svelte'
+  import { cn } from '#lib/utils.js'
+  import type { LucideIcon } from '@lucide/svelte'
 
   let {
     icon: Icon,
     label,
     class: className
   }: {
-    icon: Component<IconProps>
+    icon: LucideIcon
     label: string
     class?: string
   } = $props()

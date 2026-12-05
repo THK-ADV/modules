@@ -3,9 +3,9 @@ import {
   permissionFormSchema,
   permissionSchema,
   permissionTypeSchema
-} from '$lib/schemas/permission'
-import { studyProgramSchema } from '$lib/schemas/study-program'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/permission.ts'
+import { studyProgramSchema } from '#lib/schemas/study-program.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 /** An empty context is stored as null, which means "no PO at all". */

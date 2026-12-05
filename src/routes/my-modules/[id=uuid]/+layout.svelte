@@ -1,29 +1,29 @@
 <script lang="ts">
-  import { browser, dev } from '$app/environment'
+  import { browser, dev } from '$app/env'
   import { deserialize } from '$app/forms'
   import { beforeNavigate, goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import { page } from '$app/state'
-  import ModificationIndicator from '$lib/components/modification-indicator.svelte'
-  import ModuleApprovalStatus from '$lib/components/module-approval-status.svelte'
-  import ModuleReviewSummary from '$lib/components/module-review-summary.svelte'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import LoadingOverlay from '$lib/components/ui/loading-overlay/loading-overlay.svelte'
-  import Separator from '$lib/components/ui/separator/separator.svelte'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { routeLabels } from '$lib/routes'
-  import { moduleDraftSchema, moduleFormSchema, type ModuleForm } from '$lib/schemas/module'
+  import ModificationIndicator from '#lib/components/modification-indicator.svelte'
+  import ModuleApprovalStatus from '#lib/components/module-approval-status.svelte'
+  import ModuleReviewSummary from '#lib/components/module-review-summary.svelte'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import LoadingOverlay from '#lib/components/ui/loading-overlay/loading-overlay.svelte'
+  import Separator from '#lib/components/ui/separator/separator.svelte'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { routeLabels } from '#lib/routes.ts'
+  import { moduleDraftSchema, moduleFormSchema, type ModuleForm } from '#lib/schemas/module.ts'
   import {
     getSectionStatus,
     type FormFieldPath,
     type Section,
     type SectionId
-  } from '$lib/components/forms/module-draft-keys'
-  import { cn } from '$lib/utils'
-  import type { ActionResult } from '@sveltejs/kit'
+  } from '#lib/components/forms/module-draft-keys.ts'
+  import { cn } from '#lib/utils.ts'
+  import type { ActionResult } from '$app/forms'
   import SuperDebug, { superForm, type ValidationErrors } from 'sveltekit-superforms'
   import { zod4Client } from 'sveltekit-superforms/adapters'
   import type { LayoutProps } from './$types'
@@ -231,9 +231,10 @@
       errors,
       data: structuredClone(snapshot)
     }
+    const location = page.url.pathname + page.url.search
     return message
-      ? { type: 'failure', status: 400, data: { form, message } }
-      : { type: 'success', status: 200, data: { form } }
+      ? { type: 'failure', status: 400, data: { form, message }, location }
+      : { type: 'success', status: 200, data: { form }, location }
   }
 
   // svelte-ignore state_referenced_locally
@@ -599,8 +600,10 @@
             <option
               value={`${section.href}${page.url.search}`}
               class="text-destructive"
-              title={ERROR_TOOLTIP_TEXT}>⚠️ {section.label}</option
+              title={ERROR_TOOLTIP_TEXT}
             >
+              ⚠️ {section.label}
+            </option>
           {:else}
             <option value={`${section.href}${page.url.search}`}>
               {section.label}{sectionStatus === 'needs-review'

@@ -1,6 +1,6 @@
 import { command, getRequestEvent, query } from '$app/server'
-import { branchConsistencySchema } from '$lib/schemas/branch-consistency'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+import { branchConsistencySchema } from '#lib/schemas/branch-consistency.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 export const getBranchConsistency = query(async () => {

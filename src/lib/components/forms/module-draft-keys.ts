@@ -1,5 +1,5 @@
-import type { ModuleForm } from '$lib/schemas/module'
-import type { ModuleDraftKeys } from '$lib/schemas/module-draft'
+import type { ModuleForm } from '#lib/schemas/module.ts'
+import type { ModuleDraftKeys } from '#lib/schemas/module-draft.ts'
 
 // Utility type to get all possible paths from a nested object type
 type Paths<T> = T extends object

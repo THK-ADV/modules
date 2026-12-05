@@ -3,17 +3,17 @@
   // schedule-entry-edit-dialog.svelte. Keep dialog chrome, create/edit/duplicate
   // modes, form/repeat/save/delete flow, and field layout in sync. Domain-specific
   // differences (booking kind, title/note/metadata, teaching-only fields) are expected.
-  import InputField from '$lib/components/input-field.svelte'
-  import { ModuleSingleSelect } from '$lib/components/module-filter'
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { Separator } from '$lib/components/ui/separator/index.js'
-  import { Switch } from '$lib/components/ui/switch/index.js'
-  import { Textarea } from '$lib/components/ui/textarea/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { getErrorMessage } from '$lib/errors'
+  import InputField from '#lib/components/input-field.svelte'
+  import { ModuleSingleSelect } from '#lib/components/module-filter/index.ts'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import { Switch } from '#lib/components/ui/switch/index.js'
+  import { Textarea } from '#lib/components/ui/textarea/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
   import {
     BOOKING_KIND_LABELS,
     bookingFormSchema,
@@ -25,8 +25,8 @@
     type BookingFormData,
     type BookingKind,
     type BookingMetadata
-  } from '$lib/schemas/booking'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  } from '#lib/schemas/booking.ts'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import {
     arraysEqual,
     clonePOs,
@@ -34,7 +34,7 @@
     posEqual,
     type ScheduleEntryUpdateScope,
     type SeriesOccurrence
-  } from '$lib/schemas/schedule'
+  } from '#lib/schemas/schedule.ts'
   import { fromDate, getLocalTimeZone, type DateValue } from '@internationalized/date'
   import { Copy, Trash2, TriangleAlert } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'
@@ -430,9 +430,9 @@
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0 flex-1">
           <Dialog.Title class="text-lg font-semibold">{title}</Dialog.Title>
-          <Dialog.Description class="text-muted-foreground mt-1 text-sm"
-            >{description}</Dialog.Description
-          >
+          <Dialog.Description class="text-muted-foreground mt-1 text-sm">
+            {description}
+          </Dialog.Description>
         </div>
 
         {#if mode.id === 'edit'}
@@ -474,12 +474,13 @@
                   </Button>
                 {/snippet}
               </Tooltip.Trigger>
-              <Tooltip.Content
-                >Buchung löschen <kbd
+              <Tooltip.Content>
+                Buchung löschen <kbd
                   class="bg-muted text-muted-foreground ml-1 rounded px-1.5 py-0.5 text-xs font-medium"
-                  >Del</kbd
-                ></Tooltip.Content
-              >
+                >
+                  Del
+                </kbd>
+              </Tooltip.Content>
             </Tooltip.Root>
           </div>
         {/if}

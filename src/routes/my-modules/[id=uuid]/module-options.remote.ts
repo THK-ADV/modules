@@ -1,15 +1,15 @@
 import { getRequestEvent, query } from '$app/server'
-import { createModuleFilterOptions } from '$lib/components/module-filter/types'
-import { fmtPerson, peopleOrdering } from '$lib/formats'
-import { examListLabelSchemas } from '$lib/schemas/exam-list'
+import { createModuleFilterOptions } from '#lib/components/module-filter/types.ts'
+import { fmtPerson, peopleOrdering } from '#lib/formats.ts'
+import { examListLabelSchemas } from '#lib/schemas/exam-list.ts'
 import {
   genericModuleSchema,
   identityOptionSchema,
   labelOptionSchema,
   moduleCoreSchema
-} from '$lib/schemas/module-options'
-import { studyProgramSchema } from '$lib/schemas/study-program'
-import { fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/module-options.ts'
+import { studyProgramSchema } from '#lib/schemas/study-program.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 function fetchList<Schema extends z.ZodType>(url: string, schema: Schema) {

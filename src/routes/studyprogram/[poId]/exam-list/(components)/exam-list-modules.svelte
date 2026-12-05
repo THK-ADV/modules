@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import type { DateRange, ExamListModuleOption } from '$lib/schemas/exam-list'
-  import { cn } from '$lib/utils'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import type { DateRange, ExamListModuleOption } from '#lib/schemas/exam-list.ts'
+  import { cn } from '#lib/utils.ts'
   import { CopyCheck, CornerDownRight, RotateCcw, Search } from '@lucide/svelte'
   import { type Exam, type ExamListState, type Exclusion } from './exam-list-config.svelte'
   import DateRangePicker from './date-range-picker.svelte'
@@ -260,9 +260,9 @@
                     />
                     <span class="text-sm">
                       <span class="text-muted-foreground">Prüfung</span>
-                      <span class={cn(!included && 'text-muted-foreground line-through')}
-                        >{name}</span
-                      >
+                      <span class={cn(!included && 'text-muted-foreground line-through')}>
+                        {name}
+                      </span>
                     </span>
                   </div>
                 </Table.Cell>

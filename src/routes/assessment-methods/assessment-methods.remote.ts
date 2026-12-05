@@ -1,6 +1,6 @@
 import { getRequestEvent, query } from '$app/server'
-import { assessmentMethodCountsSchema } from '$lib/schemas/assessment-method'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { assessmentMethodCountsSchema } from '#lib/schemas/assessment-method.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 
 /** Number of modules per assessment method ID; empty if the counts cannot be loaded. */
 export const getAssessmentMethodCounts = query(async () => {

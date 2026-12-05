@@ -1,6 +1,6 @@
-import { canSeeFacultyBookings, type User } from '$lib/auth'
-import type { BookingEventProps, CalendarEvent } from '$lib/calendar'
-import { bookingEventColor } from '$lib/calendar/types'
+import { canSeeFacultyBookings, type User } from '#lib/auth.ts'
+import type { BookingEventProps, CalendarEvent } from '#lib/calendar/index.ts'
+import { bookingEventColor } from '#lib/calendar/types.ts'
 import {
   bookingListResponseSchema,
   createBookingsInputSchema,
@@ -12,11 +12,11 @@ import {
   type BookingCreate,
   type BookingEdit,
   type BookingKind
-} from '$lib/schemas/booking'
+} from '#lib/schemas/booking.ts'
 import {
   scheduleSeriesOccurrenceListResponseSchema,
   type SeriesOccurrence
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.ts'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 

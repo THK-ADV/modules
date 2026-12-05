@@ -1,5 +1,5 @@
-import { getUser, getValidAccessToken } from '$lib/server/auth'
-import { getSidebarState } from '$lib/stores/sidebar-state'
+import { getUser, getValidAccessToken } from '#lib/server/auth.ts'
+import { getSidebarState } from '#lib/stores/sidebar-state.ts'
 import type { LayoutServerLoad } from './$types'
 import { getCurrentUserInfo } from './user-info.remote'
 

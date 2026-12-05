@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PublishedDocumentTable from '$lib/components/published-document-table.svelte'
+  import PublishedDocumentTable from '#lib/components/published-document-table.svelte'
   import { navigating } from '$app/state'
   import { getPublishedDocuments } from '../studyprogram/studyprogram.remote'
 

@@ -1,6 +1,6 @@
-import { MODULE_ROUTE_ID } from '$lib/routes'
-import { isParsed, moduleVersionSchema } from '$lib/schemas/module-version'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { MODULE_ROUTE_ID } from '#lib/routes.ts'
+import { isParsed, moduleVersionSchema } from '#lib/schemas/module-version.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { error } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 import type { PageServerLoad } from './$types'
@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
   const latestVersion = history.findLast(isParsed)
 
   if (!latestVersion) {
-    throw error(404, { message: 'Keine aktuelle Version gefunden' })
+    throw error(404, 'Keine aktuelle Version gefunden')
   }
 
   const latestModule = latestVersion.content.module

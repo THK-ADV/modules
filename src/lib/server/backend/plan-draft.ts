@@ -1,10 +1,10 @@
-import type { CalendarEvent, ScheduleEventProps } from '$lib/calendar'
+import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.ts'
 import {
   createPlanDraftInputSchema,
   planDraftResponseSchema,
   planDraftWithSemesterResponseSchema,
   type PlanDraft
-} from '$lib/schemas/plan-draft'
+} from '#lib/schemas/plan-draft.ts'
 import {
   createDraftScheduleEntriesInputSchema,
   deleteDraftScheduleEntryInputSchema,
@@ -17,8 +17,8 @@ import {
   type ScheduleEntryCreate,
   type ScheduleEntryEdit,
   type SeriesOccurrence
-} from '$lib/schemas/schedule'
-import { semesterSchema, type Semester } from '$lib/schemas/semester'
+} from '#lib/schemas/schedule.ts'
+import { semesterSchema, type Semester } from '#lib/schemas/semester.ts'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 import { toScheduleEvent, toScheduleEntryWriteRequest, toScheduleEvents } from './schedule-entry'

@@ -3,14 +3,14 @@ import {
   createBookingsInputSchema,
   fetchBookingsInputSchema,
   updateBookingInputSchema
-} from '$lib/schemas/booking'
+} from '#lib/schemas/booking.ts'
 import {
   createBookings as createBookingsBackend,
   deleteBooking as deleteBookingBackend,
   fetchBookingSeriesOccurrences as fetchBookingSeriesOccurrencesBackend,
   fetchBookingsForSemester,
   updateBooking as updateBookingBackend
-} from '$lib/server/backend/booking'
+} from '#lib/server/backend/booking.ts'
 import { z } from 'zod/v4'
 
 /** Fetches the bookings of the given kinds for one semester. */

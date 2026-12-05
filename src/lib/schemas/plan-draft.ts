@@ -1,4 +1,4 @@
-import { fmtDateTime, fmtSemester } from '$lib/formats'
+import { fmtDateTime, fmtSemester } from '#lib/formats.ts'
 import { z } from 'zod/v4'
 import { semesterSchema, type Semester } from './semester'
 

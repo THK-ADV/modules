@@ -1,18 +1,30 @@
+<script lang="ts" module>
+  import {
+    createPaginatedRowModel,
+    rowPaginationFeature,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  const features = tableFeatures({
+    rowPaginationFeature,
+    paginatedRowModel: createPaginatedRowModel()
+  })
+</script>
+
 <script lang="ts">
   import { beforeNavigate, goto } from '$app/navigation'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { ModulePreviewPlaceholder } from '$lib/components/module-detail'
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { createSvelteTable } from '$lib/components/ui/data-table/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import * as Sheet from '$lib/components/ui/sheet/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { ModulePreviewPlaceholder } from '#lib/components/module-detail/index.ts'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as Sheet from '#lib/components/ui/sheet/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
   import {
     coursePhaseLabels,
     managers,
@@ -20,9 +32,9 @@
     type CourseModule,
     type CourseModuleOption,
     type CourseWrite
-  } from '$lib/schemas/courses'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  } from '#lib/schemas/courses.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
   import {
     Check,
     ChevronRight,
@@ -35,14 +47,14 @@
     Trash2,
     TriangleAlert
   } from '@lucide/svelte'
-  import { getCoreRowModel, getPaginationRowModel } from '@tanstack/table-core'
+  import { createTable } from '@tanstack/svelte-table'
   import { isHttpError } from '@sveltejs/kit'
   import type { Snippet } from 'svelte'
   import { MediaQuery, SvelteSet } from 'svelte/reactivity'
-  import OptionPicker from '$lib/components/option-picker.svelte'
-  import { plural } from '$lib/formats'
-  import { stateBadge } from '$lib/utils'
-  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import OptionPicker from '#lib/components/option-picker.svelte'
+  import { plural } from '#lib/formats.ts'
+  import { stateBadge } from '#lib/utils.ts'
+  import RefreshButton from '#lib/components/refresh-button.svelte'
   import CoursePanel from './course-panel.svelte'
   import MergeCoursesDialog from './merge-courses-dialog.svelte'
   import { addCourseModule, deleteCourse, getCourses } from './courses.remote'
@@ -85,14 +97,13 @@
     return query ? data.courses.filter((e) => searchTexts.get(e.id)!.includes(query)) : data.courses
   })
 
-  const table = createSvelteTable<Course>({
+  const table = createTable({
+    features,
     get data() {
       return visible
     },
     columns: [],
     getRowId: (row) => row.id,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     // the page is kept when commands refresh the courses and reset on search and filter changes
     autoResetPageIndex: false,
     onPaginationChange: (update) =>
@@ -415,9 +426,9 @@
               </Table.Head>
               <Table.Head scope="col" class="@4xl:w-1/4">Veranstaltung</Table.Head>
               <Table.Head scope="col" class="hidden @4xl:table-cell">Module</Table.Head>
-              <Table.Head scope="col" class="hidden w-48 @4xl:table-cell"
-                >Modulverantwortliche</Table.Head
-              >
+              <Table.Head scope="col" class="hidden w-48 @4xl:table-cell">
+                Modulverantwortliche
+              </Table.Head>
               <Table.Head scope="col" class="hidden w-40 @4xl:table-cell">Phase</Table.Head>
               <Table.Head scope="col" class="w-24 pr-4 lg:pr-6">
                 <span class="sr-only">Aktionen</span>
@@ -441,14 +452,14 @@
                 <Table.Cell class="py-4 align-top whitespace-normal">
                   <p class="font-medium wrap-anywhere">{course.name}</p>
                   <p class="text-muted-foreground text-xs">
-                    {course.abbrev}<span class="@4xl:hidden"
-                      >{` · ${coursePhaseLabels[course.phase]}`}</span
-                    >
+                    {course.abbrev}<span class="@4xl:hidden">
+                      {` · ${coursePhaseLabels[course.phase]}`}
+                    </span>
                   </p>
                   {#if !course.modules.length}
-                    <Badge variant="outline" class={cn('mt-1 font-normal', stateBadge.warning)}
-                      >Ohne Module</Badge
-                    >
+                    <Badge variant="outline" class={cn('mt-1 font-normal', stateBadge.warning)}>
+                      Ohne Module
+                    </Badge>
                   {/if}
                   <div class="text-muted-foreground mt-1 space-y-0.5 text-xs @4xl:hidden">
                     {#each course.modules as m (m.id)}
@@ -527,14 +538,14 @@
       >
         <p class="text-sm" aria-live="polite">
           <span class="font-semibold tabular-nums">{selectedCourses.length}</span>
-          <span class="text-muted-foreground"
-            >{selectedCourses.length === 1 ? 'Veranstaltung' : 'Veranstaltungen'} ausgewählt</span
-          >
+          <span class="text-muted-foreground">
+            {selectedCourses.length === 1 ? 'Veranstaltung' : 'Veranstaltungen'} ausgewählt
+          </span>
         </p>
         {#if selected.size}
-          <Button variant="ghost" size="sm" onclick={() => selected.clear()}
-            >Auswahl aufheben</Button
-          >
+          <Button variant="ghost" size="sm" onclick={() => selected.clear()}>
+            Auswahl aufheben
+          </Button>
         {/if}
         <Button
           class="ml-auto"
@@ -548,9 +559,9 @@
           {/if}
           <span class="grid justify-items-start" aria-live="polite">
             <span class={cn('col-start-1 row-start-1', merged && 'invisible')}>Zusammenführen</span>
-            <span class={cn('col-start-1 row-start-1', !merged && 'invisible')}
-              >Zusammengeführt</span
-            >
+            <span class={cn('col-start-1 row-start-1', !merged && 'invisible')}>
+              Zusammengeführt
+            </span>
           </span>
         </Button>
       </div>
@@ -589,9 +600,9 @@
         <ModulePreviewPlaceholder id={previewId} />
       {:else}
         <Sheet.Title class="sr-only">Veranstaltung</Sheet.Title>
-        <Sheet.Description class="sr-only"
-          >Name, Kürzel, Phase und Module der Veranstaltung</Sheet.Description
-        >
+        <Sheet.Description class="sr-only">
+          Name, Kürzel, Phase und Module der Veranstaltung
+        </Sheet.Description>
         {@render panel(false)}
       {/if}
     </Sheet.Content>
@@ -615,9 +626,9 @@
       </Dialog.Description>
     </Dialog.Header>
     <Dialog.Footer class="gap-2">
-      <Button variant="outline" onclick={() => (pendingAction = undefined)}
-        >Weiter bearbeiten</Button
-      >
+      <Button variant="outline" onclick={() => (pendingAction = undefined)}>
+        Weiter bearbeiten
+      </Button>
       <Button variant="destructive" onclick={discardAndContinue}>Verwerfen</Button>
     </Dialog.Footer>
   </Dialog.Content>

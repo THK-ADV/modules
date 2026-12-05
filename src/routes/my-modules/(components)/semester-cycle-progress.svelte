@@ -257,21 +257,21 @@
         </summary>
         <div class="text-muted-foreground mt-3 space-y-2 text-sm">
           <p>
-            <strong class="text-foreground font-medium"
-              >Bearbeitungsphase (bis {EDITING_PHASE_END}%):</strong
-            >
+            <strong class="text-foreground font-medium">
+              Bearbeitungsphase (bis {EDITING_PHASE_END}%):
+            </strong>
             Module bearbeiten. Änderungen sind nur für Sie und berechtigte Personen sichtbar.
           </p>
           <p>
-            <strong class="text-foreground font-medium"
-              >Finalisierung (bis {FINALIZING_PHASE_END}%):</strong
-            >
+            <strong class="text-foreground font-medium">
+              Finalisierung (bis {FINALIZING_PHASE_END}%):
+            </strong>
             Letzte Gelegenheit für Änderungen. Module für die Veröffentlichung vorbereiten.
           </p>
           <p>
-            <strong class="text-foreground font-medium"
-              >Veröffentlichung ({(100 - FINALIZING_PHASE_END).toFixed(1)}%):</strong
-            >
+            <strong class="text-foreground font-medium">
+              Veröffentlichung ({(100 - FINALIZING_PHASE_END).toFixed(1)}%):
+            </strong>
             Alle finalisierten Änderungen werden im Modulhandbuch und der Modulsuche veröffentlicht.
           </p>
         </div>

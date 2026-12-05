@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Calendar } from '$lib/components/ui/calendar/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { cn } from '$lib/utils'
-  import { fmtDate } from '$lib/formats'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Calendar } from '#lib/components/ui/calendar/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { cn } from '#lib/utils.ts'
+  import { fmtDate } from '#lib/formats.ts'
   import { parseDate } from '@internationalized/date'
   import { Calendar1 } from '@lucide/svelte'
 
@@ -39,7 +39,7 @@
           {disabled}
           class={cn(
             buttonVariants({ variant: 'outline' }),
-            'h-10 w-full justify-start text-left font-normal aria-invalid:border-destructive',
+            'aria-invalid:border-destructive h-10 w-full justify-start text-left font-normal',
             !value && 'text-muted-foreground'
           )}
         >
@@ -74,8 +74,10 @@
             onclick={() => {
               value = ''
               open = false
-            }}>Datum entfernen</Button
+            }}
           >
+            Datum entfernen
+          </Button>
         </div>
       {/if}
     </Popover.Content>

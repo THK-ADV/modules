@@ -1,22 +1,22 @@
 <script lang="ts">
-  import type { StudyProgram } from '$lib/schemas/study-program'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import Input from '$lib/components/ui/input/input.svelte'
+  import type { StudyProgram } from '#lib/schemas/study-program.ts'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import Input from '#lib/components/ui/input/input.svelte'
   import { LoaderCircle } from '@lucide/svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtStudyProgram } from '$lib/formats'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtStudyProgram } from '#lib/formats.ts'
   import {
     INTRODUCTION_FILE_TYPE,
     moduleCatalogUploadSchema
-  } from '$lib/schemas/study-program-artifacts'
+  } from '#lib/schemas/study-program-artifacts.ts'
   import { uploadModuleCatalogIntroduction } from '../studyprogram.remote'
 
   let {
     showModuleCatalogIntroductionUploadDialog = $bindable(),
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     showSuccessMessage = $bindable(),
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     showErrorMessage = $bindable()
   }: {
     showModuleCatalogIntroductionUploadDialog: StudyProgram | undefined
@@ -102,8 +102,7 @@
         {...upload.fields.po.as('hidden', showModuleCatalogIntroductionUploadDialog?.po.id ?? '')}
       />
       <Input
-        type="file"
-        name="file"
+        {...upload.fields.file.as('file')}
         accept={INTRODUCTION_FILE_TYPE}
         aria-label="Einleitung als Word-Datei"
         disabled={uploading}
@@ -115,9 +114,9 @@
         <p class="text-destructive text-sm" role="alert">{uploadError}</p>
       {/if}
       <Dialog.Footer class="gap-2">
-        <Button type="button" variant="outline" disabled={uploading} onclick={closeDialog}
-          >Abbrechen</Button
-        >
+        <Button type="button" variant="outline" disabled={uploading} onclick={closeDialog}>
+          Abbrechen
+        </Button>
         <Button type="submit" disabled={uploading}>
           {#if uploading}<LoaderCircle class="animate-spin" />{/if}
           {uploading ? 'Einleitung wird hochgeladen…' : 'Hochladen'}

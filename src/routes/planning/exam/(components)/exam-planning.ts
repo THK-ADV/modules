@@ -1,7 +1,7 @@
 import { getExamEntries, type getExamPlanningLabels } from '../exam-planning.remote'
-import type { ExamEntryDraft } from '$lib/schemas/exam-planning'
-import type { Semester } from '$lib/schemas/semester'
-import { fmtSemester, plural, TIME_ZONE } from '$lib/formats'
+import type { ExamEntryDraft } from '#lib/schemas/exam-planning.ts'
+import type { Semester } from '#lib/schemas/semester.ts'
+import { fmtSemester, plural, TIME_ZONE } from '#lib/formats.ts'
 import { fromDate, parseDateTime, toCalendarDateTime } from '@internationalized/date'
 
 /** Label of a semester id such as `wise_2026`, the id itself if it is unknown. */

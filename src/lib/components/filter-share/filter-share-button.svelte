@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { cn } from '$lib/utils.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { cn } from '#lib/utils.js'
   import { Check, Copy } from '@lucide/svelte'
   import { getShareUrl, type ShareableFilter } from './filter-share'
 

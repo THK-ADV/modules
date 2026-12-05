@@ -1,32 +1,54 @@
-<script lang="ts">
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { toStudyProgramFilterOption } from '$lib/components/study-program-filter'
-  import SuccessMessage from '$lib/components/success-message.svelte'
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
+<script lang="ts" module>
   import {
-    createSvelteTable,
-    FlexRender,
-    renderComponent
-  } from '$lib/components/ui/data-table/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { getCoreData } from '$lib/core-data/core-data.remote'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtPersonName, fmtStudyProgram } from '$lib/formats'
-  import type { Permission } from '$lib/schemas/permission'
-  import { getFullPOId } from '$lib/schemas/study-program'
+    columnFilteringFeature,
+    createFilteredRowModel,
+    createPaginatedRowModel,
+    createSortedRowModel,
+    globalFilteringFeature,
+    rowPaginationFeature,
+    rowSortingFeature,
+    sortFn_alphanumeric,
+    sortFn_datetime,
+    sortFn_text,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  const features = tableFeatures({
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowSortingFeature,
+    rowPaginationFeature,
+    filteredRowModel: createFilteredRowModel(),
+    sortedRowModel: createSortedRowModel(),
+    // register the built-ins that the 'auto' sortFn can pick, otherwise v9 falls back to case-sensitive basic
+    sortFns: { alphanumeric: sortFn_alphanumeric, datetime: sortFn_datetime, text: sortFn_text },
+    paginatedRowModel: createPaginatedRowModel()
+  })
+</script>
+
+<script lang="ts">
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
+  import SuccessMessage from '#lib/components/success-message.svelte'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { getCoreData } from '#lib/core-data/core-data.remote.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtPersonName, fmtStudyProgram } from '#lib/formats.ts'
+  import type { Permission } from '#lib/schemas/permission.ts'
+  import { getFullPOId } from '#lib/schemas/study-program.ts'
   import { ArrowDown, ArrowUp, ArrowUpDown, Plus, Search, SquarePen, Trash2 } from '@lucide/svelte'
   import {
     type ColumnDef,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
+    createTable,
+    FlexRender,
+    renderComponent,
     type SortingState
-  } from '@tanstack/table-core'
+  } from '@tanstack/svelte-table'
   import {
     deletePermission,
     getPermissions,
@@ -59,7 +81,7 @@
 
   const personName = (permission: Permission) => fmtPersonName(permission.person)
 
-  const columns: ColumnDef<Permission>[] = $derived([
+  const columns: ColumnDef<typeof features, Permission>[] = $derived([
     { id: 'person', header: 'Person', accessorFn: personName },
     { id: 'permType', header: 'Berechtigung', accessorFn: (row) => row.permType.label },
     {
@@ -85,7 +107,8 @@
   let globalFilter = $state('')
   let successMessage = $state<string>()
 
-  const table = createSvelteTable<Permission>({
+  const table = createTable({
+    features,
     get data() {
       return permissions
     },
@@ -93,10 +116,6 @@
       return columns
     },
     getRowId: (row) => String(row.id),
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     getColumnCanGlobalFilter: () => true,
     globalFilterFn: (row, columnId, query) =>
       String(row.getValue(columnId))
@@ -198,8 +217,9 @@
       {#if showSearchShortcut}
         <kbd
           class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-          >/</kbd
         >
+          /
+        </kbd>
       {/if}
     </div>
     <Button onclick={() => (editing = null)}>
@@ -227,10 +247,7 @@
                   class="hover:text-foreground flex items-center gap-1"
                   onclick={header.column.getToggleSortingHandler()}
                 >
-                  <FlexRender
-                    content={header.column.columnDef.header}
-                    context={header.getContext()}
-                  />
+                  <FlexRender {header} />
                   {#if sorted === 'asc'}
                     <ArrowUp class="size-3.5" />
                   {:else if sorted === 'desc'}
@@ -248,9 +265,9 @@
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row class="hover:bg-transparent">
-            {#each row.getVisibleCells() as cell (cell.id)}
+            {#each row.getAllCells() as cell (cell.id)}
               <Table.Cell>
-                <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                <FlexRender {cell} />
               </Table.Cell>
             {/each}
             <Table.Cell class="bg-background sticky right-0">

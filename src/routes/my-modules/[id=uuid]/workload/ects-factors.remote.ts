@@ -1,6 +1,6 @@
 import { getRequestEvent, query } from '$app/server'
-import { poEctsFactorSchema } from '$lib/schemas/study-program'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { poEctsFactorSchema } from '#lib/schemas/study-program.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 /** Distinct ECTS factors of the given POs; 30 if none can be determined. */

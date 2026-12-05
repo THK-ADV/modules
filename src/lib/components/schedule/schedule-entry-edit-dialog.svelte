@@ -3,14 +3,14 @@
   // booking-edit-dialog.svelte. Keep dialog chrome, create/edit/duplicate
   // modes, form/repeat/save/delete flow, and field layout in sync. Domain-specific
   // differences (always-course entries, no title/note/metadata) are expected.
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { ModuleSingleSelect } from '$lib/components/module-filter'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { Separator } from '$lib/components/ui/separator/index.js'
-  import { Switch } from '$lib/components/ui/switch/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { ModuleSingleSelect } from '#lib/components/module-filter/index.ts'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import { Switch } from '#lib/components/ui/switch/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
   import {
     arraysEqual,
     clonePOs,
@@ -22,8 +22,8 @@
     type ScheduleEntryFormData,
     type ScheduleEntryUpdateScope,
     type SeriesOccurrence
-  } from '$lib/schemas/schedule'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  } from '#lib/schemas/schedule.ts'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import { fromDate, getLocalTimeZone, type DateValue } from '@internationalized/date'
   import { Copy, Trash2, TriangleAlert } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'
@@ -472,9 +472,9 @@
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0 flex-1">
           <Dialog.Title class="text-lg font-semibold">{title}</Dialog.Title>
-          <Dialog.Description class="text-muted-foreground mt-1 text-sm"
-            >{description}</Dialog.Description
-          >
+          <Dialog.Description class="text-muted-foreground mt-1 text-sm">
+            {description}
+          </Dialog.Description>
         </div>
 
         {#if mode.id === 'edit'}
@@ -516,12 +516,13 @@
                   </Button>
                 {/snippet}
               </Tooltip.Trigger>
-              <Tooltip.Content
-                >Eintrag löschen <kbd
+              <Tooltip.Content>
+                Eintrag löschen <kbd
                   class="bg-muted text-muted-foreground ml-1 rounded px-1.5 py-0.5 text-xs font-medium"
-                  >Del</kbd
-                ></Tooltip.Content
-              >
+                >
+                  Del
+                </kbd>
+              </Tooltip.Content>
             </Tooltip.Root>
           </div>
         {/if}

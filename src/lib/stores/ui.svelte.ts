@@ -1,5 +1,5 @@
-import { browser } from '$app/environment'
-import { getDefaultCalendarView } from '$lib/calendar'
+import { browser } from '$app/env'
+import { getDefaultCalendarView } from '#lib/calendar/index.ts'
 
 function getSelectedCalendarView() {
   if (!browser) {

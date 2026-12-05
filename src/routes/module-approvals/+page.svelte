@@ -1,15 +1,15 @@
 <script lang="ts" module>
-  import { fmtPersonInitial } from '$lib/formats'
-  import type { ColumnDef } from '@tanstack/table-core'
+  import { fmtPersonInitial } from '#lib/formats.ts'
+  import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
+  import { features } from './(components)/review-requests-table.svelte'
 
-  const columns: ColumnDef<ModuleReview>[] = [
+  const columns: ColumnDef<typeof features, ModuleReview>[] = [
     {
       accessorKey: 'title',
       header: 'Modulbezeichnung',
       cell: ({ row }) => {
         return `${row.original.moduleTitle} (${row.original.moduleAbbrev})`
-      },
-      enableColumnFilter: false
+      }
     },
     {
       accessorKey: 'author',
@@ -17,8 +17,7 @@
       cell: ({ row }) => {
         const { firstname, lastname } = row.original.author
         return fmtPersonInitial({ firstname, lastname })
-      },
-      enableColumnFilter: false
+      }
     },
     {
       accessorKey: 'status',
@@ -28,8 +27,7 @@
           status: row.original.status,
           items: row.original.items
         })
-      },
-      enableColumnFilter: false
+      }
     },
     {
       id: 'actions',
@@ -44,13 +42,12 @@
 </script>
 
 <script lang="ts">
-  import QueryError from '$lib/components/query-error.svelte'
-  import { browser } from '$app/environment'
+  import QueryError from '#lib/components/query-error.svelte'
+  import { browser } from '$app/env'
   import { goto } from '$app/navigation'
   import { navigating, page } from '$app/state'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import { renderComponent } from '$lib/components/ui/data-table'
-  import type { ModuleReview } from '$lib/schemas/module-review'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import type { ModuleReview } from '#lib/schemas/module-review.ts'
   import { ChevronDown, ChevronUp, Info } from '@lucide/svelte'
   import ReviewKeysExplanation from './(components)/review-keys-explanation.svelte'
   import ReviewRequestsStatusCell from './(components)/review-requests-status-cell.svelte'
@@ -71,9 +68,9 @@
         page.url.searchParams.get('approved') === 'true' ? 'genehmigt' : 'abgelehnt'
 
       // clean up URL after showing message
-      const url = new URL(page.url)
+      const url = new URL(page.url.href)
       url.searchParams.delete('approved')
-      goto(url.toString(), { replaceState: true, noScroll: true })
+      goto(url.toString(), { replace: true, reset: false })
 
       // auto-hide after 5 seconds
       setTimeout(() => {

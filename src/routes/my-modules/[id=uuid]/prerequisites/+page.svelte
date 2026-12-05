@@ -1,11 +1,11 @@
 <script lang="ts">
-  import ModificationIndicator from '$lib/components/modification-indicator.svelte'
-  import { ModuleMultiSelect } from '$lib/components/module-filter'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { Switch } from '$lib/components/ui/switch/index.js'
-  import { getFieldHighlightClasses } from '$lib/components/forms/module-draft-keys'
+  import ModificationIndicator from '#lib/components/modification-indicator.svelte'
+  import { ModuleMultiSelect } from '#lib/components/module-filter/index.ts'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { Switch } from '#lib/components/ui/switch/index.js'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import { getModuleFormContext } from '../context'
   import { getModuleOptions } from '../module-options.remote'
   import { loadEditorOptions } from '../editor-options'
@@ -227,9 +227,9 @@
             />
           {/snippet}
         </Form.Control>
-        <Form.Description
-          >Textuelle Beschreibung empfohlener Vorkenntnisse oder Fähigkeiten.</Form.Description
-        >
+        <Form.Description>
+          Textuelle Beschreibung empfohlener Vorkenntnisse oder Fähigkeiten.
+        </Form.Description>
         <Form.FieldErrors />
       </Form.Field>
 
@@ -282,9 +282,9 @@
             />
           {/snippet}
         </Form.Control>
-        <Form.Description
-          >Textuelle Beschreibung zwingend erforderlicher Vorkenntnisse</Form.Description
-        >
+        <Form.Description>
+          Textuelle Beschreibung zwingend erforderlicher Vorkenntnisse
+        </Form.Description>
         <Form.FieldErrors />
       </Form.Field>
 
@@ -323,8 +323,10 @@
           href="/help#attendance-requirement"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">Mehr Infos.</a
+          class="text-primary underline hover:no-underline"
         >
+          Mehr Infos.
+        </a>
       </p>
     </div>
 
@@ -346,9 +348,9 @@
               />
             {/snippet}
           </Form.Control>
-          <Form.Description
-            >Mindestpräsenzzeit als Zulassungsvoraussetzung zur (Teil) Modulprüfung.</Form.Description
-          >
+          <Form.Description>
+            Mindestpräsenzzeit als Zulassungsvoraussetzung zur (Teil) Modulprüfung.
+          </Form.Description>
           <Form.FieldErrors />
         </Form.Field>
 
@@ -410,8 +412,10 @@
           href="/help#assessment-prerequisite"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">Mehr Infos.</a
+          class="text-primary underline hover:no-underline"
         >
+          Mehr Infos.
+        </a>
       </p>
     </div>
 
@@ -433,9 +437,9 @@
               />
             {/snippet}
           </Form.Control>
-          <Form.Description
-            >Prüfungsvorleistung als Zulassungsvoraussetzung zur Modulprüfung.</Form.Description
-          >
+          <Form.Description>
+            Prüfungsvorleistung als Zulassungsvoraussetzung zur Modulprüfung.
+          </Form.Description>
           <Form.FieldErrors />
         </Form.Field>
 

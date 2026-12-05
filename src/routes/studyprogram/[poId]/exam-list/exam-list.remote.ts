@@ -5,10 +5,10 @@ import {
   examListConfigOptionsSchema,
   examListConfigSchema,
   examListLabelSchemas
-} from '$lib/schemas/exam-list'
-import { semesterSchema } from '$lib/schemas/semester'
-import { artifactTargetSchema } from '$lib/schemas/study-program-artifacts'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/exam-list.ts'
+import { semesterSchema } from '#lib/schemas/semester.ts'
+import { artifactTargetSchema } from '#lib/schemas/study-program-artifacts.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { getStudyProgramManagement, getStudyProgramPrivileges } from '../../studyprogram.remote'
 
 const labelError = 'Stammdaten konnten nicht geladen werden'

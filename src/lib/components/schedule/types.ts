@@ -8,8 +8,8 @@ import type {
   EventSource,
   HolidayEventProps,
   SemesterPlanEventProps
-} from '$lib/calendar'
-import type { ScheduleFilter } from '$lib/stores/schedule-filter.svelte'
+} from '#lib/calendar/index.ts'
+import type { ScheduleFilter } from '#lib/stores/schedule-filter.svelte.ts'
 import type { ScheduleSources } from './schedule-sources.svelte'
 
 export interface ScheduleProps {

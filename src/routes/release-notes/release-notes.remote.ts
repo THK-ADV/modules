@@ -1,7 +1,7 @@
-import { GITHUB_OWNER, GITHUB_REPO } from '$env/static/private'
+import { GITHUB_OWNER, GITHUB_REPO } from '$app/env/private'
 import { getRequestEvent, query } from '$app/server'
-import { releaseSchema, type Release } from '$lib/schemas/release'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { releaseSchema, type Release } from '#lib/schemas/release.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 /** Published GitHub releases of the app. */

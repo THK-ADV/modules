@@ -1,8 +1,9 @@
-import { dev } from '$app/environment'
+import { dev } from '$app/env'
 import type { RouteId } from '$app/types'
-import { BACKEND_URL_PREFIX } from '$env/static/private'
-import { getValidAccessToken } from '$lib/server/auth'
-import { redirect, type Handle } from '@sveltejs/kit'
+import { BACKEND_URL_PREFIX } from '$app/env/private'
+import { getValidAccessToken } from '#lib/server/auth.ts'
+import { redirect } from '@sveltejs/kit'
+import type { Handle } from '@sveltejs/kit/hooks'
 
 /**
  * API Proxy Configuration
@@ -37,7 +38,8 @@ const protectedRoutePrefixes = [
   '/core-data',
   '/permissions',
   '/git'
-] as const satisfies readonly RouteId[]
+  // `/planning` has no page of its own, so it is no route id, but it protects every route below it
+] as const satisfies readonly (RouteId | '/planning')[]
 
 function isProtectedRoute(routeId: RouteId | null): boolean {
   if (!routeId) return false

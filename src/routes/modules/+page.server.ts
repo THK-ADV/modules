@@ -4,8 +4,8 @@ import {
   type ModuleType,
   type ModuleView,
   type StudyProgramModuleAssociation
-} from '$lib/schemas/module-view'
-import { fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/module-view.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 import type { PageServerLoad } from './$types'
 

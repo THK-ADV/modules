@@ -1,6 +1,6 @@
-import { toExamEvent, type CalendarEvent, type ExamEventProps } from '$lib/calendar'
-import { publishedExamEntrySchema, type PublishedExamEntry } from '$lib/schemas/exam-planning'
-import { examListLabelSchemas } from '$lib/schemas/exam-list'
+import { toExamEvent, type CalendarEvent, type ExamEventProps } from '#lib/calendar/index.ts'
+import { publishedExamEntrySchema, type PublishedExamEntry } from '#lib/schemas/exam-planning.ts'
+import { examListLabelSchemas } from '#lib/schemas/exam-list.ts'
 import { z } from 'zod/v4'
 import { fetchBackendJson } from './http'
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import StudyProgramElectiveRelationsForm from '$lib/components/forms/study-program-elective-relations-form.svelte'
-  import StudyProgramMandatoryRelationsForm from '$lib/components/forms/study-program-mandatory-relations-form.svelte'
+  import StudyProgramElectiveRelationsForm from '#lib/components/forms/study-program-elective-relations-form.svelte'
+  import StudyProgramMandatoryRelationsForm from '#lib/components/forms/study-program-mandatory-relations-form.svelte'
   import { getModuleFormContext } from '../context'
   import { getStudyProgramOptions } from '../module-options.remote'
   import { loadEditorOptions } from '../editor-options'

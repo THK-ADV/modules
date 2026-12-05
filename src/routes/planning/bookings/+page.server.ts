@@ -1,9 +1,9 @@
-import { bookingAccess } from '$lib/server/backend/booking'
+import { bookingAccess } from '#lib/server/backend/booking.ts'
 import {
   fetchHolidays,
   fetchSemesterEntries,
   getCalendarCookies
-} from '$lib/server/backend/calendar'
+} from '#lib/server/backend/calendar.ts'
 import { error, redirect } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 
@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {
   }
 
   if (!userInfo?.hasScheduleBookingPrivileges) {
-    throw error(403, { message: 'Keine Berechtigung für Einzelbuchungen' })
+    throw error(403, 'Keine Berechtigung für Einzelbuchungen')
   }
 
   const [holidays, semesterEntries] = await Promise.all([

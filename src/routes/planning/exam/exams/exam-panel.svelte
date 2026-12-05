@@ -1,16 +1,16 @@
 <script lang="ts">
-  import OptionPicker from '$lib/components/option-picker.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
+  import OptionPicker from '#lib/components/option-picker.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
   import {
     examWriteSchema,
     type Exam,
     type ExamModuleOption,
     type ExamWrite
-  } from '$lib/schemas/exams'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn, stateBadge } from '$lib/utils'
+  } from '#lib/schemas/exams.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn, stateBadge } from '#lib/utils.ts'
   import { Check, LoaderCircle, Plus, Save, Trash2, X } from '@lucide/svelte'
   import { createExam, updateExam } from './exams.remote'
 
@@ -142,9 +142,9 @@
                 <p class="font-medium wrap-anywhere">
                   {title}
                   {#if module && module.status !== 'active'}
-                    <Badge variant="outline" class={cn('ml-1 font-normal', stateBadge.warning)}
-                      >Inaktiv</Badge
-                    >
+                    <Badge variant="outline" class={cn('ml-1 font-normal', stateBadge.warning)}>
+                      Inaktiv
+                    </Badge>
                   {/if}
                 </p>
                 {#if module}
@@ -190,9 +190,9 @@
         <Plus aria-hidden="true" />
       {/if}
       <span class="grid justify-items-start" aria-live="polite">
-        <span class={cn('col-start-1 row-start-1', done && 'invisible')}
-          >{exam ? 'Speichern' : 'Anlegen'}</span
-        >
+        <span class={cn('col-start-1 row-start-1', done && 'invisible')}>
+          {exam ? 'Speichern' : 'Anlegen'}
+        </span>
         <span class={cn('col-start-1 row-start-1', !done && 'invisible')}>{done}</span>
       </span>
     </Button>

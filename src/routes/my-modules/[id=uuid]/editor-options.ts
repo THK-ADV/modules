@@ -1,6 +1,6 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import { navigating } from '$app/state'
-import type { RemoteQueryFunction } from '@sveltejs/kit'
+import type { RemoteQueryFunction } from '$app/server'
 
 /** Editor options loaded in this browser session; the server keeps none between requests. */
 const loaded = new Map<unknown, unknown>()

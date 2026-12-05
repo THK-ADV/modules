@@ -1,8 +1,9 @@
-import { dev } from '$app/environment'
+import { dev } from '$app/env'
 import type { RouteId } from '$app/types'
-import { BACKEND_URL_PREFIX } from '$env/static/private'
+import { BACKEND_URL_PREFIX } from '$app/env/private'
 import { getValidAccessToken } from '$lib/server/auth'
-import { redirect, type Handle } from '@sveltejs/kit'
+import { redirect } from '@sveltejs/kit'
+import type { Handle } from '@sveltejs/kit/hooks'
 
 /**
  * API Proxy Configuration
@@ -31,7 +32,9 @@ const protectedRoutePrefixes = [
   '/my-modules',
   '/module-approvals',
   '/studyprogram',
-  '/planning',
+  '/planning/schedule',
+  '/planning/bookings',
+  '/planning/exam',
   '/invigilations',
   '/settings',
   '/core-data',

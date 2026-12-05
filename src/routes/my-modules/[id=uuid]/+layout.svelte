@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { browser, dev } from '$app/environment'
+  import { browser, dev } from '$app/env'
   import { deserialize } from '$app/forms'
   import { beforeNavigate, goto } from '$app/navigation'
   import { resolve } from '$app/paths'
@@ -23,7 +23,7 @@
     type SectionId
   } from '$lib/components/forms/module-draft-keys'
   import { cn } from '$lib/utils'
-  import type { ActionResult } from '@sveltejs/kit'
+  import type { ActionResult } from '$app/forms'
   import SuperDebug, { superForm, type ValidationErrors } from 'sveltekit-superforms'
   import { zod4Client } from 'sveltekit-superforms/adapters'
   import type { LayoutProps } from './$types'
@@ -231,9 +231,10 @@
       errors,
       data: structuredClone(snapshot)
     }
+    const location = page.url.pathname + page.url.search
     return message
-      ? { type: 'failure', status: 400, data: { form, message } }
-      : { type: 'success', status: 200, data: { form } }
+      ? { type: 'failure', status: 400, data: { form, message }, location }
+      : { type: 'success', status: 200, data: { form }, location }
   }
 
   // svelte-ignore state_referenced_locally

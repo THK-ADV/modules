@@ -79,7 +79,7 @@
       switch (target.action) {
         case 'publish':
           await publishSchedulePlanDraft(target.id)
-          await refreshAll({ includeLoadFunctions: false })
+          await refreshAll()
           break
         case 'delete':
           await deleteSchedulePlanDraft(target.id)

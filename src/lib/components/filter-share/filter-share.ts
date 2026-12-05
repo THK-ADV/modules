@@ -32,7 +32,7 @@ export function syncShare(filter: ShareableFilter) {
 }
 
 export function getShareUrl({ shareParams }: ShareableFilter) {
-  const url = new URL(page.url)
+  const url = new URL(page.url.href)
   for (const [key, value] of Object.entries(shareParams)) {
     const encoded = Array.isArray(value) ? value.join(',') : value.trim()
     if (encoded) {
@@ -52,9 +52,9 @@ export function resetFilter(filter: ShareableFilter) {
     filter.clearSelections()
     return
   }
-  const url = new URL(page.url)
+  const url = new URL(page.url.href)
   for (const key of Object.keys(filter.shareParams)) {
     url.searchParams.delete(key)
   }
-  goto(url, { replaceState: true, noScroll: true, keepFocus: true })
+  goto(url, { replace: true, reset: false })
 }

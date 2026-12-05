@@ -43,7 +43,7 @@
 
 <script lang="ts">
   import QueryError from '$lib/components/query-error.svelte'
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { goto } from '$app/navigation'
   import { navigating, page } from '$app/state'
   import Button from '$lib/components/ui/button/button.svelte'
@@ -68,9 +68,9 @@
         page.url.searchParams.get('approved') === 'true' ? 'genehmigt' : 'abgelehnt'
 
       // clean up URL after showing message
-      const url = new URL(page.url)
+      const url = new URL(page.url.href)
       url.searchParams.delete('approved')
-      goto(url.toString(), { replaceState: true, noScroll: true })
+      goto(url.toString(), { replace: true, reset: false })
 
       // auto-hide after 5 seconds
       setTimeout(() => {

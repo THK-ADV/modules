@@ -1,4 +1,4 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import type { StudyProgramFilterOption } from '$lib/components/study-program-filter'
 import { toStudyProgramFilterOption } from '$lib/components/study-program-filter/options'
 import type { FilterData } from '$lib/components/filter-option.svelte'

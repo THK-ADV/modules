@@ -1,5 +1,5 @@
 import type { CalendarEvent, ScheduleEventProps } from '$lib/calendar'
-import type { RemoteQuery } from '@sveltejs/kit'
+import type { RemoteQuery } from '$app/server'
 import type {
   ScheduleEntryCreate,
   ScheduleEntryEdit,

@@ -1,5 +1,5 @@
-import { dev } from '$app/environment'
-import { KEYCLOAK_CLIENT_ID, KEYCLOAK_REALM, KEYCLOAK_URL } from '$env/static/private'
+import { dev } from '$app/env'
+import { KEYCLOAK_CLIENT_ID, KEYCLOAK_REALM, KEYCLOAK_URL } from '$app/env/private'
 import type { User } from '$lib/auth'
 import { userInfoSchema, type UserInfo } from '$lib/schemas/user-info'
 import { fetchBackendJson } from '$lib/server/backend/http'

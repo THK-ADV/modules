@@ -102,8 +102,7 @@
         {...upload.fields.po.as('hidden', showModuleCatalogIntroductionUploadDialog?.po.id ?? '')}
       />
       <Input
-        type="file"
-        name="file"
+        {...upload.fields.file.as('file')}
         accept={INTRODUCTION_FILE_TYPE}
         aria-label="Einleitung als Word-Datei"
         disabled={uploading}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
+  import { browser } from '$app/env'
   import { isScheduleLike, type EventClickInfo, type ExamEventProps } from '$lib/calendar'
   import BookingDetailsDialog from '$lib/components/schedule/booking-details-dialog.svelte'
   import ExamEntryDetailsDialog from '$lib/components/schedule/exam-entry-details-dialog.svelte'

@@ -170,9 +170,9 @@
                 <p class="font-medium wrap-anywhere">
                   {title}
                   {#if module && module.status !== 'active'}
-                    <Badge variant="outline" class={cn('ml-1 font-normal', stateBadge.warning)}
-                      >Inaktiv</Badge
-                    >
+                    <Badge variant="outline" class={cn('ml-1 font-normal', stateBadge.warning)}>
+                      Inaktiv
+                    </Badge>
                   {/if}
                 </p>
                 {#if module}
@@ -218,9 +218,9 @@
         <Plus aria-hidden="true" />
       {/if}
       <span class="grid justify-items-start" aria-live="polite">
-        <span class={cn('col-start-1 row-start-1', done && 'invisible')}
-          >{course ? 'Speichern' : 'Anlegen'}</span
-        >
+        <span class={cn('col-start-1 row-start-1', done && 'invisible')}>
+          {course ? 'Speichern' : 'Anlegen'}
+        </span>
         <span class={cn('col-start-1 row-start-1', !done && 'invisible')}>{done}</span>
       </span>
     </Button>

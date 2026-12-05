@@ -599,8 +599,10 @@
             <option
               value={`${section.href}${page.url.search}`}
               class="text-destructive"
-              title={ERROR_TOOLTIP_TEXT}>⚠️ {section.label}</option
+              title={ERROR_TOOLTIP_TEXT}
             >
+              ⚠️ {section.label}
+            </option>
           {:else}
             <option value={`${section.href}${page.url.search}`}>
               {section.label}{sectionStatus === 'needs-review'

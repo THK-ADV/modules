@@ -28,9 +28,9 @@
   >
     <Dialog.Header class="gap-2 border-b px-6 py-4 pr-12">
       <Dialog.Title>{entry.examName}</Dialog.Title>
-      <Dialog.Description
-        >{examSubtitle(entry, exam.methodLabels, studyPrograms)}</Dialog.Description
-      >
+      <Dialog.Description>
+        {examSubtitle(entry, exam.methodLabels, studyPrograms)}
+      </Dialog.Description>
     </Dialog.Header>
 
     <div class="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 py-6">

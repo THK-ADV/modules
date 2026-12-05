@@ -514,14 +514,15 @@
                       <GitCompare />
                     </Empty.Media>
                     <Empty.Title>Zwei Versionen vergleichen</Empty.Title>
-                    <Empty.Description
-                      >Tippe auf einen grünen Punkt im Zeitstrahl und wähle <span
-                        class="text-rose-500 dark:text-rose-400">Vorher</span
+                    <Empty.Description>
+                      Tippe auf einen grünen Punkt im Zeitstrahl und wähle <span
+                        class="text-rose-500 dark:text-rose-400"
                       >
+                        Vorher
+                      </span>
                       oder
-                      <span class="text-emerald-500 dark:text-emerald-400">Nachher</span
-                      >.</Empty.Description
-                    >
+                      <span class="text-emerald-500 dark:text-emerald-400">Nachher</span>.
+                    </Empty.Description>
                   </Empty.Header>
                 </Empty.Root>
               {/if}

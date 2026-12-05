@@ -19,14 +19,15 @@
     <span class="text-muted-foreground">{count === 1 ? 'Termin' : 'Termine'} ausgewählt</span>
     {#if count}
       <span class="text-muted-foreground">mit</span>
-      <span class={cn('tabular-nums', inv.selectedOpen && 'text-amber-700 dark:text-amber-400')}
-        >{plural(inv.selectedOpen, 'offenen Aufsicht', 'offenen Aufsichten')}</span
-      >
+      <span class={cn('tabular-nums', inv.selectedOpen && 'text-amber-700 dark:text-amber-400')}>
+        {plural(inv.selectedOpen, 'offenen Aufsicht', 'offenen Aufsichten')}
+      </span>
     {/if}
   </p>
   {#if count}
-    <Button variant="ghost" size="sm" onclick={() => inv.selection.clear()}>Auswahl aufheben</Button
-    >
+    <Button variant="ghost" size="sm" onclick={() => inv.selection.clear()}>
+      Auswahl aufheben
+    </Button>
   {/if}
   {#if inv.openRows.length && !allOpenSelected}
     <Button variant="ghost" size="sm" onclick={inv.selectOpen}>Offene auswählen</Button>
@@ -43,9 +44,9 @@
         aria-hidden="true"
       />{/if}
     <span class="grid justify-items-start" aria-live="polite">
-      <span class={cn('col-start-1 row-start-1', inv.assigned && 'invisible')}
-        >Automatisch zuweisen</span
-      >
+      <span class={cn('col-start-1 row-start-1', inv.assigned && 'invisible')}>
+        Automatisch zuweisen
+      </span>
       <span class={cn('col-start-1 row-start-1', !inv.assigned && 'invisible')}>Zugewiesen</span>
     </span>
   </Button>

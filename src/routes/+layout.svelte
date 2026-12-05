@@ -32,7 +32,7 @@
       class="flex h-14 shrink-0 items-center gap-2 transition-[width,height] ease-linear md:h-16 [.peer[data-collapsible=icon]~*_&]:h-12"
     >
       <div class="flex items-center gap-2 px-3 md:px-4">
-        <Sidebar.Trigger class="-ml-1 size-10 [&>svg]:size-5 md:size-7 md:[&>svg]:size-4" />
+        <Sidebar.Trigger class="-ml-1 size-10 md:size-7 [&>svg]:size-5 md:[&>svg]:size-4" />
         <Separator orientation="vertical" class="mr-2 h-4" />
         <NavBreadcrumb />
       </div>

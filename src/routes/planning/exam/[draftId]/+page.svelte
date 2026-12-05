@@ -76,8 +76,10 @@
                 getExamEntries(data.draftId).refresh()
               ]).catch(() => {})
               reset()
-            }}>Erneut versuchen</Button
+            }}
           >
+            Erneut versuchen
+          </Button>
         </div>
       </div>
     {/snippet}

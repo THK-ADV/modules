@@ -22,6 +22,8 @@
       /** The remounted content awaits this query and lets the boundary display any new error. */
       void query.refresh().catch(() => {})
       reset()
-    }}>Erneut versuchen</Button
+    }}
   >
+    Erneut versuchen
+  </Button>
 </div>

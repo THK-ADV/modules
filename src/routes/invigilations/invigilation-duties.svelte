@@ -288,9 +288,9 @@
             <h2 class="text-base font-semibold">{phase.label}</h2>
             {#if phase.publishedAt}
               <p class="text-muted-foreground text-xs">
-                Aktualisiert am <time datetime={phase.publishedAt}
-                  >{fmtDateTime(phase.publishedAt)} Uhr</time
-                >
+                Aktualisiert am <time datetime={phase.publishedAt}>
+                  {fmtDateTime(phase.publishedAt)} Uhr
+                </time>
               </p>
             {/if}
           </div>
@@ -310,8 +310,8 @@
                     <div>
                       <p class="text-sm font-medium tabular-nums">
                         {fmtTime(entry.start)}<span class="text-muted-foreground font-normal">
-                          – {fmtTime(entry.end)}</span
-                        >
+                          – {fmtTime(entry.end)}
+                        </span>
                       </p>
                       {#if running || isNext}
                         <p class="mt-1.5 text-xs font-medium text-sky-800 dark:text-sky-300">
@@ -367,10 +367,11 @@
                                 rel="noopener"
                                 title={m.title}
                                 class="text-muted-foreground hover:text-foreground underline decoration-current/30 underline-offset-2 hover:decoration-current"
-                                >{m.abbrev}<span class="sr-only"
-                                  >: {m.title}, öffnet in neuem Tab</span
-                                ></a
                               >
+                                {m.abbrev}<span class="sr-only">
+                                  : {m.title}, öffnet in neuem Tab
+                                </span>
+                              </a>
                             </li>
                           {/each}
                         </ul>

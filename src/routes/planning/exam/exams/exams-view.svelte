@@ -427,9 +427,9 @@
                 <Table.Cell class="py-4 align-top whitespace-normal">
                   <p class="font-medium wrap-anywhere">{exam.name}</p>
                   {#if !exam.modules.length}
-                    <Badge variant="outline" class={cn('mt-1 font-normal', stateBadge.warning)}
-                      >Ohne Module</Badge
-                    >
+                    <Badge variant="outline" class={cn('mt-1 font-normal', stateBadge.warning)}>
+                      Ohne Module
+                    </Badge>
                   {/if}
                   <div class="text-muted-foreground mt-1 space-y-0.5 text-xs @3xl:hidden">
                     {#each exam.modules as m (m.id)}
@@ -505,14 +505,14 @@
       >
         <p class="text-sm" aria-live="polite">
           <span class="font-semibold tabular-nums">{selectedExams.length}</span>
-          <span class="text-muted-foreground"
-            >{selectedExams.length === 1 ? 'Prüfung' : 'Prüfungen'} ausgewählt</span
-          >
+          <span class="text-muted-foreground">
+            {selectedExams.length === 1 ? 'Prüfung' : 'Prüfungen'} ausgewählt
+          </span>
         </p>
         {#if selected.size}
-          <Button variant="ghost" size="sm" onclick={() => selected.clear()}
-            >Auswahl aufheben</Button
-          >
+          <Button variant="ghost" size="sm" onclick={() => selected.clear()}>
+            Auswahl aufheben
+          </Button>
         {/if}
         <Button class="ml-auto" disabled={selectedExams.length < 2 && !merged} onclick={openMerge}>
           {#if merged}
@@ -522,9 +522,9 @@
           {/if}
           <span class="grid justify-items-start" aria-live="polite">
             <span class={cn('col-start-1 row-start-1', merged && 'invisible')}>Zusammenführen</span>
-            <span class={cn('col-start-1 row-start-1', !merged && 'invisible')}
-              >Zusammengeführt</span
-            >
+            <span class={cn('col-start-1 row-start-1', !merged && 'invisible')}>
+              Zusammengeführt
+            </span>
           </span>
         </Button>
       </div>
@@ -586,9 +586,9 @@
       </Dialog.Description>
     </Dialog.Header>
     <Dialog.Footer class="gap-2">
-      <Button variant="outline" onclick={() => (pendingAction = undefined)}
-        >Weiter bearbeiten</Button
-      >
+      <Button variant="outline" onclick={() => (pendingAction = undefined)}>
+        Weiter bearbeiten
+      </Button>
       <Button variant="destructive" onclick={discardAndContinue}>Verwerfen</Button>
     </Dialog.Footer>
   </Dialog.Content>

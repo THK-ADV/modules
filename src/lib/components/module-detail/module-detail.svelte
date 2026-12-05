@@ -432,8 +432,10 @@
     <a
       title={module.title}
       href={resolve('/modules/[id=uuid]', { id: module.id })}
-      class="font-medium underline">{module.abbreviation}</a
-    >{#if i < modules.length - 1}<span>,&nbsp</span>{/if}
+      class="font-medium underline"
+    >
+      {module.abbreviation}
+    </a>{#if i < modules.length - 1}<span>,&nbsp</span>{/if}
   {/each}
 {/snippet}
 
@@ -652,10 +654,10 @@
                 <ChevronDown class="text-muted-foreground size-4" />
               {/if}
             </div>
-            <span class="font-medium"
-              >{genericModuleOptions.length}
-              {genericModuleOptions.length === 1 ? 'Modul' : 'Module'}</span
-            >
+            <span class="font-medium">
+              {genericModuleOptions.length}
+              {genericModuleOptions.length === 1 ? 'Modul' : 'Module'}
+            </span>
           </button>
           {#if isGenericModuleExpanded}
             <div id="generic-module-details" class="pl-4">
@@ -727,8 +729,10 @@
                     href={`/assessment-methods#${assessment.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hover:underline">{assessment.label}</a
+                    class="hover:underline"
                   >
+                    {assessment.label}
+                  </a>
                 {:else}
                   {assessment.label}
                 {/if}

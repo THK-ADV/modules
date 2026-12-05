@@ -321,8 +321,9 @@
         bind:checked={scheduleFilter.showFaculty}
         aria-describedby={hidden.faculty && 'source-faculty-hidden'}
       />
-      <Label for="source-faculty" class="cursor-pointer text-sm font-normal">Fakultäts-Events</Label
-      >
+      <Label for="source-faculty" class="cursor-pointer text-sm font-normal">
+        Fakultäts-Events
+      </Label>
       {@render hiddenHint('source-faculty-hidden', hidden.faculty)}
     </div>
   {/if}
@@ -364,8 +365,9 @@
         {#if showSearchShortcut}
           <kbd
             class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-            >/</kbd
           >
+            /
+          </kbd>
         {/if}
       </div>
     </div>

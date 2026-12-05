@@ -239,13 +239,13 @@
             </h2>
             <p class="text-muted-foreground text-sm">
               Stand main
-              <code class="text-foreground font-mono" title={changes.mainSha}
-                >{changes.mainSha.slice(0, 8)}</code
-              >
+              <code class="text-foreground font-mono" title={changes.mainSha}>
+                {changes.mainSha.slice(0, 8)}
+              </code>
               · preview
-              <code class="text-foreground font-mono" title={changes.previewSha}
-                >{changes.previewSha.slice(0, 8)}</code
-              >
+              <code class="text-foreground font-mono" title={changes.previewSha}>
+                {changes.previewSha.slice(0, 8)}
+              </code>
             </p>
           </div>
         </div>
@@ -303,9 +303,9 @@
               </Table.Head>
               <Table.Head scope="col">Modul</Table.Head>
               <Table.Head scope="col" class="hidden w-32 md:table-cell">Änderung</Table.Head>
-              <Table.Head scope="col" class="hidden w-28 text-right md:table-cell"
-                >Zeilen</Table.Head
-              >
+              <Table.Head scope="col" class="hidden w-28 text-right md:table-cell">
+                Zeilen
+              </Table.Head>
               <Table.Head scope="col" class="w-16 pr-4 lg:w-28 lg:pr-6">
                 <span class="sr-only">Diff</span>
               </Table.Head>
@@ -387,14 +387,14 @@
       >
         <p class="text-sm" aria-live="polite">
           <span class="font-semibold tabular-nums">{selected.size}</span>
-          <span class="text-muted-foreground"
-            >{selected.size === 1 ? 'Modul' : 'Module'} ausgewählt</span
-          >
+          <span class="text-muted-foreground">
+            {selected.size === 1 ? 'Modul' : 'Module'} ausgewählt
+          </span>
         </p>
         {#if selected.size}
-          <Button variant="ghost" size="sm" disabled={refreshing} onclick={() => selected.clear()}
-            >Auswahl aufheben</Button
-          >
+          <Button variant="ghost" size="sm" disabled={refreshing} onclick={() => selected.clear()}>
+            Auswahl aufheben
+          </Button>
         {/if}
         <Button
           class="ml-auto"

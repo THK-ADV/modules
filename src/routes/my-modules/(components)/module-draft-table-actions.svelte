@@ -14,8 +14,7 @@
     type ModuleDraftState
   } from '$lib/schemas/module-draft'
   import { cn } from '$lib/utils'
-  import { SquarePen, Ellipsis, Eye, Trash2, Upload, X, Zap, type IconProps } from '@lucide/svelte'
-  import type { Component } from 'svelte'
+  import { SquarePen, Ellipsis, Eye, Trash2, Upload, X, Zap, type LucideIcon } from '@lucide/svelte'
   import type { ModuleDraftTableAction } from '$lib/schemas/module-actions'
   import { getErrorMessage } from '$lib/errors'
   import { runModuleDraftAction } from '../module-drafts.remote'
@@ -32,7 +31,7 @@
   interface Action {
     key: ActionKey
     label: string
-    Icon: Component<IconProps, object, ''>
+    Icon: LucideIcon
     onclick: () => void
     variant: ButtonVariant
     className: string

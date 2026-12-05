@@ -260,9 +260,9 @@
                     />
                     <span class="text-sm">
                       <span class="text-muted-foreground">Prüfung</span>
-                      <span class={cn(!included && 'text-muted-foreground line-through')}
-                        >{name}</span
-                      >
+                      <span class={cn(!included && 'text-muted-foreground line-through')}>
+                        {name}
+                      </span>
                     </span>
                   </div>
                 </Table.Cell>

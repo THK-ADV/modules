@@ -23,10 +23,9 @@
     Shield,
     Signature,
     UserRoundCheck,
-    type IconProps
+    type LucideIcon
   } from '@lucide/svelte'
   import { coreDataEntities } from '$lib/core-data/entities'
-  import type { Component } from 'svelte'
 
   type NavPath = Exclude<keyof typeof routeLabels, `${string}[${string}`>
 
@@ -94,7 +93,7 @@
   )
 </script>
 
-{#snippet navButton(path: NavPath, Icon: Component<IconProps>, active = isActive(path))}
+{#snippet navButton(path: NavPath, Icon: LucideIcon, active = isActive(path))}
   <Sidebar.MenuButton isActive={active} aria-current={active ? current(path) : undefined}>
     {#snippet child({ props })}
       <a href={resolve(path)} {...props}>

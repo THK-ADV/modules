@@ -65,13 +65,14 @@ export class ScheduleSources {
   })
 
   readonly examEntries:
-    | RemoteQuery<CalendarEvent<ExamEventProps<PublishedExamEntry>>[]>
-    | undefined = $derived.by(() => {
-    const { filter, exams } = this.#options()
-    return this.range && exams && filter.showExams && filter.examsFilterable
-      ? fetchPublishedExamEntries(this.range)
-      : undefined
-  })
+    RemoteQuery<CalendarEvent<ExamEventProps<PublishedExamEntry>>[]> | undefined = $derived.by(
+    () => {
+      const { filter, exams } = this.#options()
+      return this.range && exams && filter.showExams && filter.examsFilterable
+        ? fetchPublishedExamEntries(this.range)
+        : undefined
+    }
+  )
 
   /** Sources whose last load failed. */
   readonly failed = $derived(

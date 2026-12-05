@@ -174,9 +174,9 @@
         <p class="text-muted-foreground text-sm">
           Über den jeweiligen Studiengang wird die Prüfungsliste eines Semesters konfiguriert, in
           der Vorschau geprüft und von PAVs freigegeben. Die PDF wird anschließend unter
-          <a href={resolve('/exam-lists')} class="text-primary underline hover:no-underline"
-            >Prüfungslisten</a
-          >
+          <a href={resolve('/exam-lists')} class="text-primary underline hover:no-underline">
+            Prüfungslisten
+          </a>
           veröffentlicht. Pro Studiengang, PO und Semester gibt es eine Prüfungsliste; eine erneute Freigabe
           ersetzt sie.
         </p>
@@ -185,9 +185,9 @@
         <p class="text-muted-foreground text-sm">
           Über den jeweiligen Studiengang kann das Modulhandbuch konfiguriert, in der Vorschau
           geprüft und freigegeben werden. Die Freigabe veröffentlicht diese Fassung. Sie ist unter
-          <a href={resolve('/module-catalogs')} class="text-primary underline hover:no-underline"
-            >Modulhandbücher</a
-          >
+          <a href={resolve('/module-catalogs')} class="text-primary underline hover:no-underline">
+            Modulhandbücher
+          </a>
           öffentlich abrufbar. Eine erneute Freigabe ersetzt die vorherige Fassung.
         </p>
       </Tabs.Content>

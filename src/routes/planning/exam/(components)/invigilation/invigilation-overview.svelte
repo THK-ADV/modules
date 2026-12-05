@@ -157,8 +157,9 @@
       <ToggleGroup.Item
         value="overlaps"
         class={cn('px-3', !status.overlapPersons && inv.view !== 'overlaps' && 'hidden')}
-        >Überschneidungen</ToggleGroup.Item
       >
+        Überschneidungen
+      </ToggleGroup.Item>
     </ToggleGroup.Root>
   </div>
 

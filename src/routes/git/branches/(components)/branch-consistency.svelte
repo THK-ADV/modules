@@ -105,9 +105,9 @@
           </h2>
           <p class="text-muted-foreground text-sm">
             Zuletzt geprüft:
-            <time class="text-foreground" datetime={report.checkedAt}
-              >{dateFormat.format(new Date(report.checkedAt))}</time
-            >
+            <time class="text-foreground" datetime={report.checkedAt}>
+              {dateFormat.format(new Date(report.checkedAt))}
+            </time>
           </p>
         </div>
       </div>
@@ -148,9 +148,9 @@
                 <p class="font-medium wrap-anywhere">
                   {label}
                   {#if issue.ects !== null}
-                    <span class="text-muted-foreground font-normal tabular-nums"
-                      >· {numberFormat.format(issue.ects)} ECTS</span
-                    >
+                    <span class="text-muted-foreground font-normal tabular-nums">
+                      · {numberFormat.format(issue.ects)} ECTS
+                    </span>
                   {/if}
                 </p>
                 <div class="mt-2 md:hidden">{@render category(issue.kind)}</div>
@@ -194,9 +194,9 @@
         <Empty.Header>
           <CircleCheck class="text-muted-foreground mx-auto size-5" aria-hidden="true" />
           <Empty.Title class="text-sm">Keine Abweichungen</Empty.Title>
-          <Empty.Description
-            >Zu jedem Modul-Branch gibt es einen Entwurf und umgekehrt.</Empty.Description
-          >
+          <Empty.Description>
+            Zu jedem Modul-Branch gibt es einen Entwurf und umgekehrt.
+          </Empty.Description>
         </Empty.Header>
       </Empty.Root>
     {/if}

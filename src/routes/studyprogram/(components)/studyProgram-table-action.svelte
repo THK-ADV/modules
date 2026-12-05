@@ -1,13 +1,8 @@
 <script lang="ts">
   import { Button, type ButtonProps } from '$lib/components/ui/button'
-  import type { IconProps } from '@lucide/svelte'
-  import type { Component } from 'svelte'
+  import type { LucideIcon } from '@lucide/svelte'
 
-  let {
-    Icon,
-    label,
-    ...rest
-  }: ButtonProps & { Icon: Component<IconProps, object, ''>; label: string } = $props()
+  let { Icon, label, ...rest }: ButtonProps & { Icon: LucideIcon; label: string } = $props()
 </script>
 
 <Button

@@ -8,9 +8,9 @@
 {#if option.detail}
   <span class="text-muted-foreground max-w-full truncate text-xs leading-snug">
     {#if option.detailCount}
-      <span class="text-foreground/70 font-medium"
-        >{option.detailCount === 1 ? 'Modul:' : 'Module:'}</span
-      >
+      <span class="text-foreground/70 font-medium">
+        {option.detailCount === 1 ? 'Modul:' : 'Module:'}
+      </span>
     {/if}
     {option.detail}
   </span>

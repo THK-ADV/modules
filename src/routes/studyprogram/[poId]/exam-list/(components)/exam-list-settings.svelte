@@ -86,9 +86,9 @@
     value={draft.semester}
     onValueChange={(value) => value !== draft.semester && (draft = forSemester(draft, value))}
   >
-    <Select.Trigger id="exam-list-semester" class="h-9 w-full shrink-0 sm:w-52"
-      >{semesterLabel}</Select.Trigger
-    >
+    <Select.Trigger id="exam-list-semester" class="h-9 w-full shrink-0 sm:w-52">
+      {semesterLabel}
+    </Select.Trigger>
     <Select.Content>
       {#each semesters as semester (semester.id)}
         <Select.Item value={semester.id} label={fmtSemester(semester)}>

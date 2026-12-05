@@ -76,9 +76,9 @@
 <Dialog.Root bind:open>
   <Dialog.Content class="flex max-h-[90dvh] flex-col gap-0 p-0 sm:max-w-2xl">
     <Dialog.Header class="border-b py-4 pr-12 pl-6">
-      <Dialog.Title
-        >{plural(courses.length, 'Veranstaltung', 'Veranstaltungen')} zusammenführen</Dialog.Title
-      >
+      <Dialog.Title>
+        {plural(courses.length, 'Veranstaltung', 'Veranstaltungen')} zusammenführen
+      </Dialog.Title>
       <Dialog.Description>
         Alle Module werden in einer gemeinsamen Veranstaltung gebündelt; die übrigen Veranstaltungen
         werden gelöscht.
@@ -134,9 +134,9 @@
               <span class="min-w-0 flex-1 wrap-anywhere">
                 {m.title}
                 {#if m.status !== 'active'}
-                  <Badge variant="outline" class={cn('font-normal', stateBadge.warning)}
-                    >Inaktiv</Badge
-                  >
+                  <Badge variant="outline" class={cn('font-normal', stateBadge.warning)}>
+                    Inaktiv
+                  </Badge>
                 {/if}
                 <span class="text-muted-foreground block text-xs">{managers(m)}</span>
               </span>

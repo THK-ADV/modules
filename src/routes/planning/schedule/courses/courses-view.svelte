@@ -415,9 +415,9 @@
               </Table.Head>
               <Table.Head scope="col" class="@4xl:w-1/4">Veranstaltung</Table.Head>
               <Table.Head scope="col" class="hidden @4xl:table-cell">Module</Table.Head>
-              <Table.Head scope="col" class="hidden w-48 @4xl:table-cell"
-                >Modulverantwortliche</Table.Head
-              >
+              <Table.Head scope="col" class="hidden w-48 @4xl:table-cell">
+                Modulverantwortliche
+              </Table.Head>
               <Table.Head scope="col" class="hidden w-40 @4xl:table-cell">Phase</Table.Head>
               <Table.Head scope="col" class="w-24 pr-4 lg:pr-6">
                 <span class="sr-only">Aktionen</span>
@@ -441,14 +441,14 @@
                 <Table.Cell class="py-4 align-top whitespace-normal">
                   <p class="font-medium wrap-anywhere">{course.name}</p>
                   <p class="text-muted-foreground text-xs">
-                    {course.abbrev}<span class="@4xl:hidden"
-                      >{` · ${coursePhaseLabels[course.phase]}`}</span
-                    >
+                    {course.abbrev}<span class="@4xl:hidden">
+                      {` · ${coursePhaseLabels[course.phase]}`}
+                    </span>
                   </p>
                   {#if !course.modules.length}
-                    <Badge variant="outline" class={cn('mt-1 font-normal', stateBadge.warning)}
-                      >Ohne Module</Badge
-                    >
+                    <Badge variant="outline" class={cn('mt-1 font-normal', stateBadge.warning)}>
+                      Ohne Module
+                    </Badge>
                   {/if}
                   <div class="text-muted-foreground mt-1 space-y-0.5 text-xs @4xl:hidden">
                     {#each course.modules as m (m.id)}
@@ -527,14 +527,14 @@
       >
         <p class="text-sm" aria-live="polite">
           <span class="font-semibold tabular-nums">{selectedCourses.length}</span>
-          <span class="text-muted-foreground"
-            >{selectedCourses.length === 1 ? 'Veranstaltung' : 'Veranstaltungen'} ausgewählt</span
-          >
+          <span class="text-muted-foreground">
+            {selectedCourses.length === 1 ? 'Veranstaltung' : 'Veranstaltungen'} ausgewählt
+          </span>
         </p>
         {#if selected.size}
-          <Button variant="ghost" size="sm" onclick={() => selected.clear()}
-            >Auswahl aufheben</Button
-          >
+          <Button variant="ghost" size="sm" onclick={() => selected.clear()}>
+            Auswahl aufheben
+          </Button>
         {/if}
         <Button
           class="ml-auto"
@@ -548,9 +548,9 @@
           {/if}
           <span class="grid justify-items-start" aria-live="polite">
             <span class={cn('col-start-1 row-start-1', merged && 'invisible')}>Zusammenführen</span>
-            <span class={cn('col-start-1 row-start-1', !merged && 'invisible')}
-              >Zusammengeführt</span
-            >
+            <span class={cn('col-start-1 row-start-1', !merged && 'invisible')}>
+              Zusammengeführt
+            </span>
           </span>
         </Button>
       </div>
@@ -589,9 +589,9 @@
         <ModulePreviewPlaceholder id={previewId} />
       {:else}
         <Sheet.Title class="sr-only">Veranstaltung</Sheet.Title>
-        <Sheet.Description class="sr-only"
-          >Name, Kürzel, Phase und Module der Veranstaltung</Sheet.Description
-        >
+        <Sheet.Description class="sr-only">
+          Name, Kürzel, Phase und Module der Veranstaltung
+        </Sheet.Description>
         {@render panel(false)}
       {/if}
     </Sheet.Content>
@@ -615,9 +615,9 @@
       </Dialog.Description>
     </Dialog.Header>
     <Dialog.Footer class="gap-2">
-      <Button variant="outline" onclick={() => (pendingAction = undefined)}
-        >Weiter bearbeiten</Button
-      >
+      <Button variant="outline" onclick={() => (pendingAction = undefined)}>
+        Weiter bearbeiten
+      </Button>
       <Button variant="destructive" onclick={discardAndContinue}>Verwerfen</Button>
     </Dialog.Footer>
   </Dialog.Content>

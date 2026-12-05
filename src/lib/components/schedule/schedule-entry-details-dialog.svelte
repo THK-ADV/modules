@@ -134,11 +134,12 @@
                 <a
                   href={resolve('/modules/[id=uuid]', { id: module.id })}
                   class="decoration-muted-foreground/50 hover:decoration-foreground focus-visible:ring-ring/50 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px]"
-                  >{module.label}</a
                 >
-                <span class="text-muted-foreground"
-                  >· {module.abbreviation} · {module.ectsLabel}</span
-                >
+                  {module.label}
+                </a>
+                <span class="text-muted-foreground">
+                  · {module.abbreviation} · {module.ectsLabel}
+                </span>
               </li>
             {/each}
           </ul>

@@ -159,9 +159,9 @@
                 {/if}
                 <span class="min-w-0 flex-1 truncate text-sm">{phase}</span>
                 {#if diffs}
-                  <Badge variant="outline" class={cn(stateBadge.warning, 'shrink-0')} title={diffs}
-                    >Abweichung</Badge
-                  >
+                  <Badge variant="outline" class={cn(stateBadge.warning, 'shrink-0')} title={diffs}>
+                    Abweichung
+                  </Badge>
                 {/if}
                 {#if canEdit}
                   <Button

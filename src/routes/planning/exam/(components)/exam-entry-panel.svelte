@@ -77,7 +77,7 @@
     preferredMethods,
     canEdit,
     closable = true,
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     dirty = $bindable(false),
     onClose,
     onSaved,
@@ -821,12 +821,12 @@
                   <!-- A single room seats everyone; values kept from more rooms stay visible. -->
                   {#if rooms.length > 1 || allocation.partitionBy || allocation.partitionValue}
                     <div class="grid grid-cols-2 gap-x-3 gap-y-2">
-                      <Label for="exam-room-partition-by-{index}" class="self-end"
-                        >Aufteilung nach</Label
-                      >
-                      <Label for="exam-room-partition-value-{index}" class="self-end"
-                        >Teilnehmende</Label
-                      >
+                      <Label for="exam-room-partition-by-{index}" class="self-end">
+                        Aufteilung nach
+                      </Label>
+                      <Label for="exam-room-partition-value-{index}" class="self-end">
+                        Teilnehmende
+                      </Label>
                       <Input
                         id="exam-room-partition-by-{index}"
                         list="exam-room-partition-presets"

@@ -66,11 +66,12 @@
           <a
             href={resolve('/modules/[id=uuid]', { id: module.id })}
             class="decoration-muted-foreground/50 hover:decoration-foreground focus-visible:ring-ring/50 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px]"
-            >{module.title}</a
           >
-          <span class="text-muted-foreground"
-            >· {module.abbrev} · {module.ects.toLocaleString('de-DE')} ECTS</span
-          >
+            {module.title}
+          </a>
+          <span class="text-muted-foreground">
+            · {module.abbrev} · {module.ects.toLocaleString('de-DE')} ECTS
+          </span>
         </li>
       {/each}
     </ul>
@@ -96,9 +97,9 @@
           <li class="col-span-full grid grid-cols-subgrid items-baseline">
             {#if partitioned}
               <span>
-                <span class="text-base font-semibold tabular-nums"
-                  >{room.partitionValue ?? '–'}</span
-                >
+                <span class="text-base font-semibold tabular-nums">
+                  {room.partitionValue ?? '–'}
+                </span>
                 {#if criteria.length > 1 && room.partitionBy}
                   <span class="text-muted-foreground block text-xs">{room.partitionBy}</span>
                 {/if}

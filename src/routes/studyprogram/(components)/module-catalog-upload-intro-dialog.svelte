@@ -14,9 +14,9 @@
 
   let {
     showModuleCatalogIntroductionUploadDialog = $bindable(),
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     showSuccessMessage = $bindable(),
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
+
     showErrorMessage = $bindable()
   }: {
     showModuleCatalogIntroductionUploadDialog: StudyProgram | undefined
@@ -115,9 +115,9 @@
         <p class="text-destructive text-sm" role="alert">{uploadError}</p>
       {/if}
       <Dialog.Footer class="gap-2">
-        <Button type="button" variant="outline" disabled={uploading} onclick={closeDialog}
-          >Abbrechen</Button
-        >
+        <Button type="button" variant="outline" disabled={uploading} onclick={closeDialog}>
+          Abbrechen
+        </Button>
         <Button type="submit" disabled={uploading}>
           {#if uploading}<LoaderCircle class="animate-spin" />{/if}
           {uploading ? 'Einleitung wird hochgeladen…' : 'Hochladen'}

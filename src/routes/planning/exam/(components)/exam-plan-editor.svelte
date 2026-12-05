@@ -433,14 +433,14 @@
             <h2 class="text-lg font-semibold tracking-tight">
               {entries.length ? plural(entries.length, 'Termin', 'Termine') : 'Noch keine Termine'}
               {#if withoutRoom}
-                <span class="text-muted-foreground text-base font-normal"
-                  >· {withoutRoom} ohne Raum</span
-                >
+                <span class="text-muted-foreground text-base font-normal">
+                  · {withoutRoom} ohne Raum
+                </span>
               {/if}
               {#if openInvigilations}
-                <span class="text-muted-foreground text-base font-normal"
-                  >· {plural(openInvigilations, 'Aufsicht', 'Aufsichten')} offen</span
-                >
+                <span class="text-muted-foreground text-base font-normal">
+                  · {plural(openInvigilations, 'Aufsicht', 'Aufsichten')} offen
+                </span>
               {/if}
             </h2>
             <p class="text-muted-foreground text-sm">
@@ -479,12 +479,12 @@
                   aria-hidden="true"
                 />{/if}
               <span class="grid justify-items-start" aria-live="polite">
-                <span class={cn('col-start-1 row-start-1', published && 'invisible')}
-                  >Veröffentlichen</span
-                >
-                <span class={cn('col-start-1 row-start-1', !published && 'invisible')}
-                  >Veröffentlicht</span
-                >
+                <span class={cn('col-start-1 row-start-1', published && 'invisible')}>
+                  Veröffentlichen
+                </span>
+                <span class={cn('col-start-1 row-start-1', !published && 'invisible')}>
+                  Veröffentlicht
+                </span>
               </span>
             </Button>
           {/if}
@@ -574,8 +574,10 @@
         onclick={() => {
           pendingMode = undefined
           pendingUrl = undefined
-        }}>Weiter bearbeiten</Button
+        }}
       >
+        Weiter bearbeiten
+      </Button>
       <Button variant="destructive" onclick={discardAndOpen}>Verwerfen</Button>
     </Dialog.Footer>
   </Dialog.Content>

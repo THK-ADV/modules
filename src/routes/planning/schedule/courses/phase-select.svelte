@@ -11,9 +11,9 @@
 </script>
 
 <Select.Root type="single" {value} onValueChange={(next) => (value = next as CoursePhase)}>
-  <Select.Trigger {id} class={cn('h-9 w-full sm:w-52', className)}
-    >{coursePhaseLabels[value]}</Select.Trigger
-  >
+  <Select.Trigger {id} class={cn('h-9 w-full sm:w-52', className)}>
+    {coursePhaseLabels[value]}
+  </Select.Trigger>
   <Select.Content>
     {#each coursePhases as phase (phase)}
       {@const label = coursePhaseLabels[phase]}

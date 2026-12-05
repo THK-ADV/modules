@@ -1,15 +1,17 @@
 <script lang="ts">
+  import QueryError from '#lib/components/query-error.svelte'
   import { browser } from '$app/env'
   import { goto } from '$app/navigation'
-  import { page } from '$app/state'
-  import { ModulePreviewPlaceholder } from '#lib/components/module-detail/index.js'
+  import { navigating, page } from '$app/state'
+  import { ModulePreviewPlaceholder } from '#lib/components/module-detail/index.ts'
   import SuccessMessage from '#lib/components/success-message.svelte'
-  import { Button } from '#lib/components/ui/button/index.js'
+  import { Button } from '#lib/components/ui/button/index.ts'
   import * as Empty from '#lib/components/ui/empty/index.js'
-  import type { ModuleDraft } from '#lib/types/module-draft.js'
+  import type { ModuleDraft } from '#lib/schemas/module-draft.ts'
   import { BookOpen, Plus } from '@lucide/svelte'
   import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import type { PageProps } from './$types'
+  import { getModuleDrafts } from './module-drafts.remote'
   import ModuleDraftStatusCell from './(components)/module-draft-status-cell.svelte'
   import ModuleDraftTableActions from './(components)/module-draft-table-actions.svelte'
   import ModuleDraftTable, { features } from './(components)/module-draft-table.svelte'
@@ -20,12 +22,14 @@
 
   const canCreateModules = $derived(data.userInfo?.hasExtendedModuleEditPermissions ?? false)
 
-  let moduleDrafts = $derived(data.moduleDrafts)
-  let hasAdditionalModules = $derived(data.hasAdditionalModules)
+  const drafts = getModuleDrafts()
+  // on client navigation, drafts still cached from an earlier visit may be stale or failed;
+  // on hydration they are fresh from server rendering
+  if (navigating.type && !drafts.loading) void drafts.refresh()
   let showSuccessMessage = $state<string | undefined>(undefined)
   let selectedModuleId = $state<string | null>(null)
   let selectedModule = $derived(
-    moduleDrafts.find(({ module }) => module.id === selectedModuleId) ?? null
+    drafts.current?.moduleDrafts.find(({ module }) => module.id === selectedModuleId) ?? null
   )
 
   const columns: ColumnDef<typeof features, ModuleDraft>[] = [
@@ -123,26 +127,29 @@
       {/if}
     </div>
 
-    {#if moduleDrafts.length > 0}
-      <SemesterCycleProgress />
-    {/if}
-
-    {#if moduleDrafts.length > 0}
-      <ModuleDraftTable {moduleDrafts} {columns} {hasAdditionalModules} {selectedModuleId} />
-    {:else}
-      <Empty.Root class="border-border/70 bg-muted/30 min-h-80 border">
-        <Empty.Header class="gap-3">
-          <Empty.Media variant="icon" class="bg-muted text-muted-foreground size-14 rounded-2xl">
-            <BookOpen class="size-7" />
-          </Empty.Media>
-          <Empty.Title>Keine Module zugewiesen</Empty.Title>
-          <Empty.Description class="max-w-sm">
-            Sie werden derzeit in keinem Modul als Modulverantwortliche*r geführt und haben keine
-            über Rollen zugeteilten Module.
-          </Empty.Description>
-        </Empty.Header>
-      </Empty.Root>
-    {/if}
+    <svelte:boundary>
+      {@const { moduleDrafts, hasAdditionalModules } = await drafts}
+      {#if moduleDrafts.length > 0}
+        <SemesterCycleProgress />
+        <ModuleDraftTable {moduleDrafts} {columns} {hasAdditionalModules} {selectedModuleId} />
+      {:else}
+        <Empty.Root class="border-border/70 bg-muted/30 min-h-80 border">
+          <Empty.Header class="gap-3">
+            <Empty.Media variant="icon" class="bg-muted text-muted-foreground size-14 rounded-2xl">
+              <BookOpen class="size-7" />
+            </Empty.Media>
+            <Empty.Title>Keine Module zugewiesen</Empty.Title>
+            <Empty.Description class="max-w-sm">
+              Sie werden derzeit in keinem Modul als Modulverantwortliche*r geführt und haben keine
+              über Rollen zugeteilten Module.
+            </Empty.Description>
+          </Empty.Header>
+        </Empty.Root>
+      {/if}
+      {#snippet failed(error, reset)}
+        <QueryError title="Module nicht verfügbar" {error} {reset} query={drafts} />
+      {/snippet}
+    </svelte:boundary>
   </div>
 
   <aside

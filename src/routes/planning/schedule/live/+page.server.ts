@@ -1,9 +1,9 @@
-import { loadCurrentSemesterBookings } from '#lib/server/backend/booking.js'
+import { bookingAccess } from '#lib/server/backend/booking.ts'
 import {
   fetchHolidays,
   fetchSemesterEntries,
   getCalendarCookies
-} from '#lib/server/backend/calendar.js'
+} from '#lib/server/backend/calendar.ts'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 
@@ -11,13 +11,12 @@ export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {
   const { user, userInfo } = await parent()
 
   if (!userInfo?.hasSchedulePlanningPrivileges) {
-    throw error(403, 'Keine Berechtigung für die Stundenplanung')
+    throw error(403, 'Keine Berechtigung für die Veranstaltungsplanung')
   }
 
-  const [holidays, semesterEntries, bookingData] = await Promise.all([
+  const [holidays, semesterEntries] = await Promise.all([
     fetchHolidays(fetch),
-    fetchSemesterEntries(fetch),
-    loadCurrentSemesterBookings(fetch, user, true)
+    fetchSemesterEntries(fetch)
   ])
 
   const { timeGrid, monthBg } = holidays
@@ -27,7 +26,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {
     holidays: timeGrid,
     holidaysMonth: monthBg,
     semesterEntries,
-    ...bookingData,
+    ...bookingAccess(user),
     selectedCalendarView,
     selectedCalendarDate
   }

@@ -2,10 +2,10 @@
   import { Button } from '#lib/components/ui/button/index.js'
   import * as Form from '#lib/components/ui/form/index.js'
   import { Textarea } from '#lib/components/ui/textarea/index.js'
-  import type { ModificationStatus } from '#lib/types/module-draft-keys.js'
-  import { getFieldHighlightClasses } from '#lib/types/module-draft-keys.js'
+  import type { ModificationStatus } from '#lib/components/forms/module-draft-keys.ts'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import { Bold, Eye, Italic, Link, List, ListOrdered, Pencil } from '@lucide/svelte'
-  import { renderMarkdown } from '#lib/markdown.js'
+  import { renderMarkdown } from '#lib/markdown.ts'
   import ModificationIndicator from './modification-indicator.svelte'
 
   interface Props {

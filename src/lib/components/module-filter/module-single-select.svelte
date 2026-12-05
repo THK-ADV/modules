@@ -1,16 +1,15 @@
 <script lang="ts">
-  import { Badge } from '#lib/components/ui/badge/index.js'
-  import { buttonVariants } from '#lib/components/ui/button/index.js'
-  import * as Command from '#lib/components/ui/command/index.js'
-  import * as Form from '#lib/components/ui/form/index.js'
-  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import { buttonVariants } from '#lib/components/ui/button/index.ts'
+  import * as Command from '#lib/components/ui/command/index.ts'
+  import * as Form from '#lib/components/ui/form/index.ts'
+  import * as Popover from '#lib/components/ui/popover/index.ts'
   import { cn } from '#lib/utils.js'
   import { Check, ChevronsUpDown } from '@lucide/svelte'
+  import { PagedSearch } from '../paged-search.svelte'
+  import CommandShowMore from '../command-show-more.svelte'
   import type { ModuleFilterOption } from './types'
-
-  // Performance pattern for large Command lists: keep the mounted DOM bounded.
-  // Bits UI creates wrapper/state for every mounted item, so rendering all options is the hot path.
-  const MAX_RENDERED_OPTIONS = 80
+  import OptionDetail from './option-detail.svelte'
 
   interface Props {
     form: any // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -23,6 +22,7 @@
     errors?: any // eslint-disable-line @typescript-eslint/no-explicit-any
     width?: string
     disabled?: boolean
+    searchPlaceholder?: string
   }
 
   let {
@@ -35,66 +35,36 @@
     value = $bindable(),
     errors = {},
     width = 'w-[min(100vw-1.5rem,560px)]',
-    disabled = false
+    disabled = false,
+    searchPlaceholder = 'Modul suchen…'
   }: Props = $props()
 
   let open = $state(false)
-  let search = $state('')
+  const query = new PagedSearch()
 
   const selectedOption = $derived(options.find((option) => option.id === value))
 
-  // Search input is normalized once here; option.searchText is precomputed in the option model.
-  // This avoids rebuilding labels, badges, ECTS, and management strings on every keystroke.
-  const searchTerms = $derived(
-    search
-      .trim()
-      .toLocaleLowerCase('de-DE')
-      .split(/\s+/)
-      .filter((term) => term.length > 0)
+  // Own filtering replaces Command's internal scoring for this large list. The selection comes
+  // first, so it stays visible when the list pages.
+  const filteredOptions = $derived(
+    options
+      .filter((option) => query.matches(option.searchText))
+      .sort((a, b) => +(b.id === value) - +(a.id === value))
   )
-
-  // Own filtering replaces Command's internal scoring/sorting for this large list.
-  // Keep Command mounted only for keyboard navigation and item selection behavior.
-  const filteredOptions = $derived.by(() => {
-    if (searchTerms.length === 0) {
-      return options
-    }
-
-    return options.filter((option) => searchTerms.every((term) => option.searchText.includes(term)))
-  })
-
-  // Render only the first chunk. When no search is active, keep the current selection mounted
-  // so reopening the combobox still shows the selected row as checked.
-  const visibleOptions = $derived.by(() => {
-    const visible = filteredOptions.slice(0, MAX_RENDERED_OPTIONS)
-
-    if (
-      searchTerms.length > 0 ||
-      !selectedOption ||
-      visible.some((option) => option.id === selectedOption.id)
-    ) {
-      return visible
-    }
-
-    return [selectedOption, ...visible.slice(0, MAX_RENDERED_OPTIONS - 1)]
-  })
-
-  // The count communicates that the result set is intentionally capped, not incomplete.
-  const hiddenOptionCount = $derived(Math.max(filteredOptions.length - visibleOptions.length, 0))
 
   function onSelect(id: string) {
     if (disabled) return
 
     value = id
     form.validate(name)
-    search = ''
+    query.text = ''
     open = false
   }
 
   function handleOpenChange(nextOpen: boolean) {
     open = nextOpen
     if (!nextOpen) {
-      search = ''
+      query.text = ''
     }
   }
 </script>
@@ -130,17 +100,15 @@
                 >
                   {selectedOption.abbreviation}
                 </Badge>
-                <Badge
-                  variant="outline"
-                  class="text-muted-foreground h-5 shrink-0 rounded-sm px-1.5 text-[0.6875rem] font-normal"
-                >
-                  {selectedOption.ectsLabel}
-                </Badge>
-                {#if selectedOption.managementLabel}
-                  <span class="text-muted-foreground max-w-full truncate text-xs">
-                    {selectedOption.managementLabel}
-                  </span>
+                {#if selectedOption.ectsLabel}
+                  <Badge
+                    variant="outline"
+                    class="text-muted-foreground h-5 shrink-0 rounded-sm px-1.5 text-[0.6875rem] font-normal"
+                  >
+                    {selectedOption.ectsLabel}
+                  </Badge>
                 {/if}
+                <OptionDetail option={selectedOption} />
               </span>
             </span>
           {:else}
@@ -157,16 +125,16 @@
         the amount of mounted items; Command still handles focus/selection semantics. -->
       <Command.Root shouldFilter={false}>
         <Command.Input
-          bind:value={search}
-          placeholder="Modul suchen..."
+          bind:value={query.text}
+          placeholder={searchPlaceholder}
           class="h-8 border-0 shadow-none focus:ring-0"
         />
         <Command.List class="max-h-[360px]">
-          {#if visibleOptions.length === 0}
+          {#if filteredOptions.length === 0}
             <div class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</div>
           {:else}
             <Command.Group>
-              {#each visibleOptions as option (option.id)}
+              {#each query.page(filteredOptions) as option (option.id)}
                 <Command.Item
                   value={option.id}
                   class="items-start gap-2 py-2 pr-2"
@@ -197,30 +165,27 @@
                         >
                           {option.abbreviation}
                         </Badge>
-                        <Badge
-                          variant="outline"
-                          class="text-muted-foreground h-5 shrink-0 rounded-sm px-1.5 text-[0.6875rem] font-normal"
-                        >
-                          {option.ectsLabel}
-                        </Badge>
+                        {#if option.ectsLabel}
+                          <Badge
+                            variant="outline"
+                            class="text-muted-foreground h-5 shrink-0 rounded-sm px-1.5 text-[0.6875rem] font-normal"
+                          >
+                            {option.ectsLabel}
+                          </Badge>
+                        {/if}
                       </div>
                     </div>
 
-                    {#if option.managementLabel}
-                      <span class="text-muted-foreground truncate text-xs leading-snug">
-                        {option.managementLabel}
-                      </span>
-                    {/if}
+                    <OptionDetail {option} />
                   </div>
                 </Command.Item>
               {/each}
             </Command.Group>
 
-            {#if hiddenOptionCount > 0}
-              <div class="text-muted-foreground border-t px-3 py-2 text-xs">
-                {hiddenOptionCount} weitere Ergebnisse. Suche eingrenzen, um mehr zu sehen.
-              </div>
-            {/if}
+            <CommandShowMore
+              hidden={filteredOptions.length - query.limit}
+              onSelect={() => query.showMore()}
+            />
           {/if}
         </Command.List>
       </Command.Root>

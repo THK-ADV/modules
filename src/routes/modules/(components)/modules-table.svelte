@@ -30,8 +30,8 @@
 <script lang="ts">
   import TablePagination from '#lib/components/table-pagination.svelte'
   import * as Table from '#lib/components/ui/table/index.js'
-  import { moduleFilter, showModuleTableRow } from '#lib/stores/module-filter.svelte.js'
-  import type { ModuleView } from '#lib/types/module.js'
+  import { moduleFilter, showModuleTableRow } from '#lib/stores/module-filter.svelte.ts'
+  import type { ModuleView } from '#lib/schemas/module-view.ts'
   import {
     type ColumnDef,
     createTable,
@@ -40,7 +40,7 @@
     type ColumnVisibilityState
   } from '@tanstack/svelte-table'
   import DataTableFilter from './modules-table-filter.svelte'
-  import { IsMobile } from '#lib/hooks/is-mobile.svelte.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.ts'
 
   type DataTableProps = {
     columns: ColumnDef<typeof features, ModuleView>[]
@@ -53,7 +53,6 @@
   const isMobile = new IsMobile()
 
   let sorting = $state<SortingState>([{ id: 'title', desc: false }])
-  let pagination = $state(moduleFilter.pagination)
 
   let columnVisibility: ColumnVisibilityState = $derived.by(() => {
     if (isMobile.current) {
@@ -96,12 +95,8 @@
     globalFilterFn: (row) => showModuleTableRow(row.original),
     // pagination
     onPaginationChange: (updater) => {
-      if (typeof updater === 'function') {
-        pagination = updater(pagination)
-      } else {
-        pagination = updater
-      }
-      moduleFilter.pagination = pagination
+      moduleFilter.pagination =
+        typeof updater === 'function' ? updater(moduleFilter.pagination) : updater
     },
     // state
     state: {
@@ -109,7 +104,7 @@
         return sorting
       },
       get pagination() {
-        return pagination
+        return moduleFilter.pagination
       },
       get globalFilter() {
         return globalFilter

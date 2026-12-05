@@ -1,17 +1,17 @@
 <script lang="ts">
   import Combobox from '#lib/components/combobox.svelte'
   import ErrorMessage from '#lib/components/error-message.svelte'
-  import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.js'
+  import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
   import { Button } from '#lib/components/ui/button/index.js'
   import * as Dialog from '#lib/components/ui/dialog/index.js'
   import Spinner from '#lib/components/ui/spinner/spinner.svelte'
-  import { getErrorMessage } from '#lib/errors.js'
-  import { fmtPersonName } from '#lib/formats.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtPersonName } from '#lib/formats.ts'
   import {
     permissionFormSchema,
-    permissionTypes,
-    type Permission
-  } from '#lib/schemas/permission.js'
+    type Permission,
+    type PermissionType
+  } from '#lib/schemas/permission.ts'
   import { untrack } from 'svelte'
   import { superForm } from 'sveltekit-superforms'
   import { zod4Client } from 'sveltekit-superforms/adapters'
@@ -22,13 +22,15 @@
     /** null = create, row = edit. Mounted per dialog, so the values below stay fixed. */
     item: Permission | null
     permissions: Permission[]
+    permissionTypes: PermissionType[]
     people: { id: string; deLabel: string }[]
     contextOptions: StudyProgramFilterOption[]
     onClose: () => void
     onSaved: (message: string) => void
   }
 
-  let { item, permissions, people, contextOptions, onClose, onSaved }: Props = $props()
+  let { item, permissions, permissionTypes, people, contextOptions, onClose, onSaved }: Props =
+    $props()
 
   let saving = $state(false)
   let errorMessage = $state<string>()

@@ -1,23 +1,22 @@
-import { canSeeFacultyBookings, type User } from '#lib/auth.js'
-import type { BookingEventProps, CalendarEvent } from '#lib/calendar/index.js'
-import { bookingEventColor } from '#lib/calendar/types.js'
+import { canSeeFacultyBookings, type User } from '#lib/auth.ts'
+import type { BookingEventProps, CalendarEvent } from '#lib/calendar/index.ts'
+import { bookingEventColor } from '#lib/calendar/types.ts'
 import {
   bookingListResponseSchema,
   createBookingsInputSchema,
   fetchBookingsInputSchema,
-  nonEmptyBookingListResponseSchema,
-  updateBookingInputSchema
-} from '#lib/schemas/booking.js'
-import { scheduleSeriesOccurrenceListResponseSchema } from '#lib/schemas/schedule.js'
-import {
   isTeachingKind,
+  nonEmptyBookingListResponseSchema,
+  updateBookingInputSchema,
   type Booking,
   type BookingCreate,
   type BookingEdit,
   type BookingKind
-} from '#lib/types/booking.js'
-import type { SeriesOccurrence } from '#lib/types/schedule.js'
-import { semesterIdOf } from '#lib/types/semester.js'
+} from '#lib/schemas/booking.ts'
+import {
+  scheduleSeriesOccurrenceListResponseSchema,
+  type SeriesOccurrence
+} from '#lib/schemas/schedule.ts'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 
@@ -50,7 +49,7 @@ function toBookingWriteRequest(entry: BookingCreate | BookingEdit) {
     end: entry.end.toISOString()
   }
   return isTeachingKind(entry)
-    ? { ...base, module: entry.module, courseType: entry.courseType, po: entry.po }
+    ? { ...base, course: entry.course, courseType: entry.courseType, po: entry.po }
     : base
 }
 
@@ -88,19 +87,13 @@ export async function fetchBookingsForSemester(
   return lists.flat().map(toBookingEvent)
 }
 
-/** Page-load data for the calendar pages: bookings of the requested semester (current by default), kinds by user role. */
-export async function loadCurrentSemesterBookings(
-  fetch: typeof globalThis.fetch,
-  user: User | undefined,
-  bypassCache: boolean,
-  bookingSemester = semesterIdOf(new Date())
-) {
+/** Booking kinds the calendar pages load for the user; faculty bookings are visible to employees only. */
+export function bookingAccess(user: User | undefined) {
   const canSeeFaculty = canSeeFacultyBookings(user)
   const bookingKinds: BookingKind[] = canSeeFaculty
     ? ['teaching', 'campus', 'faculty']
     : ['teaching', 'campus']
-  const bookings = await fetchBookingsForSemester(fetch, bookingSemester, bookingKinds, bypassCache)
-  return { bookings, bookingSemester, bookingKinds, canSeeFaculty }
+  return { bookingKinds, canSeeFaculty }
 }
 
 export async function fetchBookingSeriesOccurrences(

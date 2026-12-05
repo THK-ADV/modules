@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { PersonShort } from '#lib/types/module.js'
-  import { fmtPersonInitial } from '#lib/formats.js'
+  import type { PersonShort } from '#lib/schemas/module-view.ts'
+  import { fmtPersonInitial } from '#lib/formats.ts'
 
   let { management }: { management: PersonShort[] } = $props()
 

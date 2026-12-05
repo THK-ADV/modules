@@ -2,23 +2,31 @@
   import AssessmentMethodsForm from '#lib/components/assessment-methods-form.svelte'
   import ComboboxField from '#lib/components/combobox.svelte'
   import MultiSelectCombobox from '#lib/components/multi-select-combobox.svelte'
-  import { moduleUpdateState } from '#lib/stores/store.svelte.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import ModuleExams from './module-exams.svelte'
+  import { getModuleExams } from './module-exams.remote'
   import type { PageProps } from './$types'
   import { getModuleFormContext } from '../context'
+  import { getExaminationOptions, getIdentityOptions } from '../module-options.remote'
+  import { loadEditorOptions } from '../editor-options'
 
-  let { data }: PageProps = $props()
-
-  const modulePermittedAssessmentMethodOptions = moduleUpdateState.assessmentMethods
-    .filter(({ isRPO }) => isRPO)
-    .map(({ id, deLabel }) => ({ id, label: deLabel }))
-
-  const identityOptions = moduleUpdateState.identities.map(({ identity, label }) => ({
-    id: identity.id,
-    deLabel: label
-  }))
+  let { data, params }: PageProps = $props()
 
   const form = getModuleFormContext()
   const { form: formData, errors } = form
+
+  const [{ assessmentMethods, examPhases }, identities] = await Promise.all([
+    loadEditorOptions(getExaminationOptions),
+    loadEditorOptions(getIdentityOptions)
+  ])
+
+  const modulePermittedAssessmentMethodOptions = assessmentMethods
+    .filter(({ isRPO }) => isRPO)
+    .map(({ id, deLabel }) => ({ id, label: deLabel }))
+
+  const identityOptions = identities.map(({ id, label }) => ({ id, deLabel: label }))
 
   // ensure that module assessment methods are a subset of permitted assessment methods
   function validateAssessmentMethods() {
@@ -72,7 +80,7 @@
         {form}
         name="assessmentMethods"
         label="Prüfungsformen im kommenden Semester"
-        assessmentMethods={moduleUpdateState.assessmentMethods}
+        {assessmentMethods}
         permittedAssessmentMethods={$formData.permittedAssessmentMethods}
         bind:value={$formData.assessmentMethods}
         modificationStatus={assessmentMethodsStatus}
@@ -129,11 +137,55 @@
         name="examPhases"
         label="Prüfungsphasen"
         description="Gibt an, in welchen Phasen die Prüfung grundsätzlich angeboten wird. Ist nicht beschränkt auf das kommende Semester. Wird in den Prüfungslisten verwendet."
-        options={moduleUpdateState.examPhases}
+        options={examPhases}
         bind:value={$formData.examPhases}
         {errors}
         modificationStatus={examPhasesStatus}
       />
     </div>
   </div>
+
+  {#if data.mode === 'edit'}
+    <div class="space-y-5">
+      <div class="space-y-2 border-b pb-4">
+        <h4 class="text-foreground text-base font-medium">Modulprüfungen</h4>
+        <p class="text-muted-foreground text-sm">
+          Prüfungen, denen das Modul in der Prüfungsplanung zugeordnet ist.
+        </p>
+      </div>
+
+      <svelte:boundary>
+        <ModuleExams id={params.id} canManage={data.userInfo?.hasExamPlanningPrivileges ?? false} />
+        {#snippet pending()}
+          <div class="text-muted-foreground flex items-center gap-2 text-sm" role="status">
+            <Spinner class="motion-reduce:animate-none" aria-hidden="true" />
+            Prüfungen werden geladen …
+          </div>
+        {/snippet}
+        {#snippet failed(error, reset)}
+          <div
+            class="border-destructive/30 bg-destructive/10 space-y-3 rounded-md border p-3"
+            role="alert"
+          >
+            <p class="text-destructive text-sm">
+              Die Prüfungen konnten nicht geladen werden: {getErrorMessage(error)}
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onclick={() => {
+                void getModuleExams(params.id)
+                  .refresh()
+                  .catch(() => {})
+                reset()
+              }}
+            >
+              Erneut versuchen
+            </Button>
+          </div>
+        {/snippet}
+      </svelte:boundary>
+    </div>
+  {/if}
 </div>

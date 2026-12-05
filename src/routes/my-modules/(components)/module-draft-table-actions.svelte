@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { goto, refreshAll } from '$app/navigation'
+  import { goto } from '$app/navigation'
   import { page } from '$app/state'
   import Button, { type ButtonVariant } from '#lib/components/ui/button/button.svelte'
-  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts'
   import LoadingOverlay from '#lib/components/ui/loading-overlay/loading-overlay.svelte'
   import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import {
@@ -12,10 +12,12 @@
     canPublish,
     canRequestReview,
     type ModuleDraftState
-  } from '#lib/types/module-draft.js'
-  import { cn } from '#lib/utils.js'
+  } from '#lib/schemas/module-draft.ts'
+  import { cn } from '#lib/utils.ts'
   import { SquarePen, Ellipsis, Eye, Trash2, Upload, X, Zap, type LucideIcon } from '@lucide/svelte'
-  import type { ModuleDraftTableAction } from '#lib/schemas/module-actions.js'
+  import type { ModuleDraftTableAction } from '#lib/schemas/module-actions.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { runModuleDraftAction } from '../module-drafts.remote'
 
   type ActionKey = ModuleDraftTableAction | 'edit'
 
@@ -74,25 +76,11 @@
 
   async function performAction(action: ModuleDraftTableAction) {
     try {
-      const response = await fetch(`/actions/module-actions/${moduleId}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ action })
-      })
-
-      if (!response.ok) {
-        const error = await response.json()
-        throw new Error(error.message || `${action} failed`)
-      }
-
-      // refresh the page data
-      await refreshAll()
+      await runModuleDraftAction({ id: moduleId, action })
       onActionComplete()
     } catch (error) {
       console.error(`${action} failed:`, error)
-      alert(`Fehler: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`)
+      alert(`Fehler: ${getErrorMessage(error)}`)
     } finally {
       // reset loading states
       switch (action) {

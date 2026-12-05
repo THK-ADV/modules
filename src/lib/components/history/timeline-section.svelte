@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { HistoryTimeline } from '#lib/components/history/index.js'
-  import type { ModuleVersion } from '#lib/types/module-version.js'
-  import * as Card from '#lib/components/ui/card/index.js'
+  import { HistoryTimeline } from '#lib/components/history/index.ts'
+  import type { ModuleVersion } from '#lib/schemas/module-version.ts'
+  import * as Card from '#lib/components/ui/card/index.ts'
 
   type Side = 'left' | 'right'
 

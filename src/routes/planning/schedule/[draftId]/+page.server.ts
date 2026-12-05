@@ -1,12 +1,12 @@
-import { PLAN_ROUTE_ID } from '#lib/routes.js'
-import { fmtSemester } from '#lib/formats.js'
-import { loadCurrentSemesterBookings } from '#lib/server/backend/booking.js'
+import { PLAN_ROUTE_ID } from '#lib/routes.ts'
+import { fmtSemester } from '#lib/formats.ts'
+import { bookingAccess } from '#lib/server/backend/booking.ts'
 import {
   fetchHolidays,
   fetchSemesterEntries,
   getCalendarCookies
-} from '#lib/server/backend/calendar.js'
-import { fetchPlanDraft } from '#lib/server/backend/plan-draft.js'
+} from '#lib/server/backend/calendar.ts'
+import { fetchPlanDraft } from '#lib/server/backend/plan-draft.ts'
 import { error } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 
@@ -14,20 +14,18 @@ export const load: PageServerLoad = async ({ fetch, cookies, params, parent }) =
   const { user, userInfo } = await parent()
 
   if (!userInfo?.hasSchedulePlanningViewPrivileges) {
-    throw error(403, 'Keine Berechtigung für die Stundenplanung')
+    throw error(403, 'Keine Berechtigung für die Veranstaltungsplanung')
   }
 
   const [holidays, semesterEntries, draft] = await Promise.all([
     fetchHolidays(fetch),
     fetchSemesterEntries(fetch),
-    fetchPlanDraft(fetch, params.draftId, 'schedule')
+    fetchPlanDraft(fetch, params.draftId)
   ])
 
   if (draft.planDraft.publishedAt !== null) {
     throw error(409, 'Veröffentlichte Planungen können nicht bearbeitet werden')
   }
-
-  const bookingData = await loadCurrentSemesterBookings(fetch, user, true, draft.planDraft.semester)
 
   const { timeGrid, monthBg } = holidays
   const { selectedCalendarView, selectedCalendarDate } = getCalendarCookies(cookies)
@@ -36,7 +34,7 @@ export const load: PageServerLoad = async ({ fetch, cookies, params, parent }) =
     holidays: timeGrid,
     holidaysMonth: monthBg,
     semesterEntries,
-    ...bookingData,
+    ...bookingAccess(user),
     selectedCalendarView,
     selectedCalendarDate,
     planDraft: draft.planDraft,

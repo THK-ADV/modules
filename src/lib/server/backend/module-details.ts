@@ -1,9 +1,5 @@
-import {
-  moduleDetailResponseSchema,
-  moduleDraftStateResponseSchema,
-  type ModuleDetail
-} from '#lib/schemas/module-details.js'
-import type { ModuleDraftState } from '#lib/types/module-draft.js'
+import { moduleDetailResponseSchema, type ModuleDetail } from '#lib/schemas/module-details.ts'
+import { moduleDraftStateResponseSchema, type ModuleDraftState } from '#lib/schemas/module-draft.ts'
 import { z } from 'zod/v4'
 import { fetchBackendJson, parseBackendRequestInput } from './http'
 

@@ -7,8 +7,8 @@
   import * as Empty from '#lib/components/ui/empty/index.js'
   import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import * as Table from '#lib/components/ui/table/index.js'
-  import { getErrorMessage } from '#lib/errors.js'
-  import { TIME_ZONE } from '#lib/formats.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { TIME_ZONE } from '#lib/formats.ts'
   import { CircleCheck, CircleAlert, ExternalLink, RefreshCw, Trash2 } from '@lucide/svelte'
   import { deleteModuleDraft, getBranchConsistency } from '../branches.remote'
 
@@ -212,7 +212,7 @@
   <Dialog.Content showClose={!removing} class="sm:max-w-lg">
     {#if deleting}
       <Dialog.Header>
-        <Dialog.Title>{categories[deleting.kind].deleteLabel}?</Dialog.Title>
+        <Dialog.Title>{categories[deleting.kind].deleteLabel}</Dialog.Title>
         <Dialog.Description>
           {#if deleting.kind === 'branch'}
             Die Branch <code class="font-mono text-xs">{deleting.branchName}</code> zu „{deleting.title ||

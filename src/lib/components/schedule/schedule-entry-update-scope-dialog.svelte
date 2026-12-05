@@ -1,10 +1,10 @@
 <script lang="ts" generics="T extends { id: string; seriesId: string }">
-  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
   import { Button } from '#lib/components/ui/button/index.js'
   import * as Dialog from '#lib/components/ui/dialog/index.js'
   import * as Table from '#lib/components/ui/table/index.js'
-  import type { ScheduleEntryUpdateScope, SeriesOccurrence } from '#lib/types/schedule.js'
-  import { fmtTime, fmtWeekdayDate } from '#lib/formats.js'
+  import type { ScheduleEntryUpdateScope, SeriesOccurrence } from '#lib/schemas/schedule.ts'
+  import { fmtTime, fmtWeekdayDate } from '#lib/formats.ts'
   import { CalendarDays, Clock } from '@lucide/svelte'
 
   interface Props {

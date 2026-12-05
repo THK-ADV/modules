@@ -2,39 +2,32 @@
   // Note(BK6E1C): Structural and semantic twin of Note(BK6E1C) in
   // booking-details-dialog.svelte. Keep dialog chrome, date/time banner,
   // rooms/contacts grid, optional note, and footer in sync. Domain-specific
-  // differences (module link, study programs, teaching-booking title/metadata) are expected.
-  import { goto } from '$app/navigation'
+  // differences (course modules, study programs, teaching-booking title/metadata) are expected.
   import { resolve } from '$app/paths'
-  import { Badge } from '#lib/components/ui/badge/index.js'
-  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
   import * as Dialog from '#lib/components/ui/dialog/index.js'
-  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
-  import { isTeachingBooking, type TeachingBooking } from '#lib/types/booking.js'
-  import { fmtCourseType, type ScheduleEntry } from '#lib/types/schedule.js'
-  import type { StudyProgram } from '#lib/types/study-program.js'
-  import { fmtWeekdayDate, fmtStudyProgramName, fmtTime } from '#lib/formats.js'
-  import {
-    CalendarDays,
-    Clock,
-    ExternalLink,
-    GraduationCap,
-    MapPin,
-    StickyNote,
-    Users
-  } from '@lucide/svelte'
+  import { isTeachingBooking, type TeachingBooking } from '#lib/schemas/booking.ts'
+  import type { ScheduleEntry } from '#lib/schemas/schedule.ts'
+  import type { ScheduleFilter } from '#lib/stores/schedule-filter.svelte.ts'
+  import { fmtCourseType, fmtWeekdayDate, fmtTime } from '#lib/formats.ts'
+  import { BookOpen, CalendarDays, Clock, MapPin, StickyNote, Users } from '@lucide/svelte'
   import BookingMetadata from './booking-metadata.svelte'
+  import StudyProgramFacts, { fmtDegrees } from './study-program-facts.svelte'
 
   interface Props {
     onClose: () => void
     entry: ScheduleEntry | TeachingBooking
-    studyPrograms: StudyProgram[]
+    /** Resolves the modules of the course and the study programs. */
+    filter: ScheduleFilter
     showBookingMetadata?: boolean
   }
 
-  let { onClose, entry, studyPrograms, showBookingMetadata = true }: Props = $props()
+  let { onClose, entry, filter, showBookingMetadata = true }: Props = $props()
 
-  // Teaching bookings show their booking title; the module title moves to the description.
+  // Teaching bookings show their booking title; the course name moves to the description.
   const booking = $derived(isTeachingBooking(entry) ? entry : null)
+  // Focused on open, so Tab starts at the module links instead of outside the dialog.
+  let content = $state<HTMLElement | null>(null)
 
   const start = $derived(new Date(entry.start))
   const end = $derived(new Date(entry.end))
@@ -54,29 +47,8 @@
       .sort()
       .join(', ')
   )
-  const studyProgramLabels = $derived(
-    [...entry.po]
-      .sort((a, b) => a.po.localeCompare(b.po))
-      .map((po) => {
-        const sp = studyPrograms.find((sp) => {
-          if (po.specialization != null) {
-            return sp.po.id === po.po && sp.specialization?.id === po.specialization
-          }
-          return sp.po.id === po.po && sp.specialization == null
-        })
-        if (!sp) {
-          return [po.po, po.po, po.mandatory]
-        }
-        const id = sp.specialization?.id ?? sp.po.id
-        const name = fmtStudyProgramName(sp)
-        const label = `${name} · ${sp.degree.deLabel} · PO${sp.po.version}`
-        return [id, label, po.mandatory]
-      })
-  )
-
-  function showModuleDetails() {
-    goto(resolve(`/modules/[id=uuid]`, { id: entry.module }))
-  }
+  const studyPrograms = $derived(filter.studyProgramsWithSpecialization)
+  const modules = $derived(filter.courseIndex.get(entry.course)?.moduleOptions ?? [])
 </script>
 
 <Dialog.Root
@@ -90,36 +62,26 @@
   <Dialog.Content
     class="max-w-xl gap-0 p-0"
     showClose={false}
-    onOpenAutoFocus={(e) => e.preventDefault()}
+    bind:ref={content}
+    onOpenAutoFocus={(e) => {
+      e.preventDefault()
+      content?.focus()
+    }}
   >
     <div class="flex flex-col gap-5 p-6">
       <!-- Header -->
       <Dialog.Header>
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex flex-col gap-2">
-            <Dialog.Title>{booking?.title ?? entry.moduleTitle}</Dialog.Title>
-            <Dialog.Description>
-              {fmtCourseType(entry.courseType)}{booking ? ` · ${entry.moduleTitle}` : ''}
-            </Dialog.Description>
-          </div>
-          <Tooltip.Root>
-            <Tooltip.Trigger>
-              {#snippet child({ props })}
-                <Button
-                  {...props}
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  class="text-muted-foreground hover:text-foreground size-8 shrink-0"
-                  onclick={showModuleDetails}
-                >
-                  <ExternalLink class="size-4" />
-                  <span class="sr-only">Modul-Details anzeigen</span>
-                </Button>
-              {/snippet}
-            </Tooltip.Trigger>
-            <Tooltip.Content>Modul-Details anzeigen</Tooltip.Content>
-          </Tooltip.Root>
+        <div class="flex flex-col gap-2">
+          <Dialog.Title>{booking?.title ?? entry.courseName}</Dialog.Title>
+          <Dialog.Description>
+            {[
+              fmtCourseType(entry.courseType),
+              booking ? entry.courseName : entry.courseAbbrev,
+              fmtDegrees(entry.po, studyPrograms)
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </Dialog.Description>
         </div>
       </Dialog.Header>
 
@@ -158,6 +120,34 @@
         </div>
       </div>
 
+      <div class="flex flex-col gap-2">
+        <span
+          class="text-muted-foreground flex items-center gap-2 text-xs font-medium tracking-wide uppercase"
+        >
+          <BookOpen class="size-4" />
+          {modules.length === 1 ? 'Modul' : 'Module'}
+        </span>
+        {#if modules.length}
+          <ul class="space-y-1 text-sm">
+            {#each modules as module (module.id)}
+              <li>
+                <a
+                  href={resolve('/modules/[id=uuid]', { id: module.id })}
+                  class="decoration-muted-foreground/50 hover:decoration-foreground focus-visible:ring-ring/50 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-[3px]"
+                >
+                  {module.label}
+                </a>
+                <span class="text-muted-foreground">
+                  · {module.abbreviation} · {module.ectsLabel}
+                </span>
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="text-sm">–</p>
+        {/if}
+      </div>
+
       {#if booking?.note}
         <div class="flex flex-col gap-1">
           <span
@@ -170,29 +160,7 @@
         </div>
       {/if}
 
-      <!-- Study Programs -->
-      {#if studyProgramLabels.length > 0}
-        <div class="flex flex-col gap-2">
-          <span
-            class="text-muted-foreground flex items-center gap-2 text-xs font-medium tracking-wide uppercase"
-          >
-            <GraduationCap class="size-4" />
-            Studiengänge
-          </span>
-          <div class="flex flex-wrap gap-2">
-            {#each studyProgramLabels as [id, label, mandatory] (id)}
-              <Tooltip.Root>
-                <Tooltip.Trigger>
-                  <Badge variant={mandatory ? 'default' : 'secondary'}>
-                    {label}
-                  </Badge>
-                </Tooltip.Trigger>
-                <Tooltip.Content>{mandatory ? 'Pflichtmodul' : 'Wahlmodul'}</Tooltip.Content>
-              </Tooltip.Root>
-            {/each}
-          </div>
-        </div>
-      {/if}
+      <StudyProgramFacts pos={entry.po} {studyPrograms} showMandatory />
 
       {#if booking && showBookingMetadata}
         <BookingMetadata createdBy={booking.createdBy} updatedAt={booking.updatedAt} />

@@ -1,9 +1,9 @@
-import type { StudyProgram } from '../../types/study-program'
+import type { StudyProgram } from '../../schemas/study-program'
 import type { StudyProgramFilterOption } from './types'
-import { fmtStudyProgramName } from '#lib/formats.js'
+import { fmtStudyProgramName } from '#lib/formats.ts'
 
 function searchKeywordsFor(sp: StudyProgram): string[] {
-  const parts = [sp.deLabel, sp.abbreviation, sp.degree.deLabel, String(sp.po.version)]
+  const parts = [sp.deLabel, sp.abbreviation, sp.degree.deLabel, `PO${sp.po.version}`]
   if (sp.specialization) {
     parts.push(sp.specialization.deLabel)
   }

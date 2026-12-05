@@ -28,7 +28,7 @@
 
 <script lang="ts">
   import ErrorMessage from '#lib/components/error-message.svelte'
-  import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/index.js'
+  import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
   import SuccessMessage from '#lib/components/success-message.svelte'
   import TablePagination from '#lib/components/table-pagination.svelte'
   import { Button } from '#lib/components/ui/button/index.js'
@@ -36,11 +36,11 @@
   import { Input } from '#lib/components/ui/input/index.js'
   import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import * as Table from '#lib/components/ui/table/index.js'
-  import { getCoreData } from '#lib/core-data/core-data.remote.js'
-  import { getErrorMessage } from '#lib/errors.js'
-  import { fmtPersonName, fmtStudyProgram } from '#lib/formats.js'
-  import type { Permission } from '#lib/schemas/permission.js'
-  import { getFullPOId } from '#lib/types/study-program.js'
+  import { getCoreData } from '#lib/core-data/core-data.remote.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtPersonName, fmtStudyProgram } from '#lib/formats.ts'
+  import type { Permission } from '#lib/schemas/permission.ts'
+  import { getFullPOId } from '#lib/schemas/study-program.ts'
   import { ArrowDown, ArrowUp, ArrowUpDown, Plus, Search, SquarePen, Trash2 } from '@lucide/svelte'
   import {
     type ColumnDef,
@@ -49,12 +49,22 @@
     renderComponent,
     type SortingState
   } from '@tanstack/svelte-table'
-  import { deletePermission, getPermissions, getStudyPrograms } from '../permissions.remote'
+  import {
+    deletePermission,
+    getPermissions,
+    getPermissionTypes,
+    getStudyPrograms
+  } from '../permissions.remote'
   import PermissionContextCell from './permission-context-cell.svelte'
   import PermissionForm from './permission-form.svelte'
 
-  const [permissions, studyPrograms, identities] = $derived(
-    await Promise.all([getPermissions(), getStudyPrograms(), getCoreData('identities')])
+  const [permissions, permissionTypes, studyPrograms, identities] = $derived(
+    await Promise.all([
+      getPermissions(),
+      getPermissionTypes(),
+      getStudyPrograms(),
+      getCoreData('identities')
+    ])
   )
 
   const studyProgramById = $derived(new Map(studyPrograms.map((sp) => [getFullPOId(sp), sp])))
@@ -309,6 +319,7 @@
   <PermissionForm
     item={editing}
     {permissions}
+    {permissionTypes}
     {people}
     {contextOptions}
     onClose={() => (editing = undefined)}
@@ -328,7 +339,7 @@
   <Dialog.Content showClose={!removing} class="sm:max-w-lg">
     {#if deleting}
       <Dialog.Header>
-        <Dialog.Title>Berechtigung löschen?</Dialog.Title>
+        <Dialog.Title>Berechtigung löschen</Dialog.Title>
         <Dialog.Description>
           Die Berechtigung „{deleting.permType.label}“ für {personName(deleting)} wird unwiderruflich
           entfernt.

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
   import ModuleDetail from './module-detail.svelte'
-  import { Button } from '#lib/components/ui/button/index.js'
-  import { Skeleton } from '#lib/components/ui/skeleton/index.js'
-  import { canEdit, type ModuleDraftState } from '#lib/types/module-draft.js'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import { Skeleton } from '#lib/components/ui/skeleton/index.ts'
+  import { canEdit, type ModuleDraftState } from '#lib/schemas/module-draft.ts'
   import { SquarePen, X } from '@lucide/svelte'
   import { getLatestModuleDetail } from './module-preview.remote'
 
@@ -13,14 +13,15 @@
     onClose
   }: {
     id: string
-    moduleDraftState: ModuleDraftState
+    /** Shows the edit action if the draft can be edited. */
+    moduleDraftState?: ModuleDraftState
     onClose?: () => void
   } = $props()
 </script>
 
 {#snippet actions()}
   <div class="flex items-center gap-1">
-    {#if canEdit(moduleDraftState)}
+    {#if moduleDraftState && canEdit(moduleDraftState)}
       <Button
         href={resolve('/my-modules/[id=uuid]', { id })}
         variant="outline"

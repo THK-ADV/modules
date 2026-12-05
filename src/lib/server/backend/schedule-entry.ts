@@ -1,6 +1,10 @@
-import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.js'
-import { COURSE_TYPE_COLORS } from '#lib/calendar/types.js'
-import type { ScheduleEntry, ScheduleEntryCreate, ScheduleEntryEdit } from '#lib/types/schedule.js'
+import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.ts'
+import { COURSE_TYPE_COLORS } from '#lib/calendar/types.ts'
+import type {
+  ScheduleEntry,
+  ScheduleEntryCreate,
+  ScheduleEntryEdit
+} from '#lib/schemas/schedule.ts'
 
 // Note(BK9C2F): Event and write-request mapping is a twin of Note(BK9C2F) in
 // booking.ts. Keep calendar event shape and ISO write payloads in sync.
@@ -12,7 +16,7 @@ export type ScheduleEntryWriteRequest = Omit<ScheduleEntryEdit, 'id' | 'start' |
 export function toScheduleEvent(entry: ScheduleEntry): CalendarEvent<ScheduleEventProps> {
   return {
     id: entry.id,
-    title: entry.moduleTitle,
+    title: entry.courseName,
     start: entry.start,
     end: entry.end,
     backgroundColor: COURSE_TYPE_COLORS[entry.courseType] + 'CC',
@@ -31,7 +35,7 @@ export function toScheduleEntryWriteRequest(
   entry: ScheduleEntryCreate | ScheduleEntryEdit
 ): ScheduleEntryWriteRequest {
   return {
-    module: entry.module,
+    course: entry.course,
     courseType: entry.courseType,
     rooms: entry.rooms,
     po: entry.po,

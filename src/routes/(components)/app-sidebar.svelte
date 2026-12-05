@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { User, UserInfo } from '#lib/auth.js'
+  import type { User } from '#lib/auth.ts'
+  import type { UserInfo } from '#lib/schemas/user-info.ts'
   import TeamSwitcher from '#lib/components/team-switcher.svelte'
   import * as Sidebar from '#lib/components/ui/sidebar/index.js'
   import type { ComponentProps } from 'svelte'

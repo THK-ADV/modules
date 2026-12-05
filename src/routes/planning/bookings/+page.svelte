@@ -6,7 +6,7 @@
     type EventCopyInfo,
     type EventDropInfo,
     type EventResizeInfo
-  } from '#lib/calendar/index.js'
+  } from '#lib/calendar/index.ts'
   import BookingKindPicker from '#lib/components/schedule/booking-kind-picker.svelte'
   import ErrorMessage from '#lib/components/error-message.svelte'
   import BookingEditDialog, { type Mode } from '#lib/components/schedule/booking-edit-dialog.svelte'
@@ -14,34 +14,36 @@
     createBookings,
     deleteBooking,
     fetchBookingSeriesOccurrences,
-    fetchBookings,
     updateBooking,
     updateBookingSeries
-  } from '#lib/components/schedule/booking.remote.js'
+  } from '#lib/components/schedule/booking.remote.ts'
   import ScheduleEntryDetailsDialog from '#lib/components/schedule/schedule-entry-details-dialog.svelte'
-  import { liveScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.js'
+  import { liveScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.ts'
   import ScheduleEntryUpdateScopeDialog from '#lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
   import ScheduleFilter from '#lib/components/schedule/schedule-filter.svelte'
+  import { ScheduleSources } from '#lib/components/schedule/schedule-sources.svelte.ts'
   import Schedule from '#lib/components/schedule/schedule.svelte'
   import { Button } from '#lib/components/ui/button/index.js'
-  import { getErrorMessage } from '#lib/errors.js'
-  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import {
     toBookingEdit,
     type BookingCreate,
     type BookingEdit,
     type BookingKind
-  } from '#lib/types/booking.js'
-  import type { ScheduleEntry, ScheduleEntryUpdateScope } from '#lib/types/schedule.js'
+  } from '#lib/schemas/booking.ts'
+  import type { ScheduleEntry, ScheduleEntryUpdateScope } from '#lib/schemas/schedule.ts'
   import { Plus } from '@lucide/svelte'
   import type { PageProps } from './$types'
 
   const { data }: PageProps = $props()
 
-  // Seed local state once; $state makes in-place array mutations here and in Schedule reactive.
-  // $derived(data.bookings) would not make the array deeply reactive.
-  // svelte-ignore state_referenced_locally
-  let bookings = $state(data.bookings)
+  const sources = new ScheduleSources(() => ({
+    filter: schedulePlanningFilter,
+    loadScheduleEntries: liveScheduleEntryEditorApi.load,
+    bookingKinds: data.bookingKinds,
+    bypassCache: true
+  }))
   let errorMessage = $state<string | undefined>(undefined)
   let dialogMode = $state<Mode | null>(null)
   let selectedScheduleEntry = $state<ScheduleEntry | null>(null)
@@ -55,15 +57,6 @@
   let mouseUpdateRevert: (() => void) | null = null
 
   const holidays = $derived(data.holidays.map((h) => new Date(h.start as string)))
-
-  async function loadBookings(semester: string) {
-    try {
-      return await fetchBookings({ semester, kinds: data.bookingKinds, bypassCache: true })
-    } catch (err) {
-      errorMessage = getErrorMessage(err)
-      throw err
-    }
-  }
 
   // Calendar callbacks
 
@@ -144,11 +137,11 @@
     await createEntries([entry])
   }
 
-  // Remote calls with optimistic list updates
+  // Remote calls; the saved bookings from the response patch the calendar without a refetch
 
   async function createEntries(entries: BookingCreate[]) {
     try {
-      bookings.push(...(await createBookings(entries)))
+      sources.patchBookings(await createBookings(entries))
     } catch (err) {
       errorMessage = getErrorMessage(err)
     } finally {
@@ -162,16 +155,9 @@
     onError?: () => void
   ) {
     try {
-      const updated =
+      sources.patchBookings(
         scope === 'series' ? await updateBookingSeries(entry) : await updateBooking(entry)
-      for (const event of updated) {
-        const idx = bookings.findIndex((e) => e.id === event.id)
-        if (idx !== -1) {
-          bookings[idx] = event
-        } else {
-          bookings.push(event)
-        }
-      }
+      )
     } catch (err) {
       onError?.()
       errorMessage = getErrorMessage(err)
@@ -183,10 +169,7 @@
   async function deleteEntry(id: string) {
     try {
       await deleteBooking(id)
-      const idx = bookings.findIndex((e) => e.id === id)
-      if (idx !== -1) {
-        bookings.splice(idx, 1)
-      }
+      sources.patchBookings([], [id])
     } catch (err) {
       errorMessage = getErrorMessage(err)
     } finally {
@@ -209,8 +192,8 @@
     <div class="space-y-2">
       <h2 class="text-3xl font-bold tracking-tight">Einzelbuchung</h2>
       <p class="text-muted-foreground text-sm">
-        Lehrveranstaltungen, Campus-Events und Fakultäts-Events außerhalb der Stundenplanung anlegen
-        und bearbeiten.
+        Lehrveranstaltungen, Campus-Events und Fakultäts-Events außerhalb der Veranstaltungsplanung
+        anlegen und bearbeiten.
       </p>
     </div>
     <Button class="shrink-0" onclick={() => (pendingCreate = {})}>
@@ -222,11 +205,7 @@
   <ScheduleFilter scheduleFilter={schedulePlanningFilter} canShowFaculty={data.canSeeFaculty} />
 
   <Schedule
-    bypassCache={true}
-    loadScheduleEntries={liveScheduleEntryEditorApi.load}
-    bind:bookings
-    bookingSemester={data.bookingSemester}
-    {loadBookings}
+    {sources}
     editableSource="booking"
     holidays={data.holidays}
     holidaysMonth={data.holidaysMonth}
@@ -252,7 +231,7 @@
   {#if selectedScheduleEntry}
     <ScheduleEntryDetailsDialog
       entry={selectedScheduleEntry}
-      studyPrograms={schedulePlanningFilter.studyProgramsWithSpecialization}
+      filter={schedulePlanningFilter}
       onClose={() => (selectedScheduleEntry = null)}
     />
   {/if}

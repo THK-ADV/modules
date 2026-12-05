@@ -1,12 +1,11 @@
-import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.js'
-import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/options.js'
-import { fmtPerson, fmtPersonShort, peopleOrdering } from '#lib/formats.js'
-import type { Identity, Status } from '#lib/types/core.js'
-import type { FilterData } from '#lib/types/filter-data.js'
-import type { ModuleView } from '#lib/types/module.js'
-import { getFullPOId, type StudyProgram } from '#lib/types/study-program.js'
+import { browser } from '$app/env'
+import type { StudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
+import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/options.ts'
+import type { FilterData } from '#lib/components/filter-option.svelte'
+import type { ModuleView } from '#lib/schemas/module-view.ts'
+import { getFullPOId } from '#lib/schemas/study-program.ts'
 import type { PaginationState } from '@tanstack/svelte-table'
-import type { ModuleFilterShareState } from '#lib/settings/module-filter-share-url.js'
+import { getShareList, type FilterShareParams } from '#lib/components/filter-share/index.ts'
 import {
   clearItemFromLocalStorage,
   getArrayFromLocalStorage,
@@ -14,6 +13,7 @@ import {
   setArrayToLocalStorage,
   setPaginationToLocalStorage
 } from './local-storage'
+import { getModuleFilterOptions } from './filter-options.remote'
 import { getModuleTypeOptions, getSemesterOptions } from './store.svelte'
 
 function createModuleFilter() {
@@ -22,9 +22,11 @@ function createModuleFilter() {
 
   let studyPrograms = $state.raw(new Array<StudyProgramFilterOption>())
   let identities = $state.raw(new Array<FilterData>())
-  let semester = $state.raw(new Array<FilterData>())
-  let moduleTypes = $state.raw(new Array<FilterData>())
+  const semester = getSemesterOptions()
+  const moduleTypes = getModuleTypeOptions()
   let moduleStatus = $state.raw(new Array<FilterData>())
+  // a retry refreshes, since the browser may still cache the earlier, incomplete result
+  let retry = false
 
   let selectedStudyPrograms = $state(getArrayFromLocalStorage('mf-selected-study-programs'))
   let selectedIdentities = $state(getArrayFromLocalStorage('mf-selected-identities'))
@@ -33,8 +35,8 @@ function createModuleFilter() {
   let selectedModuleStatus = $state(getArrayFromLocalStorage('mf-selected-module-status'))
 
   let title = $state('')
-  let temporaryShareSession = $state(false)
-  let initialShareState: ModuleFilterShareState | null = null
+  // A shared link shows its filters without overwriting the viewer's own in local storage.
+  let shared = $state(false)
 
   const pages = ['15', '30', '45', 'Alle']
   let pagination = $state(getPaginationFromLocalStorage('mf-pagination', +pages[0]))
@@ -48,40 +50,15 @@ function createModuleFilter() {
     pagination = getPaginationFromLocalStorage('mf-pagination', +pages[0])
   }
 
-  function setArraySelection(
-    next: string[],
-    persistKey: string,
-    allowedValues: string[]
-  ): string[] {
-    const validValues = new Set(allowedValues)
-    const sanitized = next
-      .map((value) => value.trim())
-      .filter((value, index, all) => value.length > 0 && all.indexOf(value) === index)
-      .filter((value) => validValues.has(value))
-
-    if (!temporaryShareSession) {
-      setArrayToLocalStorage(persistKey, sanitized)
+  function shareParams(): FilterShareParams {
+    return {
+      sp: selectedStudyPrograms,
+      sem: selectedSemester,
+      id: selectedIdentities,
+      mt: selectedModuleTypes,
+      st: selectedModuleStatus,
+      q: title
     }
-    return sanitized
-  }
-
-  function hasAddedSelections(current: string[], initial: string[]) {
-    return current.some((value) => !initial.includes(value))
-  }
-
-  function hasAddedFiltersSinceShareLoad() {
-    if (!temporaryShareSession || initialShareState === null) {
-      return false
-    }
-
-    return (
-      hasAddedSelections(selectedStudyPrograms, initialShareState.selectedStudyPrograms) ||
-      hasAddedSelections(selectedIdentities, initialShareState.selectedIdentities) ||
-      hasAddedSelections(selectedSemester, initialShareState.selectedSemester) ||
-      hasAddedSelections(selectedModuleTypes, initialShareState.selectedModuleTypes) ||
-      hasAddedSelections(selectedModuleStatus, initialShareState.selectedModuleStatus) ||
-      (title.trim().length > 0 && title.trim() !== initialShareState.title)
-    )
   }
 
   return {
@@ -127,28 +104,15 @@ function createModuleFilter() {
     get changed() {
       return changed
     },
-    get temporaryShareSession() {
-      return temporaryShareSession
+    get shared() {
+      return shared
     },
-    get shareState(): ModuleFilterShareState {
-      return {
-        selectedStudyPrograms: [...selectedStudyPrograms],
-        selectedIdentities: [...selectedIdentities],
-        selectedSemester: [...selectedSemester],
-        selectedModuleTypes: [...selectedModuleTypes],
-        selectedModuleStatus: [...selectedModuleStatus],
-        title
-      }
-    },
-    get resetButtonLabel() {
-      if (temporaryShareSession && !hasAddedFiltersSinceShareLoad()) {
-        return 'Geteilte Filter zurücksetzen'
-      }
-      return 'Alle Filter zurücksetzen'
+    get shareParams() {
+      return shareParams()
     },
     set pagination(value: PaginationState) {
       pagination = value
-      if (!temporaryShareSession) {
+      if (!shared) {
         setPaginationToLocalStorage('mf-pagination', value)
       }
     },
@@ -162,7 +126,7 @@ function createModuleFilter() {
       } else {
         selectedStudyPrograms.push(id)
       }
-      if (!temporaryShareSession) {
+      if (!shared) {
         setArrayToLocalStorage('mf-selected-study-programs', selectedStudyPrograms)
       }
       changed++
@@ -173,7 +137,7 @@ function createModuleFilter() {
       } else {
         selectedSemester.push(id)
       }
-      if (!temporaryShareSession) {
+      if (!shared) {
         setArrayToLocalStorage('mf-selected-semester', selectedSemester)
       }
       changed++
@@ -184,7 +148,7 @@ function createModuleFilter() {
       } else {
         selectedIdentities.push(id)
       }
-      if (!temporaryShareSession) {
+      if (!shared) {
         setArrayToLocalStorage('mf-selected-identities', selectedIdentities)
       }
       changed++
@@ -195,7 +159,7 @@ function createModuleFilter() {
       } else {
         selectedModuleTypes.push(id)
       }
-      if (!temporaryShareSession) {
+      if (!shared) {
         setArrayToLocalStorage('mf-selected-module-types', selectedModuleTypes)
       }
       changed++
@@ -206,42 +170,42 @@ function createModuleFilter() {
       } else {
         selectedModuleStatus.push(id)
       }
-      if (!temporaryShareSession) {
+      if (!shared) {
         setArrayToLocalStorage('mf-selected-module-status', selectedModuleStatus)
       }
       changed++
     },
     clearSelectedStudyPrograms() {
       selectedStudyPrograms = []
-      if (!temporaryShareSession) {
+      if (!shared) {
         clearItemFromLocalStorage('mf-selected-study-programs')
       }
       changed++
     },
     clearSelectedIdentities() {
       selectedIdentities = []
-      if (!temporaryShareSession) {
+      if (!shared) {
         clearItemFromLocalStorage('mf-selected-identities')
       }
       changed++
     },
     clearSelectedSemester() {
       selectedSemester = []
-      if (!temporaryShareSession) {
+      if (!shared) {
         clearItemFromLocalStorage('mf-selected-semester')
       }
       changed++
     },
     clearSelectedModuleTypes() {
       selectedModuleTypes = []
-      if (!temporaryShareSession) {
+      if (!shared) {
         clearItemFromLocalStorage('mf-selected-module-types')
       }
       changed++
     },
     clearSelectedModuleStatus() {
       selectedModuleStatus = []
-      if (!temporaryShareSession) {
+      if (!shared) {
         clearItemFromLocalStorage('mf-selected-module-status')
       }
       changed++
@@ -254,91 +218,40 @@ function createModuleFilter() {
       this.clearSelectedModuleStatus()
       title = ''
     },
-    setTemporaryShareSession(enabled: boolean) {
-      if (temporaryShareSession === enabled) {
+    applyShare(params: URLSearchParams | null) {
+      if (!params) {
+        if (shared) {
+          shared = false
+          loadFromLocalStorage()
+          title = ''
+          changed++
+        }
         return
       }
-      temporaryShareSession = enabled
-      if (!temporaryShareSession) {
-        initialShareState = null
-        loadFromLocalStorage()
-        title = ''
-      }
-      changed++
-    },
-    applyShareState(state: ModuleFilterShareState) {
-      selectedStudyPrograms = setArraySelection(
-        state.selectedStudyPrograms,
-        'mf-selected-study-programs',
-        studyPrograms.map((option) => option.id)
-      )
-      selectedIdentities = setArraySelection(
-        state.selectedIdentities,
-        'mf-selected-identities',
-        identities.map((option) => option.id)
-      )
-      selectedSemester = setArraySelection(
-        state.selectedSemester,
-        'mf-selected-semester',
-        semester.map((option) => option.id)
-      )
-      selectedModuleTypes = setArraySelection(
-        state.selectedModuleTypes,
-        'mf-selected-module-types',
-        moduleTypes.map((option) => option.id)
-      )
-      selectedModuleStatus = setArraySelection(
-        state.selectedModuleStatus,
-        'mf-selected-module-status',
-        moduleStatus.map((option) => option.id)
-      )
-      title = state.title.trim()
-      initialShareState = {
-        selectedStudyPrograms: [...selectedStudyPrograms],
-        selectedIdentities: [...selectedIdentities],
-        selectedSemester: [...selectedSemester],
-        selectedModuleTypes: [...selectedModuleTypes],
-        selectedModuleStatus: [...selectedModuleStatus],
-        title
-      }
+      shared = true
+      selectedStudyPrograms = getShareList(params, 'sp')
+      selectedSemester = getShareList(params, 'sem')
+      selectedIdentities = getShareList(params, 'id')
+      selectedModuleTypes = getShareList(params, 'mt')
+      selectedModuleStatus = getShareList(params, 'st')
+      title = params.get('q')?.trim() ?? ''
       pagination = { ...pagination, pageIndex: 0 }
       changed++
     },
-    async init(fetch: typeof globalThis.fetch) {
-      if (semester.length === 0) {
-        semester = getSemesterOptions()
-      }
-      if (moduleTypes.length === 0) {
-        moduleTypes = getModuleTypeOptions()
-      }
-      if (studyPrograms.length === 0 || identities.length === 0 || moduleStatus.length === 0) {
-        const [sp, id, st] = await Promise.allSettled([
-          fetch('/api/studyPrograms?filter=currently-active'),
-          fetch('/api/identities'),
-          fetch('/api/status')
-        ])
-        if (sp.status === 'fulfilled' && sp.value.ok) {
-          const xs: StudyProgram[] = await sp.value.json()
-          studyPrograms = xs.map((sp) => toStudyProgramFilterOption(sp))
-        }
-        if (id.status === 'fulfilled' && id.value.ok) {
-          const xs: Identity[] = await id.value.json()
-          xs.sort(peopleOrdering)
-          identities = xs.map((id) => ({
-            label: fmtPerson(id),
-            id: id.id,
-            badge: fmtPersonShort(id)
-          }))
-        }
-        if (st.status === 'fulfilled' && st.value.ok) {
-          const xs: Status[] = await st.value.json()
-          moduleStatus = xs.map((s) => ({
-            label: s.deLabel,
-            id: s.id,
-            badge: s.deLabel
-          }))
-        }
-      }
+    /**
+     * Loads the options in the page load, so they are ready on first use and hydrate from the
+     * server render. The browser keeps complete options; on the server they stay request-local.
+     */
+    async init() {
+      if (studyPrograms.length && identities.length && moduleStatus.length) return
+      const query = getModuleFilterOptions()
+      if (retry) void query.refresh()
+      retry = browser
+      const options = await query.catch(() => null)
+      if (!browser || !options) return
+      studyPrograms = options.studyPrograms.map(toStudyProgramFilterOption)
+      identities = options.identities
+      moduleStatus = options.moduleStatus
     }
   }
 }

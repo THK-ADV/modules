@@ -1,34 +1,40 @@
 <script lang="ts" module>
   import { resolve } from '$app/paths'
-  import { CORE_DATA_ROUTE_ID, routeLabels } from '#lib/routes.js'
+  import { CORE_DATA_ROUTE_ID, routeLabels } from '#lib/routes.ts'
   import {
     Book,
-    Calendar1,
+    CalendarClock,
     CalendarCog,
+    CalendarDays,
     CalendarPlus,
     ChevronRight,
+    ClipboardList,
     Database,
     FileText,
-    GraduationCap,
     GitBranch,
     GitPullRequestArrow,
+    GraduationCap,
     House,
     LifeBuoy,
     Megaphone,
     Pencil,
+    Presentation,
     Search,
     Shield,
     Signature,
-    CalendarClock
+    UserRoundCheck,
+    type LucideIcon
   } from '@lucide/svelte'
-  import { coreDataEntities } from '#lib/core-data/entities.js'
+  import { coreDataEntities } from '#lib/core-data/entities.ts'
+
+  type NavPath = Exclude<keyof typeof routeLabels, `${string}[${string}`>
 
   const mainRoutes = [
     { path: '/', icon: House },
     { path: '/modules', icon: Search },
     { path: '/module-catalogs', icon: Book },
     { path: '/exam-lists', icon: FileText },
-    { path: '/schedule', icon: Calendar1 }
+    { path: '/schedule', icon: CalendarDays }
   ] as const
 
   const gitRoutes = [
@@ -45,11 +51,11 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation'
   import { page } from '$app/state'
-  import { isProfessor, type User, type UserInfo } from '#lib/auth.js'
+  import { isProfessor, type User } from '#lib/auth.ts'
+  import type { UserInfo } from '#lib/schemas/user-info.ts'
   import * as Collapsible from '#lib/components/ui/collapsible/index.js'
   import * as Sidebar from '#lib/components/ui/sidebar/index.js'
   import { useSidebar } from '#lib/components/ui/sidebar/context.svelte.js'
-  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
 
   let { user, userInfo }: { user?: User; userInfo?: UserInfo } = $props()
 
@@ -64,10 +70,14 @@
     }
   })
 
-  function isActive(path: string): boolean {
+  function current(path: string): 'page' | 'location' | undefined {
     const pathname = page.url.pathname
-    if (path === '/') return pathname === '/'
-    return pathname === path || pathname.startsWith(path + '/')
+    if (pathname === path) return 'page'
+    if (path !== '/' && pathname.startsWith(path + '/')) return 'location'
+  }
+
+  function isActive(path: string): boolean {
+    return current(path) !== undefined
   }
 
   const showMyModules = $derived.by(() => {
@@ -78,86 +88,85 @@
     return isProfessor(user)
   })
 
-  const showPAVSection = $derived(userInfo?.hasDirectorPrivileges)
-
-  const showModuleReview = $derived(userInfo?.hasModuleReviewPrivileges)
-
-  const rejectedReviews = $derived(userInfo?.rejectedReviews)
-
-  const reviewsToApprove = $derived(userInfo?.reviewsToApprove)
-
-  const showPlanningSection = $derived(
-    userInfo?.hasSchedulePlanningViewPrivileges ||
-      userInfo?.hasExamPlanningPrivileges ||
-      userInfo?.hasScheduleBookingPrivileges
+  const showScheduleSection = $derived(
+    userInfo?.hasSchedulePlanningViewPrivileges || userInfo?.hasScheduleBookingPrivileges
   )
 </script>
+
+{#snippet navButton(path: NavPath, Icon: LucideIcon, active = isActive(path))}
+  <Sidebar.MenuButton isActive={active} aria-current={active ? current(path) : undefined}>
+    {#snippet child({ props })}
+      <a href={resolve(path)} {...props}>
+        <Icon />
+        <span>{routeLabels[path]}</span>
+      </a>
+    {/snippet}
+  </Sidebar.MenuButton>
+{/snippet}
 
 <!-- main navigation -->
 <Sidebar.Group>
   <Sidebar.Menu>
     {#each mainRoutes as route (route.path)}
       <Sidebar.MenuItem>
-        <Sidebar.MenuButton isActive={isActive(route.path)}>
-          {#snippet child({ props })}
-            <a href={resolve(route.path)} {...props}>
-              <route.icon />
-              <span>{routeLabels[route.path]}</span>
-            </a>
-          {/snippet}
-        </Sidebar.MenuButton>
+        {@render navButton(route.path, route.icon)}
       </Sidebar.MenuItem>
     {/each}
   </Sidebar.Menu>
 </Sidebar.Group>
 
-<!-- planning section -->
-{#if showPlanningSection}
+<!-- schedule section -->
+{#if showScheduleSection}
   <Sidebar.Separator />
   <Sidebar.Group>
-    <Sidebar.GroupLabel>Planung</Sidebar.GroupLabel>
+    <Sidebar.GroupLabel>Veranstaltungen</Sidebar.GroupLabel>
     <Sidebar.Menu>
+      {#if userInfo?.hasSchedulePlanningPrivileges}
+        <Sidebar.MenuItem>
+          {@render navButton('/planning/schedule/courses', Presentation)}
+        </Sidebar.MenuItem>
+      {/if}
       {#if userInfo?.hasSchedulePlanningViewPrivileges}
         <Sidebar.MenuItem>
-          <Sidebar.MenuButton isActive={isActive('/planning/schedule')}>
-            {#snippet child({ props })}
-              <a href={resolve('/planning/schedule')} {...props}>
-                <CalendarCog />
-                <span>{routeLabels['/planning/schedule']}</span>
-              </a>
-            {/snippet}
-          </Sidebar.MenuButton>
+          {@render navButton(
+            '/planning/schedule',
+            CalendarCog,
+            isActive('/planning/schedule') && !isActive('/planning/schedule/courses')
+          )}
         </Sidebar.MenuItem>
       {/if}
       {#if userInfo?.hasScheduleBookingPrivileges && !userInfo.hasSchedulePlanningPrivileges}
         <Sidebar.MenuItem>
-          <Sidebar.MenuButton isActive={isActive('/planning/bookings')}>
-            {#snippet child({ props })}
-              <a href={resolve('/planning/bookings')} {...props}>
-                <CalendarPlus />
-                <span>{routeLabels['/planning/bookings']}</span>
-              </a>
-            {/snippet}
-          </Sidebar.MenuButton>
+          {@render navButton('/planning/bookings', CalendarPlus)}
         </Sidebar.MenuItem>
       {/if}
-      {#if userInfo?.hasExamPlanningPrivileges}
+    </Sidebar.Menu>
+  </Sidebar.Group>
+{/if}
+
+<!-- exams section -->
+{#if userInfo}
+  <Sidebar.Separator />
+  <Sidebar.Group>
+    <Sidebar.GroupLabel>Prüfungen</Sidebar.GroupLabel>
+    <Sidebar.Menu>
+      {#if userInfo.hasExamPlanningPrivileges}
         <Sidebar.MenuItem>
-          <Tooltip.Root>
-            <Tooltip.Trigger class="w-full">
-              <Sidebar.MenuButton aria-disabled="true" class="opacity-50">
-                {#snippet child({ props })}
-                  <span {...props}>
-                    <CalendarClock />
-                    <span>Prüfungsplanung</span>
-                  </span>
-                {/snippet}
-              </Sidebar.MenuButton>
-            </Tooltip.Trigger>
-            <Tooltip.Content>Demnächst verfügbar</Tooltip.Content>
-          </Tooltip.Root>
+          {@render navButton('/planning/exam/exams', ClipboardList)}
         </Sidebar.MenuItem>
       {/if}
+      {#if userInfo.hasExamPlanningViewPrivileges}
+        <Sidebar.MenuItem>
+          {@render navButton(
+            '/planning/exam',
+            CalendarClock,
+            isActive('/planning/exam') && !isActive('/planning/exam/exams')
+          )}
+        </Sidebar.MenuItem>
+      {/if}
+      <Sidebar.MenuItem>
+        {@render navButton('/invigilations', UserRoundCheck)}
+      </Sidebar.MenuItem>
     </Sidebar.Menu>
   </Sidebar.Group>
 {/if}
@@ -166,19 +175,12 @@
 {#if showMyModules}
   <Sidebar.Separator />
   <Sidebar.Group>
-    <Sidebar.GroupLabel>Dozent:in</Sidebar.GroupLabel>
+    <Sidebar.GroupLabel>Module</Sidebar.GroupLabel>
     <Sidebar.Menu>
       <Sidebar.MenuItem>
-        <Sidebar.MenuButton isActive={isActive('/my-modules')}>
-          {#snippet child({ props })}
-            <a href={resolve('/my-modules')} {...props}>
-              <Pencil />
-              <span>{routeLabels['/my-modules']}</span>
-            </a>
-          {/snippet}
-        </Sidebar.MenuButton>
-        {#if rejectedReviews}
-          <Sidebar.MenuBadge>{rejectedReviews}</Sidebar.MenuBadge>
+        {@render navButton('/my-modules', Pencil)}
+        {#if userInfo?.rejectedReviews}
+          <Sidebar.MenuBadge>{userInfo.rejectedReviews}</Sidebar.MenuBadge>
         {/if}
       </Sidebar.MenuItem>
     </Sidebar.Menu>
@@ -186,35 +188,21 @@
 {/if}
 
 <!-- PAV or SGL section -->
-{#if showPAVSection}
+{#if userInfo?.hasDirectorPrivileges}
   <Sidebar.Separator />
   <Sidebar.Group>
     <Sidebar.GroupLabel>PAV oder SGL</Sidebar.GroupLabel>
     <Sidebar.Menu>
-      {#if showModuleReview}
+      {#if userInfo.hasModuleReviewPrivileges}
         <Sidebar.MenuItem>
-          <Sidebar.MenuButton isActive={isActive('/module-approvals')}>
-            {#snippet child({ props })}
-              <a href={resolve('/module-approvals')} {...props}>
-                <Signature />
-                <span>{routeLabels['/module-approvals']}</span>
-              </a>
-            {/snippet}
-          </Sidebar.MenuButton>
-          {#if reviewsToApprove}
-            <Sidebar.MenuBadge>{reviewsToApprove}</Sidebar.MenuBadge>
+          {@render navButton('/module-approvals', Signature)}
+          {#if userInfo.reviewsToApprove}
+            <Sidebar.MenuBadge>{userInfo.reviewsToApprove}</Sidebar.MenuBadge>
           {/if}
         </Sidebar.MenuItem>
       {/if}
       <Sidebar.MenuItem>
-        <Sidebar.MenuButton isActive={isActive('/studyprogram')}>
-          {#snippet child({ props })}
-            <a href={resolve('/studyprogram')} {...props}>
-              <GraduationCap />
-              <span>{routeLabels['/studyprogram']}</span>
-            </a>
-          {/snippet}
-        </Sidebar.MenuButton>
+        {@render navButton('/studyprogram', GraduationCap)}
       </Sidebar.MenuItem>
     </Sidebar.Menu>
   </Sidebar.Group>
@@ -252,7 +240,7 @@
                 {#each coreDataEntities as entity (entity.key)}
                   {@const path = resolve(CORE_DATA_ROUTE_ID, { entity: entity.key })}
                   <Sidebar.MenuSubItem>
-                    <Sidebar.MenuSubButton isActive={isActive(path)}>
+                    <Sidebar.MenuSubButton isActive={isActive(path)} aria-current={current(path)}>
                       {#snippet child({ props })}
                         <a href={path} {...props}><span>{entity.label}</span></a>
                       {/snippet}
@@ -265,14 +253,7 @@
         {/snippet}
       </Collapsible.Root>
       <Sidebar.MenuItem>
-        <Sidebar.MenuButton isActive={isActive('/permissions')}>
-          {#snippet child({ props })}
-            <a href={resolve('/permissions')} {...props}>
-              <Shield />
-              <span>{routeLabels['/permissions']}</span>
-            </a>
-          {/snippet}
-        </Sidebar.MenuButton>
+        {@render navButton('/permissions', Shield)}
       </Sidebar.MenuItem>
     </Sidebar.Menu>
   </Sidebar.Group>
@@ -284,14 +265,7 @@
     <Sidebar.Menu>
       {#each gitRoutes as route (route.path)}
         <Sidebar.MenuItem>
-          <Sidebar.MenuButton isActive={isActive(route.path)}>
-            {#snippet child({ props })}
-              <a href={resolve(route.path)} {...props}>
-                <route.icon />
-                <span>{routeLabels[route.path]}</span>
-              </a>
-            {/snippet}
-          </Sidebar.MenuButton>
+          {@render navButton(route.path, route.icon)}
         </Sidebar.MenuItem>
       {/each}
     </Sidebar.Menu>
@@ -304,14 +278,7 @@
   <Sidebar.Menu>
     {#each secondaryRoutes as route (route.path)}
       <Sidebar.MenuItem>
-        <Sidebar.MenuButton isActive={isActive(route.path)}>
-          {#snippet child({ props })}
-            <a href={resolve(route.path)} {...props}>
-              <route.icon />
-              <span>{routeLabels[route.path]}</span>
-            </a>
-          {/snippet}
-        </Sidebar.MenuButton>
+        {@render navButton(route.path, route.icon)}
       </Sidebar.MenuItem>
     {/each}
   </Sidebar.Menu>

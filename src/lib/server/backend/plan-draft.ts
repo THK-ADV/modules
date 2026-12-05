@@ -1,9 +1,10 @@
-import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.js'
+import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.ts'
 import {
   createPlanDraftInputSchema,
   planDraftResponseSchema,
-  planDraftWithSemesterResponseSchema
-} from '#lib/schemas/plan-draft.js'
+  planDraftWithSemesterResponseSchema,
+  type PlanDraft
+} from '#lib/schemas/plan-draft.ts'
 import {
   createDraftScheduleEntriesInputSchema,
   deleteDraftScheduleEntryInputSchema,
@@ -12,20 +13,12 @@ import {
   nonEmptyScheduleEntryListResponseSchema,
   scheduleEntryListResponseSchema,
   scheduleSeriesOccurrenceListResponseSchema,
-  updateDraftScheduleEntryInputSchema
-} from '#lib/schemas/schedule.js'
-import {
-  PLAN_DRAFT_KINDS,
-  type PlanDraft,
-  type PlanDraftCreate,
-  type PlanDraftKind
-} from '#lib/types/plan-draft.js'
-import type {
-  ScheduleEntryCreate,
-  ScheduleEntryEdit,
-  SeriesOccurrence
-} from '#lib/types/schedule.js'
-import { semesterSchema, type Semester } from '#lib/schemas/semester.js'
+  updateDraftScheduleEntryInputSchema,
+  type ScheduleEntryCreate,
+  type ScheduleEntryEdit,
+  type SeriesOccurrence
+} from '#lib/schemas/schedule.ts'
+import { semesterSchema, type Semester } from '#lib/schemas/semester.ts'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 import { toScheduleEvent, toScheduleEntryWriteRequest, toScheduleEvents } from './schedule-entry'
@@ -40,17 +33,9 @@ export async function fetchPlanningSemesters(fetch: typeof globalThis.fetch): Pr
   )
 }
 
-/** Fetches the plan drafts for the given kind */
-export function fetchPlanDrafts(
-  fetch: typeof globalThis.fetch,
-  kind: PlanDraftKind
-): Promise<PlanDraft[]> {
-  const parsedKind = parseBackendRequestInput(
-    z.enum(PLAN_DRAFT_KINDS),
-    kind,
-    'Ungültige Planungsstand-Art'
-  )
-  const params = new URLSearchParams({ activeOnly: 'false', kind: parsedKind })
+/** Fetches the schedule plan drafts */
+export function fetchPlanDrafts(fetch: typeof globalThis.fetch): Promise<PlanDraft[]> {
+  const params = new URLSearchParams({ activeOnly: 'false' })
   return fetchBackendJson(
     fetch,
     `/auth-api/schedulePlanDrafts?${params}`,
@@ -59,26 +44,19 @@ export function fetchPlanDrafts(
   )
 }
 
-/** Fetches a plan draft for the given kind */
+/** Fetches a schedule plan draft */
 export async function fetchPlanDraft(
   fetch: typeof globalThis.fetch,
-  id: string,
-  kind: PlanDraftKind
+  id: string
 ): Promise<{ planDraft: PlanDraft; semester: Semester }> {
   const planDraftId = parseBackendRequestInput(
     z.string().trim().min(1),
     id,
     'Ungültige Planungsstand-ID'
   )
-  const parsedKind = parseBackendRequestInput(
-    z.enum(PLAN_DRAFT_KINDS),
-    kind,
-    'Ungültige Planungsstand-Art'
-  )
-  const params = new URLSearchParams({ kind: parsedKind })
   return fetchBackendJson(
     fetch,
-    `/auth-api/schedulePlanDrafts/${encodeURIComponent(planDraftId)}?${params}`,
+    `/auth-api/schedulePlanDrafts/${encodeURIComponent(planDraftId)}`,
     planDraftWithSemesterResponseSchema,
     'Fehler beim Laden des Planungsstands'
   )
@@ -87,7 +65,7 @@ export async function fetchPlanDraft(
 /** Creates a new plan draft */
 export async function createPlanDraft(
   fetch: typeof globalThis.fetch,
-  payload: PlanDraftCreate
+  payload: z.infer<typeof createPlanDraftInputSchema>
 ): Promise<void> {
   const parsedPayload = parseBackendRequestInput(
     createPlanDraftInputSchema,

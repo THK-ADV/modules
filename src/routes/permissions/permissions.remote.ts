@@ -1,7 +1,11 @@
 import { command, getRequestEvent, query } from '$app/server'
-import { permissionFormSchema, permissionSchema } from '#lib/schemas/permission.js'
-import { studyProgramSchema } from '#lib/schemas/study-program.js'
-import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.js'
+import {
+  permissionFormSchema,
+  permissionSchema,
+  permissionTypeSchema
+} from '#lib/schemas/permission.ts'
+import { studyProgramSchema } from '#lib/schemas/study-program.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 /** An empty context is stored as null, which means "no PO at all". */
@@ -14,6 +18,16 @@ export const getPermissions = query(async () => {
     '/auth-api/permissions',
     z.array(permissionSchema),
     'Fehler beim Laden der Berechtigungen'
+  )
+})
+
+export const getPermissionTypes = query(async () => {
+  const { fetch } = getRequestEvent()
+  return fetchBackendJson(
+    fetch,
+    '/auth-api/permissions/types',
+    z.array(permissionTypeSchema),
+    'Fehler beim Laden der Berechtigungstypen'
   )
 })
 

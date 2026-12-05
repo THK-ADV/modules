@@ -3,33 +3,29 @@ import type {
   HolidayEventProps,
   ScheduleEventProps,
   SemesterPlanEventProps
-} from '#lib/calendar/index.js'
+} from '#lib/calendar/index.ts'
 import {
   SELECTED_CALENDAR_DATE_COOKIE_NAME,
   SELECTED_CALENDAR_VIEW_COOKIE_NAME,
   CALENDAR_VISIBLE_DAY_END,
   CALENDAR_VISIBLE_DAY_START,
   SEMESTER_PLAN_TYPE_COLORS
-} from '#lib/calendar/types.js'
+} from '#lib/calendar/types.ts'
 import {
   calendarHolidayListResponseSchema,
   createScheduleEntriesInputSchema,
   nonEmptyScheduleEntryListResponseSchema,
   scheduleEntriesRangeInputSchema,
   scheduleEntryListResponseSchema,
-  scheduleLecturerOptionListResponseSchema,
-  schedulePoOptionListResponseSchema,
   scheduleSeriesOccurrenceListResponseSchema,
   semesterPlanEntryListResponseSchema,
-  updateScheduleEntryInputSchema
-} from '#lib/schemas/schedule.js'
-import type {
-  PO,
-  ScheduleEntryCreate,
-  ScheduleEntryEdit,
-  SemesterPlanEntry,
-  SeriesOccurrence
-} from '#lib/types/schedule.js'
+  updateScheduleEntryInputSchema,
+  type ScheduleEntryCreate,
+  type ScheduleEntryEdit,
+  type SemesterPlanEntry,
+  type SeriesOccurrence
+} from '#lib/schemas/schedule.ts'
+import { courseDefaultsSchema } from '#lib/schemas/courses.ts'
 import type { Cookies } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
@@ -166,7 +162,7 @@ export async function fetchScheduleEntriesByRange(
   const input = parseBackendRequestInput(
     scheduleEntriesRangeInputSchema,
     { start, end, bypassCache },
-    'Ungültiger Stundenplan-Zeitraum'
+    'Ungültiger Veranstaltungsplan-Zeitraum'
   )
   const params = new URLSearchParams({
     from: String(input.start),
@@ -182,7 +178,7 @@ export async function fetchScheduleEntriesByRange(
     fetch,
     `/api/scheduleEntries?${params}`,
     scheduleEntryListResponseSchema,
-    'Fehler beim Laden des Stundenplans',
+    'Fehler beim Laden des Veranstaltungsplans',
     { headers }
   )
   return toScheduleEvents(entries)
@@ -190,7 +186,7 @@ export async function fetchScheduleEntriesByRange(
 
 // Note(BK9C2F): Create/update/series/delete/occurrence helpers are a twin of
 // Note(BK9C2F) in booking.ts. Keep request parsing, HTTP verbs/paths, and
-// calendar event mapping in sync. Range fetch and lecturer/PO queries are
+// calendar event mapping in sync. Range fetch and course defaults are
 // schedule-specific.
 export async function fetchScheduleEntrySeriesOccurrences(
   fetch: typeof globalThis.fetch,
@@ -213,7 +209,11 @@ export async function deleteScheduleEntry(
   fetch: typeof globalThis.fetch,
   id: string
 ): Promise<void> {
-  const entryId = parseBackendRequestInput(z.string().trim().min(1), id, 'Ungültige Stundenplan-ID')
+  const entryId = parseBackendRequestInput(
+    z.string().trim().min(1),
+    id,
+    'Ungültige Veranstaltungstermin-ID'
+  )
   await fetchBackend(
     fetch,
     `/auth-api/scheduleEntries/${encodeURIComponent(entryId)}`,
@@ -231,7 +231,7 @@ export async function createScheduleEntries(
   const parsedEntries = parseBackendRequestInput(
     createScheduleEntriesInputSchema,
     entries,
-    'Ungültige Stundenplan-Einträge'
+    'Ungültige Veranstaltungstermine'
   )
   const payload = parsedEntries.map(toScheduleEntryWriteRequest)
   const createdEntries = await fetchBackendJson(
@@ -255,7 +255,7 @@ export async function updateScheduleEntry(
   const parsedEntry = parseBackendRequestInput(
     updateScheduleEntryInputSchema,
     entry,
-    'Ungültiger Stundenplan-Eintrag'
+    'Ungültiger Veranstaltungstermin'
   )
   const payload = toScheduleEntryWriteRequest(parsedEntry)
   const updatedEntries = await fetchBackendJson(
@@ -279,7 +279,7 @@ export async function updateScheduleEntrySeries(
   const parsedEntry = parseBackendRequestInput(
     updateScheduleEntryInputSchema,
     entry,
-    'Ungültiger Stundenplan-Eintrag'
+    'Ungültiger Veranstaltungstermin'
   )
   const payload = toScheduleEntryWriteRequest(parsedEntry)
   const updatedEntries = await fetchBackendJson(
@@ -296,29 +296,14 @@ export async function updateScheduleEntrySeries(
   return toScheduleEvents(updatedEntries)
 }
 
-export async function fetchLecturerOptions(
-  fetch: typeof globalThis.fetch,
-  module: string
-): Promise<string[]> {
-  const moduleId = parseBackendRequestInput(z.string().trim().min(1), module, 'Ungültige Modul-ID')
+/** Lecturers and POs over all modules of the course, to prefill a new schedule entry. */
+export async function fetchCourseDefaults(fetch: typeof globalThis.fetch, course: string) {
+  const courseId = parseBackendRequestInput(z.uuid(), course, 'Ungültige Veranstaltungs-ID')
   return fetchBackendJson(
     fetch,
-    `/api/modules/${encodeURIComponent(moduleId)}?select=lecturers`,
-    scheduleLecturerOptionListResponseSchema,
-    'Fehler beim Laden der Lehrkräfte für das Modul'
-  )
-}
-
-export async function fetchPOOptions(
-  fetch: typeof globalThis.fetch,
-  module: string
-): Promise<PO[]> {
-  const moduleId = parseBackendRequestInput(z.string().trim().min(1), module, 'Ungültige Modul-ID')
-  return fetchBackendJson(
-    fetch,
-    `/api/modules/${encodeURIComponent(moduleId)}?select=pos`,
-    schedulePoOptionListResponseSchema,
-    'Fehler beim Laden der POs für das Modul'
+    `/api/courses/${courseId}/defaults`,
+    courseDefaultsSchema,
+    'Fehler beim Laden der Vorgaben der Veranstaltung'
   )
 }
 

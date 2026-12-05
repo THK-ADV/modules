@@ -9,12 +9,10 @@
     createBookings,
     deleteBooking,
     fetchBookingSeriesOccurrences,
-    fetchBookings,
     updateBooking,
     updateBookingSeries
-  } from '#lib/components/schedule/booking.remote.js'
+  } from '#lib/components/schedule/booking.remote.ts'
   import * as RadioGroup from '#lib/components/ui/radio-group/index.js'
-  import { Toggle } from '#lib/components/ui/toggle/index.js'
   import {
     toBookingEdit,
     type BookingCreate,
@@ -22,50 +20,46 @@
     type BookingKind,
     type CampusBooking,
     type TeachingBooking
-  } from '#lib/types/booking.js'
+  } from '#lib/schemas/booking.ts'
   import {
     isScheduleLike,
-    type BookingEventProps,
     type CalendarEvent,
     type DateSelectInfo,
     type EventClickInfo,
     type EventCopyInfo,
     type EventDropInfo,
-    type EventResizeInfo,
-    type ScheduleEventProps
-  } from '#lib/calendar/index.js'
+    type EventResizeInfo
+  } from '#lib/calendar/index.ts'
   import ErrorMessage from '#lib/components/error-message.svelte'
   import ScheduleEntryDetailsDialog from '#lib/components/schedule/schedule-entry-details-dialog.svelte'
   import ScheduleEntryEditDialog, {
     type Mode
   } from '#lib/components/schedule/schedule-entry-edit-dialog.svelte'
   import ScheduleEntryUpdateScopeDialog from '#lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
-  import type { ScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.js'
+  import type { ScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.ts'
   import ScheduleFilter from '#lib/components/schedule/schedule-filter.svelte'
+  import { ScheduleSources } from '#lib/components/schedule/schedule-sources.svelte.ts'
   import Schedule from '#lib/components/schedule/schedule.svelte'
-  import { getErrorMessage } from '#lib/errors.js'
+  import { getErrorMessage } from '#lib/errors.ts'
   import { Label } from '#lib/components/ui/label/index.js'
-  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.js'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import type {
     ScheduleEntry,
     ScheduleEntryCreate,
     ScheduleEntryEdit,
     ScheduleEntryUpdateScope
-  } from '#lib/types/schedule.js'
+  } from '#lib/schemas/schedule.ts'
   import type {
     CalendarEvent as HolidayCalendarEvent,
     HolidayEventProps,
     SemesterPlanEventProps
-  } from '#lib/calendar/index.js'
-  import { TriangleAlert } from '@lucide/svelte'
+  } from '#lib/calendar/index.ts'
   import type { Snippet } from 'svelte'
 
   interface CalendarData {
     holidays: HolidayCalendarEvent<HolidayEventProps>[]
     holidaysMonth: HolidayCalendarEvent<HolidayEventProps>[]
     semesterEntries: CalendarEvent<SemesterPlanEventProps>[]
-    bookings: CalendarEvent<BookingEventProps>[]
-    bookingSemester: string
     bookingKinds: BookingKind[]
     canSeeFaculty: boolean
   }
@@ -80,7 +74,6 @@
   let { calendarData, api, canEdit, toolbar }: Props = $props()
 
   // UI control
-  let showConflicts = $state(false)
   let createMode = $state<'schedule' | 'booking'>(
     browser && localStorage.getItem('spf-create-mode') === 'booking' ? 'booking' : 'schedule'
   )
@@ -91,10 +84,12 @@
     if (browser) localStorage.setItem('spf-create-mode', mode)
   }
 
-  // Data
-  let scheduleEntries = $state<CalendarEvent<ScheduleEventProps>[]>([])
-  // svelte-ignore state_referenced_locally
-  let bookings = $state(calendarData.bookings)
+  const sources = new ScheduleSources(() => ({
+    filter: schedulePlanningFilter,
+    loadScheduleEntries: api.load,
+    bookingKinds: calendarData.bookingKinds,
+    bypassCache: true
+  }))
   let bookingDialogMode = $state<BookingMode | null>(null)
   let selectedBooking = $state<CampusBooking | null>(null)
   let pendingBookingSlot = $state<{ start: Date; end: Date } | null>(null)
@@ -137,7 +132,7 @@
       id: 'edit',
       entry: {
         id: raw.id,
-        module: raw.module,
+        course: raw.course,
         courseType: raw.courseType,
         start: new Date(raw.start),
         end: new Date(raw.end),
@@ -198,7 +193,7 @@
     const raw = info.extendedProps.raw
     return {
       id: raw.id,
-      module: raw.module,
+      course: raw.course,
       courseType: raw.courseType,
       start: info.newStart,
       end: info.newEnd,
@@ -296,7 +291,7 @@
     const raw = info.extendedProps.raw
     await createEntry([
       {
-        module: raw.module,
+        course: raw.course,
         courseType: raw.courseType,
         start: info.newStart,
         end: info.newEnd,
@@ -319,24 +314,11 @@
 
   async function createEntry(entries: ScheduleEntryCreate[]) {
     try {
-      const createdEntries = await api.create(entries)
-      // prefer optimistic update over server update
-      scheduleEntries.push(...createdEntries)
+      sources.patchScheduleEntries(await api.create(entries))
     } catch (err) {
       errorMessage = getErrorMessage(err)
     } finally {
       resetDialog()
-    }
-  }
-
-  function replaceScheduleEntries(updatedEntries: CalendarEvent<ScheduleEventProps>[]) {
-    for (const updatedEntry of updatedEntries) {
-      const idx = scheduleEntries.findIndex((e) => e.id === updatedEntry.id)
-      if (idx !== -1) {
-        scheduleEntries[idx] = updatedEntry
-      } else {
-        scheduleEntries.push(updatedEntry)
-      }
     }
   }
 
@@ -346,8 +328,7 @@
     options?: { onError?: () => void }
   ) {
     try {
-      const updatedEntries = await api.update(entry, scope)
-      replaceScheduleEntries(updatedEntries)
+      sources.patchScheduleEntries(await api.update(entry, scope))
     } catch (err) {
       options?.onError?.()
       errorMessage = getErrorMessage(err)
@@ -359,11 +340,7 @@
   async function deleteEntry(id: string) {
     try {
       await api.delete(id)
-      // prefer optimistic update over server delete
-      const idx = scheduleEntries.findIndex((e) => e.id === id)
-      if (idx !== -1) {
-        scheduleEntries.splice(idx, 1)
-      }
+      sources.patchScheduleEntries([], [id])
     } catch (err) {
       errorMessage = getErrorMessage(err)
     } finally {
@@ -390,15 +367,6 @@
     }
   }
 
-  async function loadBookings(semester: string) {
-    try {
-      return await fetchBookings({ semester, kinds: calendarData.bookingKinds, bypassCache: true })
-    } catch (err) {
-      errorMessage = getErrorMessage(err)
-      throw err
-    }
-  }
-
   function openCreateBookingDialog(kind: BookingKind) {
     const prefilled = pendingBookingSlot ?? undefined
     pendingBookingSlot = null
@@ -407,7 +375,7 @@
 
   async function createBookingEntries(entries: BookingCreate[]) {
     try {
-      bookings.push(...(await createBookings(entries)))
+      sources.patchBookings(await createBookings(entries))
     } catch (err) {
       errorMessage = getErrorMessage(err)
     } finally {
@@ -421,16 +389,9 @@
     onError?: () => void
   ) {
     try {
-      const updated =
+      sources.patchBookings(
         scope === 'series' ? await updateBookingSeries(entry) : await updateBooking(entry)
-      for (const event of updated) {
-        const idx = bookings.findIndex((e) => e.id === event.id)
-        if (idx !== -1) {
-          bookings[idx] = event
-        } else {
-          bookings.push(event)
-        }
-      }
+      )
     } catch (err) {
       onError?.()
       errorMessage = getErrorMessage(err)
@@ -448,8 +409,7 @@
   async function deleteBookingEntry(id: string) {
     try {
       await deleteBooking(id)
-      const idx = bookings.findIndex((e) => e.id === id)
-      if (idx !== -1) bookings.splice(idx, 1)
+      sources.patchBookings([], [id])
     } catch (err) {
       errorMessage = getErrorMessage(err)
     } finally {
@@ -478,65 +438,53 @@
   />
 
   <div class="flex min-h-0 flex-1 flex-col gap-6">
-    <div
-      role="group"
-      aria-label="Kalenderwerkzeuge"
-      class="flex flex-wrap items-center gap-x-6 gap-y-3"
-    >
-      {#if canEdit}
-        <div class="flex flex-wrap items-center gap-3">
-          <span id="create-mode-label" class="text-muted-foreground text-sm font-medium md:w-20">
-            Anlegen
-          </span>
-          <RadioGroup.Root
-            bind:value={() => createMode, setCreateMode}
-            aria-labelledby="create-mode-label"
-            orientation="horizontal"
-            class="bg-muted flex gap-1 rounded-lg p-1"
-          >
-            <div class="relative">
-              <RadioGroup.Item id="create-schedule" value="schedule" class="peer sr-only" />
-              <Label
-                for="create-schedule"
-                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
-              >
-                Stundenplan
-              </Label>
-            </div>
-            <div class="relative">
-              <RadioGroup.Item id="create-booking" value="booking" class="peer sr-only" />
-              <Label
-                for="create-booking"
-                class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
-              >
-                Einzelbuchung
-              </Label>
-            </div>
-          </RadioGroup.Root>
-        </div>
-      {/if}
-
-      <Toggle
-        bind:pressed={showConflicts}
-        variant="outline"
-        class="data-[state=on]:border-destructive/40 data-[state=on]:bg-destructive/10 data-[state=on]:text-destructive gap-2"
+    {#if canEdit || toolbar}
+      <div
+        role="group"
+        aria-label="Kalenderwerkzeuge"
+        class="flex flex-wrap items-center gap-x-6 gap-y-3"
       >
-        <TriangleAlert aria-hidden="true" />
-        Konflikte anzeigen
-      </Toggle>
+        {#if canEdit}
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="create-mode-label" class="text-muted-foreground text-sm font-medium md:w-20">
+              Anlegen
+            </span>
+            <RadioGroup.Root
+              bind:value={() => createMode, setCreateMode}
+              aria-labelledby="create-mode-label"
+              orientation="horizontal"
+              class="bg-muted flex gap-1 rounded-lg p-1"
+            >
+              <div class="relative">
+                <RadioGroup.Item id="create-schedule" value="schedule" class="peer sr-only" />
+                <Label
+                  for="create-schedule"
+                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
+                >
+                  Veranstaltungen
+                </Label>
+              </div>
+              <div class="relative">
+                <RadioGroup.Item id="create-booking" value="booking" class="peer sr-only" />
+                <Label
+                  for="create-booking"
+                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
+                >
+                  Einzelbuchung
+                </Label>
+              </div>
+            </RadioGroup.Root>
+          </div>
+        {/if}
 
-      {#if toolbar}
-        {@render toolbar()}
-      {/if}
-    </div>
+        {#if toolbar}
+          {@render toolbar()}
+        {/if}
+      </div>
+    {/if}
 
     <Schedule
-      bypassCache={true}
-      loadScheduleEntries={api.load}
-      bind:scheduleEntries
-      bind:bookings
-      bookingSemester={calendarData.bookingSemester}
-      {loadBookings}
+      {sources}
       editableSource={['schedule', 'booking']}
       holidays={calendarData.holidays}
       holidaysMonth={calendarData.holidaysMonth}
@@ -584,7 +532,7 @@
   {#if selectedScheduleEntry}
     <ScheduleEntryDetailsDialog
       entry={selectedScheduleEntry}
-      studyPrograms={schedulePlanningFilter.studyProgramsWithSpecialization}
+      filter={schedulePlanningFilter}
       onClose={() => (selectedScheduleEntry = null)}
     />
   {/if}

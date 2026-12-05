@@ -1,25 +1,30 @@
 <script lang="ts">
-  import { Badge } from '#lib/components/ui/badge/index.js'
-  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
   import * as Command from '#lib/components/ui/command/index.js'
   import * as Form from '#lib/components/ui/form/index.js'
   import * as Popover from '#lib/components/ui/popover/index.js'
-  import { Separator } from '#lib/components/ui/separator/index.js'
-  import type { ModificationStatus } from '#lib/types/module-draft-keys.js'
-  import { getFieldHighlightClasses } from '#lib/types/module-draft-keys.js'
+  import { Separator } from '#lib/components/ui/separator/index.ts'
+  import type { ModificationStatus } from '#lib/components/forms/module-draft-keys.ts'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import { cn } from '#lib/utils.js'
   import { Check, ChevronsUpDown, CirclePlus } from '@lucide/svelte'
   import ModificationIndicator from './modification-indicator.svelte'
+  import { PagedSearch } from './paged-search.svelte'
+  import CommandShowMore from './command-show-more.svelte'
 
   interface Option {
     id: string
     label: string
     abbrev?: string
+    /** Secondary text below the label, also searchable. */
+    hint?: string
   }
 
   interface Props {
-    form: any // eslint-disable-line @typescript-eslint/no-explicit-any
-    name: string // name of the field in the form
+    /** Superform of the field; without it, the combobox stands alone and `label` names it for screen readers. */
+    form?: any // eslint-disable-line @typescript-eslint/no-explicit-any
+    name?: string // name of the field in the form
     label: string
     description?: string
     options: Option[]
@@ -29,12 +34,14 @@
     width?: string // optional width for popover content
     modificationStatus?: ModificationStatus // optional modification tracking
     disabled?: boolean
+    /** Id of the trigger without `form`, e.g. for a `<label for>`. */
+    id?: string
     onValueChange?: (value: string[]) => void
   }
 
   let {
     form,
-    name,
+    name = '',
     label,
     description,
     options,
@@ -44,10 +51,12 @@
     width = 'w-[350px]', // Default width
     modificationStatus,
     disabled = false,
+    id,
     onValueChange
   }: Props = $props()
 
   let open = $state(false)
+  const query = new PagedSearch()
 
   function toggle(id: string) {
     const currentSelection = [...value]
@@ -60,14 +69,16 @@
     }
 
     value = currentSelection
+    query.text = ''
     onValueChange?.(currentSelection)
-    form.validate(name)
+    form?.validate(name)
   }
 
   function clear() {
     value = []
     onValueChange?.([])
-    form.validate(name)
+    form?.validate(name)
+    query.text = ''
     open = false
   }
 
@@ -102,9 +113,13 @@
     }
     return [...selected, ...unselected]
   })
+
+  const matches = $derived(
+    sortedOptions.filter((o) => query.matches(o.label, o.abbrev, o.hint, o.id))
+  )
 </script>
 
-{#snippet popoverContent(props: { name: string })}
+{#snippet popoverContent(props: Record<string, unknown>)}
   <Popover.Trigger
     role="combobox"
     class={cn(
@@ -144,27 +159,22 @@
 
 {#snippet dropdownMenu()}
   <Popover.Content class="{width} p-0" align="start">
-    <Command.Root>
-      <Command.Input placeholder="Suchen…" class="h-8 border-0 shadow-none focus:ring-0" />
+    <Command.Root shouldFilter={false}>
+      <Command.Input
+        bind:value={query.text}
+        placeholder="Suchen…"
+        class="h-8 border-0 shadow-none focus:ring-0"
+      />
       <Command.List>
-        <Command.Empty>Keine Ergebnisse</Command.Empty>
-        {#if value.length > 0}
-          <Command.Separator />
-          <Command.Item class="justify-center text-center" onSelect={clear}>
-            Auswahl zurücksetzen
-          </Command.Item>
+        {#if !matches.length}
+          <p class="text-muted-foreground py-6 text-center text-sm">Keine Ergebnisse</p>
         {/if}
         <Command.Group>
-          {#each sortedOptions as { id, label, abbrev } (id)}
-            <Command.Item
-              value={id}
-              keywords={abbrev ? [label, abbrev] : [label]}
-              onSelect={() => toggle(id)}
-              {disabled}
-            >
+          {#each query.page(matches) as { id, label, hint } (id)}
+            <Command.Item value={id} onSelect={() => toggle(id)} {disabled}>
               <div
                 class={cn(
-                  'border-primary mr-2 flex size-4 items-center justify-center rounded-sm border',
+                  'border-primary mr-2 flex size-4 shrink-0 items-center justify-center rounded-sm border',
                   value.includes(id)
                     ? 'bg-primary text-primary-foreground'
                     : 'opacity-50 [&_svg]:invisible'
@@ -172,16 +182,34 @@
               >
                 <Check class="size-4" />
               </div>
-              <span>{label}</span>
+              <span class="min-w-0">
+                <span class="block">{label}</span>
+                {#if hint}
+                  <span class="text-muted-foreground block text-xs">{hint}</span>
+                {/if}
+              </span>
             </Command.Item>
           {/each}
         </Command.Group>
+        <CommandShowMore hidden={matches.length - query.limit} onSelect={() => query.showMore()} />
       </Command.List>
     </Command.Root>
+    {#if value.length > 0}
+      <div class="border-t p-1">
+        <Button variant="ghost" size="sm" class="w-full" onclick={clear}>
+          Auswahl zurücksetzen
+        </Button>
+      </div>
+    {/if}
   </Popover.Content>
 {/snippet}
 
-{#if modificationStatus}
+{#if !form}
+  <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
+    {@render popoverContent({ id, 'aria-label': label })}
+    {@render dropdownMenu()}
+  </Popover.Root>
+{:else if modificationStatus}
   <!-- Enhanced version with modification tracking -->
   <div class="space-y-2 {getFieldHighlightClasses(modificationStatus)}">
     <div class="flex items-center justify-between">
@@ -189,7 +217,7 @@
       <ModificationIndicator status={modificationStatus} iconOnly={false} inline={true} />
     </div>
     <Form.Field {form} {name}>
-      <Popover.Root bind:open>
+      <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
         <Form.Control>
           {#snippet children({ props })}
             {@render popoverContent(props)}
@@ -208,7 +236,7 @@
 {:else}
   <!-- Standard version without modification tracking -->
   <Form.Field {form} {name}>
-    <Popover.Root bind:open>
+    <Popover.Root bind:open onOpenChange={() => (query.text = '')}>
       <Form.Control>
         {#snippet children({ props })}
           <Form.Label>{label}</Form.Label>

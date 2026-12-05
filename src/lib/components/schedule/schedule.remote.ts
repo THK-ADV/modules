@@ -1,31 +1,25 @@
 import {
   createScheduleEntries,
   deleteScheduleEntry,
-  fetchLecturerOptions,
-  fetchPOOptions,
+  fetchCourseDefaults,
   fetchScheduleEntriesByRange,
   fetchScheduleEntrySeriesOccurrences,
   updateScheduleEntry,
   updateScheduleEntrySeries
-} from '#lib/server/backend/calendar.js'
+} from '#lib/server/backend/calendar.ts'
+import { fetchPublishedExamEvents } from '#lib/server/backend/exam-entry.ts'
 import {
   createScheduleEntriesInputSchema,
   scheduleEntriesRangeInputSchema,
   updateScheduleEntryInputSchema
-} from '#lib/schemas/schedule.js'
+} from '#lib/schemas/schedule.ts'
 import { command, getRequestEvent, query } from '$app/server'
 import { z } from 'zod/v4'
 
-/** Fetches the lecturers for a given module */
-export const getLecturers = query(z.string().trim().min(1), async (module) => {
+/** Fetches the lecturers and POs a new entry of the course starts with */
+export const getCourseDefaults = query(z.uuid(), async (course) => {
   const { fetch } = getRequestEvent()
-  return fetchLecturerOptions(fetch, module)
-})
-
-/** Fetches the POs for a given module */
-export const getPOs = query(z.string().trim().min(1), async (module) => {
-  const { fetch } = getRequestEvent()
-  return fetchPOOptions(fetch, module)
+  return fetchCourseDefaults(fetch, course)
 })
 
 /** Fetches live schedule entries for a given date range */
@@ -34,6 +28,15 @@ export const fetchLiveScheduleEntries = query(
   async ({ start, end, bypassCache }) => {
     const { fetch } = getRequestEvent()
     return fetchScheduleEntriesByRange(fetch, start, end, bypassCache)
+  }
+)
+
+/** Fetches published exam appointments overlapping the range of epoch milliseconds */
+export const fetchPublishedExamEntries = query(
+  z.object({ start: z.number().int(), end: z.number().int() }),
+  async ({ start, end }) => {
+    const { fetch } = getRequestEvent()
+    return fetchPublishedExamEvents(fetch, start, end)
   }
 )
 

@@ -1,8 +1,9 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
-  import { routeLabels } from '#lib/routes.js'
-  import type { User, UserInfo } from '#lib/auth.js'
+  import { routeLabels } from '#lib/routes.ts'
+  import type { User } from '#lib/auth.ts'
+  import type { UserInfo } from '#lib/schemas/user-info.ts'
   import * as Avatar from '#lib/components/ui/avatar/index.js'
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
   import * as Sidebar from '#lib/components/ui/sidebar/index.js'

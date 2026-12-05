@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { Button } from '#lib/components/ui/button/index.js'
-  import type { ModuleReviewItem } from '#lib/types/review-request.js'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import type { ModuleReviewItem } from '#lib/schemas/module-review.ts'
   import { Eye } from '@lucide/svelte'
 
   let { items, moduleId }: { items: ModuleReviewItem[]; moduleId: string } = $props()

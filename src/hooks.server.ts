@@ -1,7 +1,7 @@
 import { dev } from '$app/env'
 import type { RouteId } from '$app/types'
 import { BACKEND_URL_PREFIX } from '$app/env/private'
-import { getValidAccessToken } from '#lib/server/auth.js'
+import { getValidAccessToken } from '#lib/server/auth.ts'
 import { redirect } from '@sveltejs/kit'
 import type { Handle } from '@sveltejs/kit/hooks'
 
@@ -34,6 +34,8 @@ const protectedRoutePrefixes = [
   '/studyprogram',
   '/planning/schedule',
   '/planning/bookings',
+  '/planning/exam',
+  '/invigilations',
   '/settings',
   '/core-data',
   '/permissions',

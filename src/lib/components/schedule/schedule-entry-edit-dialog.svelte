@@ -2,27 +2,28 @@
   // Note(BK4A9F): Structural and semantic twin of Note(BK4A9F) in
   // booking-edit-dialog.svelte. Keep dialog chrome, create/edit/duplicate
   // modes, form/repeat/save/delete flow, and field layout in sync. Domain-specific
-  // differences (always-module entries, no title/note/metadata) are expected.
+  // differences (always-course entries, no title/note/metadata) are expected.
   import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
-  import { ModuleSingleSelect } from '#lib/components/module-filter/index.js'
+  import { ModuleSingleSelect } from '#lib/components/module-filter/index.ts'
   import * as Dialog from '#lib/components/ui/dialog/index.js'
   import { Label } from '#lib/components/ui/label/index.js'
   import { Separator } from '#lib/components/ui/separator/index.js'
   import { Switch } from '#lib/components/ui/switch/index.js'
   import * as Tooltip from '#lib/components/ui/tooltip/index.js'
-  import { getErrorMessage } from '#lib/errors.js'
-  import { scheduleEntryFormSchema, type ScheduleEntryFormData } from '#lib/schemas/schedule.js'
-  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.js'
+  import { getErrorMessage } from '#lib/errors.ts'
   import {
     arraysEqual,
     clonePOs,
     mergePOs,
     posEqual,
+    scheduleEntryFormSchema,
     type ScheduleEntryCreate,
     type ScheduleEntryEdit,
+    type ScheduleEntryFormData,
     type ScheduleEntryUpdateScope,
     type SeriesOccurrence
-  } from '#lib/types/schedule.js'
+  } from '#lib/schemas/schedule.ts'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import { fromDate, getLocalTimeZone, type DateValue } from '@internationalized/date'
   import { Copy, Trash2, TriangleAlert } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'
@@ -31,7 +32,7 @@
   import DateTimePicker from '../forms/date-time-picker.svelte'
   import MultiSelectCombobox from '../multi-select-combobox.svelte'
   import Calendar from '../ui/calendar/calendar.svelte'
-  import { getLecturers, getPOs } from './schedule.remote'
+  import { getCourseDefaults } from './schedule.remote'
   import ScheduleEntryPoField from './schedule-entry-po-field.svelte'
   import ScheduleEntryUpdateScopeDialog from './schedule-entry-update-scope-dialog.svelte'
 
@@ -69,7 +70,7 @@
 
   function hasActualChanges(lhs: ScheduleEntryCreate, rhs: ScheduleEntryEdit): boolean {
     return (
-      lhs.module !== rhs.module ||
+      lhs.course !== rhs.course ||
       !arraysEqual(lhs.rooms, rhs.rooms) ||
       lhs.courseType !== rhs.courseType ||
       !posEqual(lhs.po, mergePOs(rhs.po)) ||
@@ -84,7 +85,7 @@
   ) {
     return superForm(
       {
-        module: entry?.module ?? '',
+        course: entry?.course ?? '',
         rooms: entry?.rooms ?? [],
         courseType: entry?.courseType ?? '',
         pos: mergePOs(entry?.po ?? []),
@@ -99,8 +100,8 @@
         dataType: 'json',
         validators: zod4(scheduleEntryFormSchema),
         onChange: async (event) => {
-          if (event.paths.includes('module')) {
-            await prefillForm(event.get('module'))
+          if (event.paths.includes('course')) {
+            await prefillForm(event.get('course'))
           }
         }
       }
@@ -165,16 +166,16 @@
       case 'create':
         return 'Neuer Eintrag'
       case 'duplicate': {
-        const module = schedulePlanningFilter.modules.find((m) => m.id === mode.entry.module)
-        if (module) {
-          return `"${module.label}" duplizieren`
+        const course = schedulePlanningFilter.courses.find((c) => c.id === mode.entry.course)
+        if (course) {
+          return `"${course.label}" duplizieren`
         }
         return 'Eintrag duplizieren'
       }
       case 'edit': {
-        const module = schedulePlanningFilter.modules.find((m) => m.id === mode.entry.module)
-        if (module) {
-          return `"${module.label}" bearbeiten`
+        const course = schedulePlanningFilter.courses.find((c) => c.id === mode.entry.course)
+        if (course) {
+          return `"${course.label}" bearbeiten`
         }
         return 'Eintrag bearbeiten'
       }
@@ -184,9 +185,9 @@
   const description = $derived.by(() => {
     switch (mode.id) {
       case 'create':
-        return 'Neuen Stundenplan-Eintrag anlegen.'
+        return 'Neuen Veranstaltungstermin anlegen.'
       case 'duplicate':
-        return 'Neuen Stundenplan-Eintrag basierend auf dem ausgewählten Modul anlegen.'
+        return 'Neuen Veranstaltungstermin basierend auf der ausgewählten Veranstaltung anlegen.'
       case 'edit':
         return 'Bestehenden Eintrag bearbeiten und anpassen.'
     }
@@ -230,7 +231,7 @@
   ): ScheduleEntryCreate {
     return {
       seriesId,
-      module: formData.module,
+      course: formData.course,
       rooms: [...formData.rooms],
       courseType: formData.courseType,
       po: clonePOs(formData.pos),
@@ -417,18 +418,15 @@
 
   let poDialogOpen = $state(false)
 
-  /** Prefills the form with the lecturers and POs for the given module */
-  async function prefillForm(module: string) {
+  /** Prefills the form with the lecturers and POs of the given course */
+  async function prefillForm(course: string) {
+    $formData.lecturer = []
+    $formData.pos = []
     try {
-      $formData.lecturer = []
-      $formData.pos = []
-
-      const [lecturer, pos] = await Promise.allSettled([getLecturers(module), getPOs(module)])
-      if (lecturer.status === 'fulfilled' && $formData.module === module) {
-        $formData.lecturer = lecturer.value
-      }
-      if (pos.status === 'fulfilled' && $formData.module === module) {
-        $formData.pos = mergePOs(pos.value)
+      const { lecturers, pos } = await getCourseDefaults(course)
+      if ($formData.course === course) {
+        $formData.lecturer = lecturers
+        $formData.pos = mergePOs(pos)
       }
     } catch {
       // Just swallow the error, it's not critical
@@ -537,16 +535,17 @@
       class="dialog-body-scroll min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain pr-1"
     >
       <div class="space-y-4 py-2">
-        <!-- Module -->
+        <!-- Course -->
         <ModuleSingleSelect
           disabled={mode.id !== 'create'}
           {form}
           {errors}
-          name="module"
-          label="Modul"
-          placeholder="Modul auswählen…"
-          options={schedulePlanningFilter.modules}
-          bind:value={$formData.module}
+          name="course"
+          label="Veranstaltung"
+          placeholder="Veranstaltung auswählen…"
+          searchPlaceholder="Veranstaltung suchen…"
+          options={schedulePlanningFilter.courses}
+          bind:value={$formData.course}
         />
 
         <!-- Lecturer -->

@@ -3,6 +3,7 @@
     form: any // eslint-disable-line @typescript-eslint/no-explicit-any
     name: string // name of the field in the form
     studyPrograms: StudyProgram[]
+    genericModules: GenericModule[]
     value: POOptional[]
     modificationStatus?: ModificationStatus // optional modification tracking
   }
@@ -15,22 +16,27 @@
   import * as Dialog from '#lib/components/ui/dialog/index.js'
   import * as Form from '#lib/components/ui/form/index.js'
   import * as Table from '#lib/components/ui/table/index.js'
-  import { fmtStudyProgram } from '#lib/formats.js'
-  import { electiveStudyProgramRelationFormSchema } from '#lib/schemas/module.js'
-  import { moduleUpdateState } from '#lib/stores/store.svelte.js'
-  import type { ModificationStatus } from '#lib/types/module-draft-keys.js'
-  import { getFieldHighlightClasses } from '#lib/types/module-draft-keys.js'
-  import type { POOptional } from '#lib/types/module-protocol.js'
-  import { getFullPOId, type StudyProgram } from '#lib/types/study-program.js'
+  import { fmtStudyProgram } from '#lib/formats.ts'
+  import { electiveStudyProgramRelationFormSchema } from '#lib/schemas/module.ts'
+  import type { GenericModule } from '#lib/schemas/module-options.ts'
+  import type { ModificationStatus } from '#lib/components/forms/module-draft-keys.ts'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
+  import type { POOptional } from '#lib/schemas/module-protocol.ts'
+  import { getFullPOId, type StudyProgram } from '#lib/schemas/study-program.ts'
   import { SquarePen, Plus, Trash2 } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'
   import { zod4Client } from 'sveltekit-superforms/adapters'
   import ModificationIndicator from '../modification-indicator.svelte'
   import { createSemesterOptions, showPO, showRecommendedSemester } from './forms'
 
-  let { form, name, studyPrograms, value = $bindable(), modificationStatus }: Props = $props()
-
-  const genericModules = moduleUpdateState.genericModules
+  let {
+    form,
+    name,
+    studyPrograms,
+    genericModules,
+    value = $bindable(),
+    modificationStatus
+  }: Props = $props()
 
   const studyProgramsWithGenericModules = $derived(
     studyPrograms.filter((sp) => {

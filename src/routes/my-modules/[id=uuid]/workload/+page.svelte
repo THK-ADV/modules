@@ -2,11 +2,10 @@
   import ModificationIndicator from '#lib/components/modification-indicator.svelte'
   import * as Form from '#lib/components/ui/form/index.js'
   import { Input } from '#lib/components/ui/input/index.js'
-  import { getPOsWithIds } from '#lib/http.js'
-  import { getFieldHighlightClasses } from '#lib/types/module-draft-keys.js'
-  import { onMount } from 'svelte'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import type { PageProps } from './$types'
   import { getModuleFormContext } from '../context'
+  import { getEctsFactors } from './ects-factors.remote'
 
   const { data }: PageProps = $props()
 
@@ -23,26 +22,10 @@
   const form = getModuleFormContext()
   const { form: formData, errors } = form
 
-  let ectsFactors: number[] = $state([])
-
-  // fetch all ECTS factors from the POs that are linked to the module
-  onMount(async () => {
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const factors = new Set<number>()
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const pos = new Set<string>()
-    for (const { po } of $formData.po.mandatory) {
-      pos.add(po)
-    }
-    for (const { po } of $formData.po.optional) {
-      pos.add(po)
-    }
-    const posWithECTSFactor = await getPOsWithIds(Array.from(pos))
-    for (const { ectsFactor } of posWithECTSFactor) {
-      factors.add(ectsFactor)
-    }
-    ectsFactors = factors.size > 0 ? Array.from(factors) : [30] // fallback to 30 if no POs are linked to the module
-  })
+  // ECTS factors of the POs that are linked to the module
+  const ectsFactors = await getEctsFactors(
+    [...new Set([...$formData.po.mandatory, ...$formData.po.optional].map(({ po }) => po))].sort()
+  )
 
   const total = $derived(
     $formData.workload.lecture +
@@ -188,7 +171,7 @@
     {#if consideredScheduleEntries.length > 0}
       <div class="bg-muted/50 rounded-md border p-4">
         <h4 class="text-foreground mb-2 text-sm font-medium">
-          Im Stundenplan berücksichtigte Einträge:
+          Im Veranstaltungsplan berücksichtigte Einträge:
         </h4>
         <div class="flex flex-wrap gap-2">
           {#each consideredScheduleEntries as entry (entry)}
@@ -200,13 +183,14 @@
           {/each}
         </div>
         <p class="text-muted-foreground mt-2 text-xs">
-          Einträge mit einem Workload größer als 0 werden automatisch im Stundenplan berücksichtigt.
+          Einträge mit einem Workload größer als 0 werden automatisch im Veranstaltungsplan
+          berücksichtigt.
         </p>
       </div>
     {:else}
       <div class="bg-muted/50 rounded-md border p-4">
         <p class="text-muted-foreground text-sm">
-          Noch keine Einträge für den Stundenplan (alle Workload-Werte sind 0)
+          Noch keine Einträge für den Veranstaltungsplan (alle Workload-Werte sind 0)
         </p>
       </div>
     {/if}

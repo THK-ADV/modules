@@ -1,11 +1,8 @@
 <script lang="ts" module>
   import type { ExamEntryDraft, ExamOffer } from '#lib/schemas/exam-planning.ts'
 
-  /** Exam and phase a new appointment is prefilled with, e.g. from an offer or another appointment. */
-  export type ExamTarget = Pick<
-    ExamOffer,
-    'exam' | 'examName' | 'phase' | 'modules' | 'assessmentMethods'
-  >
+  /** Exam a new appointment is prefilled with, e.g. from an offer; it takes the plan's phase. */
+  export type ExamTarget = Pick<ExamOffer, 'exam' | 'examName' | 'modules' | 'assessmentMethods'>
 
   export type PanelMode =
     | { kind: 'create'; target: ExamTarget | null; slot?: { start: Date; end: Date } }
@@ -119,11 +116,10 @@
 
   const entry = $derived(mode.kind === 'edit' ? mode.entry : null)
   const initial = untrack(() => (mode.kind === 'create' ? mode.target : mode.entry))
-  /** Exam of the appointment; a new one may be any exam, whose phase the planner chooses. */
-  let target = $state<Omit<ExamTarget, 'phase'> | null>(
+  /** Exam of the appointment; a new one may be any exam, also one offered in another phase. */
+  let target = $state<ExamTarget | null>(
     untrack(() => (mode.kind === 'create' ? mode.target : null))
   )
-  let phaseId = $state<string | null>(initial?.phase ?? null)
 
   function timesOf(e: ExamEntryDraft | null): Times {
     if (!e)
@@ -201,9 +197,7 @@
 
   const timesDirty = $derived(!same(times, timesBase))
   const roomsDirty = $derived(!same(rooms, roomsBase))
-  const selectionDirty = $derived(
-    !entry && (target?.exam !== initial?.exam || phaseId !== (initial?.phase ?? null))
-  )
+  const selectionDirty = $derived(!entry && target?.exam !== initial?.exam)
   $effect(() => {
     dirty = timesDirty || roomsDirty || selectionDirty
   })
@@ -251,18 +245,13 @@
     const parsed = parseTimes()
     if (typeof parsed === 'string') return (timesError = parsed)
     if (!entry && !target) return (timesError = 'Eine Prüfung auswählen.')
-    if (!entry && !maps.phases.has(phaseId ?? ''))
-      return (timesError = 'Eine Prüfungsphase auswählen.')
     const setError = (m?: string) => (timesError = m)
     return run('times', setError, async () => {
       const submitted = $state.snapshot(times)
       let saved: ExamEntryDraft
       if (entry) saved = await updateExamEntry({ draftId, id: entry.id, times: parsed })
-      else if (target && phaseId)
-        saved = await createExamEntry({
-          draftId,
-          entry: { exam: target.exam, phase: phaseId, ...parsed }
-        })
+      else if (target)
+        saved = await createExamEntry({ draftId, entry: { exam: target.exam, ...parsed } })
       else return
       // The sent values count as saved; edits made while saving stay unsaved.
       if (same(times, submitted)) times = timesOf(saved)
@@ -510,8 +499,6 @@
     warning: 'text-amber-700 dark:text-amber-400',
     error: 'text-red-700 dark:text-red-400'
   }
-
-  const phaseLabel = (id: string) => maps.phases.get(id) ?? id
 </script>
 
 {#snippet actionLabel(action: Action, label: string, doneLabel: string)}
@@ -638,7 +625,6 @@
                     assessmentMethods: exam.assessmentMethods
                   }
                   times.assessmentMethod = preselectMethod(exam.assessmentMethods, preferredMethods)
-                  phaseId = null
                 }}
               />
               {#snippet pending()}
@@ -655,17 +641,6 @@
                 <p class="text-destructive text-sm" role="alert">{getErrorMessage(error)}</p>
               {/snippet}
             </svelte:boundary>
-          </div>
-          <div class="grid gap-2">
-            <Label for="exam-entry-phase">Prüfungsphase</Label>
-            <OptionPicker
-              id="exam-entry-phase"
-              class="w-full"
-              options={labels.examPhases}
-              selected={phaseId ? [phaseId] : []}
-              onSelect={(id) => (phaseId = id)}
-              label={phaseId ? phaseLabel(phaseId) : 'Prüfungsphase auswählen'}
-            />
           </div>
         {/if}
         <div class="grid gap-2">

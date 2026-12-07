@@ -10,6 +10,14 @@ export function semesterLabel(id: string, semesters: Semester[]): string {
   return semester ? fmtSemester(semester) : id
 }
 
+/** Semester and exam phase of a plan, e.g. `WiSe 2026/27, Prüfungsphase 1`. */
+export function examPlanTitle(
+  { examPlan, semester }: { examPlan: { phase: string }; semester: Semester },
+  phases: { id: string; label: string }[]
+): string {
+  return `${fmtSemester(semester)}, ${phases.find((p) => p.id === examPlan.phase)?.label ?? examPlan.phase}`
+}
+
 /** Chronological sort key of a semester id. */
 export function semesterOrder(id: string): number {
   const [kind, year] = id.split('_')

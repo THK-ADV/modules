@@ -15,6 +15,8 @@
   let { data }: PageProps = $props()
 
   const canEdit = $derived(data.userInfo?.hasExamPlanningPrivileges ?? false)
+  /** Whether the loaded plan is closed and thus read-only; unknown while loading. */
+  const closed = $derived(Boolean(getExamPlan(data.draftId).current?.examPlan.closedAt))
   const title = $derived(data.breadcrumbLabels['/planning/exam/[draftId]'])
 </script>
 
@@ -25,7 +27,7 @@
       <h1 class="text-3xl font-bold tracking-tight">Prüfungsplan {title}</h1>
     </div>
     <p class="text-muted-foreground text-sm">
-      {canEdit
+      {canEdit && !closed
         ? 'Prüfungen terminieren, Räume und Aufsichten zuordnen und den Stand im Semesterkalender veröffentlichen.'
         : 'Geplante Prüfungstermine mit Räumen und Aufsichten ansehen.'}
     </p>

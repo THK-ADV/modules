@@ -17,8 +17,8 @@ export type ExamListSettings = Pick<
 >
 
 const DEFAULT_PHASES: Record<string, string[]> = {
-  wise: ['wise_1', 'off_wise', 'off_schedule'],
-  sose: ['sose_1', 'sose_2', 'off_sose', 'off_schedule']
+  wise: ['wise_1', 'wise_2', 'lecture_free', 'in_course'],
+  sose: ['sose_1', 'sose_2', 'sose_3', 'lecture_free', 'in_course']
 }
 
 const EMPTY: DateRange = { start: null, end: null }

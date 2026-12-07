@@ -137,7 +137,7 @@
         name="examPhases"
         label="Prüfungsphasen"
         description="Gibt an, in welchen Phasen die Prüfung grundsätzlich angeboten wird. Ist nicht beschränkt auf das kommende Semester. Wird in den Prüfungslisten verwendet."
-        options={examPhases}
+        options={examPhases.filter((p) => !p.deprecated || $formData.examPhases.includes(p.id))}
         bind:value={$formData.examPhases}
         {errors}
         modificationStatus={examPhasesStatus}

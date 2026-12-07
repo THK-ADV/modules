@@ -45,6 +45,9 @@
     ).values()
   ])
 
+  /** Exams to plan; an exam offered in several phases counts once. */
+  const examCount = $derived(new Set(offers.map((o) => o.exam)).size)
+
   /** Distinct first examiners of the offers of one exam. */
   const examiners = (group: ExamOffer[]) =>
     [...new Map(group.flatMap((o) => o.firstExaminers).map((e) => [e.id, e.label])).values()].join(
@@ -110,7 +113,7 @@
   <div class="space-y-3 border-b p-4">
     <div class="flex flex-wrap items-baseline justify-between gap-x-3">
       <h2 id="exam-pool-title" class="text-base font-semibold">Prüfungen</h2>
-      <p class="text-muted-foreground text-xs">{offers.length} zu planen</p>
+      <p class="text-muted-foreground text-xs">{examCount} zu planen</p>
     </div>
     <div class="relative">
       <Search

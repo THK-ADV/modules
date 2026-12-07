@@ -138,53 +138,6 @@
     return array
   }
 
-  function createExamPhases({ examPhases }: ModuleDetail) {
-    let bothSose = 0
-    let bothOffSchedule = 0
-
-    for (const phase of examPhases) {
-      if (phase === 'sose_1' || phase === 'sose_2') {
-        bothSose++
-      }
-      if (phase === 'off_wise' || phase === 'off_sose') {
-        bothOffSchedule++
-      }
-    }
-
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const merged = new Set<string>()
-
-    for (const phase of examPhases) {
-      switch (phase) {
-        case 'sose_1':
-        case 'sose_2':
-          if (bothSose === 2) {
-            merged.add('sose')
-            break
-          } else {
-            merged.add(phase)
-            break
-          }
-        case 'off_wise':
-        case 'off_sose':
-          if (bothOffSchedule === 2) {
-            merged.add('off_schedule')
-            break
-          } else {
-            merged.add(phase)
-            break
-          }
-        default:
-          merged.add(phase)
-          break
-      }
-    }
-
-    const array = Array.from(merged)
-    array.sort((a, b) => a.localeCompare(b) * -1)
-    return array
-  }
-
   function formatIdentity(identity: Identity) {
     if (identity.kind === 'person') {
       return formatPerson(identity)
@@ -228,27 +181,6 @@
     }
   }
 
-  function examPhaseLabel(phase: string) {
-    switch (phase) {
-      case 'wise_1':
-        return 'Wintersemester (Jan.-Apr.)'
-      case 'sose_1':
-        return 'Sommersemester Phase 1 (Juli)'
-      case 'sose_2':
-        return 'Sommersemester Phase 2 (Sep.)'
-      case 'sose':
-        return 'Sommersemester Phase 1 (Juli) und 2 (Sep.)'
-      case 'off_wise':
-        return 'Außerhalb Prüfungswoche Wintersemester'
-      case 'off_sose':
-        return 'Außerhalb Prüfungswoche Sommersemester'
-      case 'off_schedule':
-        return 'Außerhalb der Prüfungswochen'
-      case 'none':
-        return 'Keine Angabe'
-    }
-  }
-
   function hasLinkToAssessmentMethodPage(assessment: Assessment) {
     return assessment.source === 'rpo'
   }
@@ -282,7 +214,9 @@
   } from '@lucide/svelte'
   import { renderMarkdown } from '#lib/markdown.ts'
   import { fmtDate } from '#lib/formats.ts'
+  import { browser } from '$app/env'
   import { resolve } from '$app/paths'
+  import { getExamPhases } from './module-preview.remote'
 
   const {
     module,
@@ -300,7 +234,6 @@
 
   const isGenericModule = $derived(module.moduleType.id === 'generic_module')
   const ectsFactors = $derived(createECTSFactors(module))
-  const examPhases = $derived(createExamPhases(module))
   const contact = $derived(createWorkloadContactHours(module))
   const degrees = $derived(createDegrees(module))
   const studyProgramsMandatory = $derived(createStudyPrograms(module.poMandatory))
@@ -747,11 +680,27 @@
 
           <div class="space-y-1">
             <div class="text-muted-foreground text-sm">Prüfungsphasen</div>
-            {#each examPhases as phase (phase)}
-              <p class="font-medium">{examPhaseLabel(phase)}</p>
-            {:else}
-              <p class="font-medium">Keine Angabe</p>
-            {/each}
+            {#snippet loadingPhases()}
+              <p class="text-muted-foreground text-sm" role="status">
+                Prüfungsphasen werden geladen …
+              </p>
+            {/snippet}
+            <svelte:boundary pending={browser ? loadingPhases : undefined}>
+              {@const phases = module.examPhases.length
+                ? await getExamPhases().catch(() => null)
+                : []}
+              {#if phases === null}
+                <p class="text-destructive text-sm" role="alert">
+                  Prüfungsphasen konnten nicht geladen werden.
+                </p>
+              {:else}
+                {#each phases.filter((p) => module.examPhases.includes(p.id)) as phase (phase.id)}
+                  <p class="font-medium">{phase.label}</p>
+                {:else}
+                  <p class="font-medium">Keine Angabe</p>
+                {/each}
+              {/if}
+            </svelte:boundary>
           </div>
 
           <div class="space-y-1">

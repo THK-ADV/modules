@@ -4,6 +4,8 @@ import {
   examEntryDraftSchema,
   examEntryUpdateSchema,
   examOfferSchema,
+  examPlanCreateSchema,
+  examPlanDetailSchema,
   examPlanSchema,
   examPlanningLabelSchemas,
   examPoolConfigSchema,
@@ -11,7 +13,6 @@ import {
   examRoomsUpdateSchema,
   invigilatorAssignmentSchema
 } from '#lib/schemas/exam-planning.ts'
-import { planDraftResponseSchema } from '#lib/schemas/plan-draft.ts'
 import { semesterSchema } from '#lib/schemas/semester.ts'
 import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { error } from '@sveltejs/kit'
@@ -24,8 +25,19 @@ const json = (method: string, body: unknown) => ({
   body: JSON.stringify(body)
 })
 const labelError = 'Stammdaten konnten nicht geladen werden'
-const semesterId = examPoolSelectionSchema.shape.semester
 const draftEntrySchema = z.object({ draftId: z.uuid(), id: z.uuid() })
+
+/** Exam phases that can be planned, i.e. all but `none`. */
+export const getExamPhases = query(async () => {
+  const { fetch } = getRequestEvent()
+  const phases = await fetchBackendJson(
+    fetch,
+    '/api/examPhases',
+    examPlanningLabelSchemas.examPhases,
+    labelError
+  )
+  return phases.filter((p) => p.id !== 'none')
+})
 
 /** Exam plans and the semesters of published exam lists as well as the current and next one. */
 export const getExamPlans = query(async () => {
@@ -34,7 +46,7 @@ export const getExamPlans = query(async () => {
     fetchBackendJson(
       fetch,
       plans,
-      z.array(planDraftResponseSchema),
+      z.array(examPlanSchema),
       'Prüfungspläne konnten nicht geladen werden'
     ),
     fetchBackendJson(
@@ -47,27 +59,21 @@ export const getExamPlans = query(async () => {
   return { plans: examPlans, semesters }
 })
 
-/** Creates the exam plan of the semester and returns its id, as the backend responds without one. */
-export const createExamPlan = command(semesterId, async (semester) => {
+/** Creates the exam plan of the semester and exam phase and returns its id. */
+export const createExamPlan = command(examPlanCreateSchema, async (input) => {
   const { fetch } = getRequestEvent()
-  await fetchBackend(
-    fetch,
-    plans,
-    'Prüfungsplan konnte nicht angelegt werden',
-    json('POST', { semester })
-  )
   const created = await fetchBackendJson(
     fetch,
-    `${plans}?${new URLSearchParams({ semester })}`,
-    z.array(planDraftResponseSchema),
-    'Prüfungsplan konnte nicht geladen werden'
+    plans,
+    examPlanSchema,
+    'Prüfungsplan konnte nicht angelegt werden',
+    json('POST', input)
   )
   await getExamPlans().refresh()
-  if (!created[0]) error(404, 'Der angelegte Prüfungsplan wurde nicht gefunden')
-  return created[0].id
+  return created.id
 })
 
-/** Deletes an exam plan that was never published. */
+/** Deletes an exam plan that was never published nor closed. */
 export const deleteExamPlan = command(z.uuid(), async (id) => {
   const { fetch } = getRequestEvent()
   const resp = await fetchBackend(
@@ -78,7 +84,7 @@ export const deleteExamPlan = command(z.uuid(), async (id) => {
     [409]
   )
   if (resp.status === 409)
-    error(409, 'Ein veröffentlichter Prüfungsplan kann nicht gelöscht werden')
+    error(409, 'Ein veröffentlichter oder abgeschlossener Prüfungsplan kann nicht gelöscht werden')
   await getExamPlans().refresh()
 })
 
@@ -87,18 +93,27 @@ export const getExamPlan = query(z.uuid(), async (id) => {
   return fetchBackendJson(
     fetch,
     `${plans}/${id}`,
-    examPlanSchema,
+    examPlanDetailSchema,
     'Prüfungsplan konnte nicht geladen werden'
   )
 })
 
-/** Publishes the current state; the plan stays editable and can be published again. */
+/** Publishes the current state; an open plan stays editable and can be published again. */
 export const publishExamPlan = command(z.uuid(), async (id) => {
   const { fetch } = getRequestEvent()
   await fetchBackend(fetch, `${plans}/${id}/publish`, 'Veröffentlichung fehlgeschlagen', {
     method: 'POST'
   })
   await getExamPlan(id).refresh()
+})
+
+/** Closes a plan without unpublished changes for good, which makes it read-only. */
+export const closeExamPlan = command(z.uuid(), async (id) => {
+  const { fetch } = getRequestEvent()
+  await fetchBackend(fetch, `${plans}/${id}/close`, 'Abschließen fehlgeschlagen', {
+    method: 'POST'
+  })
+  await Promise.all([getExamPlan(id).refresh(), getExamPlans().refresh()])
 })
 
 /** Pool configuration shared by all users of the plan. */
@@ -127,16 +142,19 @@ export const saveExamPoolConfig = command(
   }
 )
 
-/** Published exams selected by the configuration that have no appointment yet, the whole semester for empty lists. */
-export const getExamPool = query(examPoolSelectionSchema, async (config) => {
-  const { fetch } = getRequestEvent()
-  return fetchBackendJson(
-    fetch,
-    `/auth-api/examPool?${new URLSearchParams({ config: JSON.stringify(config) })}`,
-    z.array(examOfferSchema),
-    'Prüfungen konnten nicht geladen werden'
-  )
-})
+/** Published exams selected by the configuration that have no appointment in the plan yet, all for empty lists. */
+export const getExamPool = query(
+  z.object({ draftId: z.uuid(), selection: examPoolSelectionSchema }),
+  async ({ draftId, selection }) => {
+    const { fetch } = getRequestEvent()
+    return fetchBackendJson(
+      fetch,
+      `${plans}/${draftId}/examPool?${new URLSearchParams({ config: JSON.stringify(selection) })}`,
+      z.array(examOfferSchema),
+      'Prüfungen konnten nicht geladen werden'
+    )
+  }
+)
 
 /** All appointments of the plan; one semester is small enough to load at once. */
 export const getExamEntries = query(z.uuid(), async (id) => {
@@ -230,7 +248,7 @@ export const getExamPlanningLabels = query(async () => {
   const { fetch } = getRequestEvent()
   const [examPhases, assessmentMethods, identities, wmas, rooms, studyPrograms] = await Promise.all(
     [
-      fetchBackendJson(fetch, '/api/examPhases', examPlanningLabelSchemas.examPhases, labelError),
+      getExamPhases(),
       fetchBackendJson(
         fetch,
         '/api/assessmentMethods?source=rpo',
@@ -259,7 +277,7 @@ export const getExamPlanningLabels = query(async () => {
     ]
   )
   return {
-    examPhases: examPhases.filter((p) => p.id !== 'none'),
+    examPhases,
     assessmentMethods,
     identities,
     persons: identities.flatMap((i) => ('firstname' in i ? [i] : [])),

@@ -5,7 +5,7 @@
   import { CalendarClock } from '@lucide/svelte'
   import type { PageProps } from './$types'
   import ExamPlanList from './(components)/exam-plan-list.svelte'
-  import { getExamPlans } from './exam-planning.remote'
+  import { getExamPhases, getExamPlans } from './exam-planning.remote'
 
   let { data }: PageProps = $props()
 
@@ -19,8 +19,8 @@
       <h1 class="text-3xl font-bold tracking-tight">Prüfungsplanung</h1>
     </div>
     <p class="text-muted-foreground text-sm">
-      Prüfungstermine eines Semesters aus den veröffentlichten Prüfungslisten planen und im
-      Semesterkalender veröffentlichen.
+      Prüfungstermine je Semester und Prüfungsphase aus den veröffentlichten Prüfungslisten planen,
+      im Semesterkalender veröffentlichen und nach der Prüfungsphase abschließen.
     </p>
   </div>
 {/snippet}
@@ -50,9 +50,7 @@
         <Button
           variant="outline"
           onclick={() => {
-            void getExamPlans()
-              .refresh()
-              .catch(() => {})
+            void Promise.allSettled([getExamPlans().refresh(), getExamPhases().refresh()])
             reset()
           }}
         >

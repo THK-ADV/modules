@@ -59,7 +59,7 @@ export const getExaminationOptions = query(async () => {
   ])
   return {
     assessmentMethods,
-    examPhases: examPhases.sort((a, b) => a.label.localeCompare(b.label))
+    examPhases
   }
 })
 

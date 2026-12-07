@@ -28,8 +28,10 @@
     Check,
     CloudUpload,
     LoaderCircle,
+    Lock,
     Upload,
-    UserRoundCheck
+    UserRoundCheck,
+    X
   } from '@lucide/svelte'
   import { settled, untrack, type Snippet } from 'svelte'
   import { MediaQuery } from 'svelte/reactivity'
@@ -39,6 +41,7 @@
     getExamPlanningLabels,
     getExamPool,
     getExamPoolConfig,
+    closeExamPlan,
     createExamEntry,
     publishExamPlan,
     saveExamPoolConfig,
@@ -47,6 +50,7 @@
   import ExamEntryPanel, { type ExamTarget, type PanelMode } from './exam-entry-panel.svelte'
   import {
     berlinInstant,
+    examPlanTitle,
     labelMaps,
     offerKey,
     openPositions,
@@ -89,13 +93,15 @@
       getExamEntries(draftId)
     ])
   )
-  const poolSelection = $derived({
-    semester: config.semester,
-    phases: config.phases,
-    assessmentMethods: config.assessmentMethods
+  const poolQuery = $derived({
+    draftId,
+    selection: { phases: config.phases, assessmentMethods: config.assessmentMethods }
   })
-  /** Published offers of the selection that have no appointment yet. */
-  const pool = $derived(await getExamPool(poolSelection))
+  /** Published offers of the selection that have no appointment in the plan yet. */
+  const pool = $derived(await getExamPool(poolQuery))
+  const closedAt = $derived(plan.examPlan.closedAt)
+  /** A closed plan is read-only for everyone. */
+  const editable = $derived(canEdit && closedAt === null)
   const maps = $derived(labelMaps(labels))
   /** Invigilations per person over all appointments of the plan, one per appointment and room. */
   const duties = $derived.by(() => {
@@ -125,6 +131,8 @@
       )?.start ??
       plan.semester.start
   )
+  /** Whether the plan was editable on loading; a later read-only remount keeps the shown date instead. */
+  const loadedEditable = untrack(() => editable)
 
   let calendar = $state<ReturnType<typeof Calendar>>()
   let errorMessage = $state<string>()
@@ -188,6 +196,17 @@
     })
   })
 
+  // Closing the plan, here or elsewhere and found on refreshing, discards unsaved edits: a new appointment's form
+  // closes and an opened appointment remounts read-only.
+  $effect.pre(() => {
+    if (editable) return
+    untrack(() => {
+      dirty = false
+      if (mode?.kind === 'create') mode = null
+      panelKey++
+    })
+  })
+
   /** Opens another panel, asking first if the current one has unsaved changes. */
   function openPanel(next: PanelMode | null) {
     if (next?.kind === 'edit' && next.entry.id === editedId) return
@@ -213,7 +232,7 @@
 
   /** A new or deleted appointment takes its offer out of the pool or puts it back. */
   function refreshPool() {
-    getExamPool(poolSelection)
+    getExamPool(poolQuery)
       .refresh()
       .catch((error) => (errorMessage = getErrorMessage(error)))
   }
@@ -277,7 +296,6 @@
         draftId,
         entry: {
           exam: offer.exam,
-          phase: offer.phase,
           start: start.toISOString(),
           end: end.toISOString(),
           expectedParticipants: null,
@@ -321,7 +339,7 @@
       getExamPlan(draftId).refresh(),
       getExamPoolConfig(draftId).refresh(),
       getExamEntries(draftId).refresh(),
-      getExamPool(poolSelection).refresh()
+      getExamPool(poolQuery).refresh()
     ])
 
   let publishOpen = $state(false)
@@ -342,6 +360,41 @@
       publishing = false
     }
   }
+
+  let closeOpen = $state(false)
+  let closeContent = $state<HTMLElement | null>(null)
+  let closing = $state(false)
+
+  /** Closes the plan for good; the refreshed plan turns the editor read-only. */
+  async function close() {
+    if (closing) return
+    closing = true
+    closeOpen = false
+    try {
+      await closeExamPlan(draftId)
+    } catch (error) {
+      errorMessage = getErrorMessage(error)
+    } finally {
+      closing = false
+    }
+  }
+
+  /** What closing ends and what it keeps, as plain statements rather than choices. */
+  const lost = [
+    'Termine anlegen, verschieben oder löschen',
+    'Räume und Aufsichten ändern',
+    'Einstellungen ändern',
+    'Erneut veröffentlichen'
+  ]
+  const kept = $derived([
+    ...(entries.length
+      ? [
+          `${plural(entries.length, 'Termin', 'Termine')} im Semesterkalender`,
+          'Eingeteilte Aufsichten bei den Aufsichtspersonen'
+        ]
+      : []),
+    'Der Plan zum Ansehen'
+  ])
 
   const withoutRoom = $derived(entries.filter((e) => !e.rooms.length).length)
   const openInvigilations = $derived(
@@ -366,7 +419,7 @@
     offers={pool}
     {maps}
     studyPrograms={labels.studyPrograms}
-    {canEdit}
+    canEdit={editable}
     onCreate={(offer: ExamOffer) => create(offer)}
   />
 {/snippet}
@@ -381,7 +434,7 @@
         {maps}
         {duties}
         preferredMethods={config.assessmentMethods}
-        {canEdit}
+        canEdit={editable}
         {closable}
         bind:dirty
         onClose={() => openPanel(null)}
@@ -418,12 +471,14 @@
           <div
             class="bg-background flex size-10 shrink-0 items-center justify-center rounded-lg border"
           >
-            {#if plan.planDraft.publishedAt !== null && !plan.hasUnpublishedChanges}
+            {#if closedAt !== null}
+              <Lock class="text-muted-foreground size-5" aria-hidden="true" />
+            {:else if plan.examPlan.publishedAt !== null && !plan.hasUnpublishedChanges}
               <CircleCheck
                 class="size-5 text-emerald-700 dark:text-emerald-400"
                 aria-hidden="true"
               />
-            {:else if plan.planDraft.publishedAt !== null}
+            {:else if plan.examPlan.publishedAt !== null}
               <CloudUpload class="size-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />
             {:else}
               <CalendarClock class="text-muted-foreground size-5" aria-hidden="true" />
@@ -444,10 +499,17 @@
               {/if}
             </h2>
             <p class="text-muted-foreground text-sm">
-              {#if plan.planDraft.publishedAt === null}
+              {#if closedAt !== null}
+                Abgeschlossen am {fmtDateTime(closedAt)}, nur noch lesbar
+              {:else if plan.examPlan.publishedAt === null}
                 Noch nicht veröffentlicht
               {:else}
-                Zuletzt veröffentlicht am {fmtDateTime(plan.planDraft.publishedAt)}
+                Zuletzt veröffentlicht am {fmtDateTime(plan.examPlan.publishedAt)}
+              {/if}
+              {#if editable && plan.hasUnpublishedChanges}
+                <span class="block text-xs">
+                  Abschließen ist erst nach dem Veröffentlichen der Änderungen möglich.
+                </span>
               {/if}
             </p>
           </div>
@@ -459,9 +521,9 @@
             href={resolve('/planning/exam/[draftId]/invigilation', { draftId })}
           >
             <UserRoundCheck aria-hidden="true" />
-            {canEdit ? 'Aufsichten einteilen' : 'Aufsichten'}
+            {editable ? 'Aufsichten einteilen' : 'Aufsichten'}
           </Button>
-          {#if canEdit}
+          {#if editable}
             <ExamPoolSettings
               {config}
               phases={labels.examPhases}
@@ -487,6 +549,14 @@
                 </span>
               </span>
             </Button>
+            {#if !plan.hasUnpublishedChanges}
+              <Button variant="outline" onclick={() => (closeOpen = true)}>
+                {#if closing}<LoaderCircle class="animate-spin" aria-hidden="true" />{:else}<Lock
+                    aria-hidden="true"
+                  />{/if}
+                Abschließen
+              </Button>
+            {/if}
           {/if}
         </div>
       </section>
@@ -498,17 +568,20 @@
       {/if}
 
       <div class="min-h-[60vh]">
-        <Calendar
-          bind:this={calendar}
-          {events}
-          {initialDate}
-          editableSource="exam"
-          {onEventClick}
-          onDateSelect={canEdit ? onDateSelect : undefined}
-          onEventDrop={canEdit ? onMove : undefined}
-          onEventResize={canEdit ? onMove : undefined}
-          onExternalDrop={canEdit ? onOfferDrop : undefined}
-        />
+        <!-- The calendar takes its interactions on mounting, so closing the plan remounts it read-only. -->
+        {#key editable}
+          <Calendar
+            bind:this={calendar}
+            {events}
+            initialDate={editable === loadedEditable ? initialDate : undefined}
+            editableSource="exam"
+            {onEventClick}
+            onDateSelect={editable ? onDateSelect : undefined}
+            onEventDrop={editable ? onMove : undefined}
+            onEventResize={editable ? onMove : undefined}
+            onExternalDrop={editable ? onOfferDrop : undefined}
+          />
+        {/key}
       </div>
     </Resizable.Pane>
 
@@ -602,6 +675,70 @@
     <Dialog.Footer class="gap-2">
       <Button variant="outline" onclick={() => (publishOpen = false)}>Abbrechen</Button>
       <Button onclick={publish}><Upload aria-hidden="true" /> Veröffentlichen</Button>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>
+
+{#snippet effects(title: string, items: string[], ok: boolean)}
+  <section class="space-y-3">
+    <h3 class="text-base font-semibold">{title}</h3>
+    <ul class="space-y-2 text-sm">
+      {#each items as item (item)}
+        <li class="flex items-start gap-2">
+          {#if ok}
+            <Check
+              class="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
+              aria-hidden="true"
+            />
+          {:else}
+            <X class="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {/if}
+          {item}
+        </li>
+      {/each}
+    </ul>
+  </section>
+{/snippet}
+
+<Dialog.Root bind:open={closeOpen}>
+  <Dialog.Content
+    class="flex max-h-[90dvh] flex-col gap-0 p-0 sm:max-w-2xl"
+    bind:ref={closeContent}
+    onOpenAutoFocus={(e) => {
+      e.preventDefault()
+      closeContent?.focus()
+    }}
+  >
+    <Dialog.Header class="border-b px-6 py-4 pr-12">
+      <Dialog.Title>Prüfungsplan abschließen</Dialog.Title>
+      <Dialog.Description>{examPlanTitle(plan, labels.examPhases)}</Dialog.Description>
+    </Dialog.Header>
+    <div class="space-y-8 overflow-y-auto px-6 py-6">
+      <div
+        class="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-200"
+      >
+        <Lock class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+        <div class="space-y-1">
+          <p class="font-semibold">Abschließen lässt sich nicht rückgängig machen.</p>
+          <p class="text-sm">
+            Der Plan wird endgültig festgeschrieben. Danach kann ihn niemand mehr öffnen, ändern
+            oder löschen.
+          </p>
+        </div>
+      </div>
+      <div class="grid gap-8 sm:grid-cols-2">
+        {@render effects('Danach nicht mehr möglich', lost, false)}
+        {@render effects('Bleibt erhalten', kept, true)}
+      </div>
+      {#if dirty}
+        <p class="text-sm text-red-700 dark:text-red-400">
+          Nicht gespeicherte Änderungen im geöffneten Termin gehen verloren.
+        </p>
+      {/if}
+    </div>
+    <Dialog.Footer class="gap-2 border-t px-6 py-4">
+      <Button variant="outline" onclick={() => (closeOpen = false)}>Abbrechen</Button>
+      <Button onclick={close}><Lock aria-hidden="true" /> Endgültig abschließen</Button>
     </Dialog.Footer>
   </Dialog.Content>
 </Dialog.Root>

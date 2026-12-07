@@ -68,7 +68,11 @@
     const semester = data.semesters.find((s) => s.id === config.semester)
     return semester ? fmtSemester(semester) : config.semester
   })
-  const phases = $derived(data.labels.examPhases.filter((p) => p.id !== 'none'))
+  const phases = $derived(
+    data.labels.examPhases.filter(
+      (p) => p.id !== 'none' && (!p.deprecated || config.examPhases.includes(p.id))
+    )
+  )
   const selectedPhases = $derived(phases.filter((p) => config.examPhases.includes(p.id)))
   const standardPeriods = $derived(
     selectedPhases.filter((p) => isComplete(config.registrationPeriods[p.id])).length

@@ -24,7 +24,12 @@
     Trash2
   } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
-  import { createExamPlan, deleteExamPlan, getExamPlans } from '../exam-planning.remote'
+  import {
+    createExamPlan,
+    deleteExamPlan,
+    getExamPhases,
+    getExamPlans
+  } from '../exam-planning.remote'
   import { semesterLabel, semesterOrder } from './exam-planning'
   import { plural } from '#lib/formats.ts'
   import { stateBadge } from '#lib/utils.ts'
@@ -32,21 +37,40 @@
 
   let { header, canEdit }: { header: Snippet; canEdit: boolean } = $props()
 
-  const data = $derived(await getExamPlans())
+  const [data, phases] = $derived(await Promise.all([getExamPlans(), getExamPhases()]))
+  const phaseLabel = (id: string) => phases.find((p) => p.id === id)?.label ?? id
+  // Stable sort, so the phases of a semester keep the backend's order.
   const rows = $derived(
     data.plans
-      .map((plan) => ({ ...plan, label: semesterLabel(plan.semester, data.semesters) }))
+      .map((plan) => ({
+        ...plan,
+        semesterLabel: semesterLabel(plan.semester, data.semesters),
+        phaseLabel: phaseLabel(plan.phase)
+      }))
       .toSorted((a, b) => semesterOrder(b.semester) - semesterOrder(a.semester))
   )
   const published = $derived(rows.filter((row) => row.publishedAt !== null).length)
-  const available = $derived(
-    data.semesters.filter((s) => !data.plans.some((plan) => plan.semester === s.id)).toReversed()
-  )
+  /** Phases of a semester that have no plan yet, without deprecated ones. */
+  const freePhases = (semester: string) =>
+    phases.filter(
+      (p) => !p.deprecated && !data.plans.some((x) => x.semester === semester && x.phase === p.id)
+    )
+  const available = $derived(data.semesters.filter((s) => freePhases(s.id).length).toReversed())
 
   let createOpen = $state(false)
   let semester = $state<string>()
+  let phase = $state<string>()
   const selectedSemester = $derived(
     available.some((s) => s.id === semester) ? semester : available[0]?.id
+  )
+  const selectablePhases = $derived(selectedSemester ? freePhases(selectedSemester) : [])
+  /** The chosen phase, else the first one of the semester's kind, e.g. `sose_1` for `sose_2026`. */
+  const selectedPhase = $derived(
+    selectablePhases.find((p) => p.id === phase)?.id ??
+      (
+        selectablePhases.find((p) => p.id.startsWith(selectedSemester?.split('_')[0] ?? '')) ??
+        selectablePhases[0]
+      )?.id
   )
   let creating = $state(false)
   let deleting = $state<(typeof rows)[number]>()
@@ -54,11 +78,11 @@
   let errorMessage = $state<string>()
 
   async function create() {
-    if (creating || !selectedSemester) return
+    if (creating || !selectedSemester || !selectedPhase) return
     creating = true
     errorMessage = undefined
     try {
-      const id = await createExamPlan(selectedSemester)
+      const id = await createExamPlan({ semester: selectedSemester, phase: selectedPhase })
       createOpen = false
       await goto(resolve('/planning/exam/[draftId]', { draftId: id }))
     } catch (error) {
@@ -107,7 +131,7 @@
         <p class="text-muted-foreground text-sm">
           {rows.length
             ? `${published} davon im Semesterkalender veröffentlicht`
-            : 'Je Semester gibt es einen gemeinsamen Prüfungsplan.'}
+            : 'Je Semester und Prüfungsphase gibt es einen gemeinsamen Prüfungsplan.'}
         </p>
       </div>
     </div>
@@ -134,7 +158,8 @@
             <div class="space-y-1">
               <h3 class="text-sm font-semibold">Neuen Prüfungsplan anlegen</h3>
               <p class="text-muted-foreground text-xs">
-                Geplant werden die Prüfungen aus den veröffentlichten Prüfungslisten des Semesters.
+                Geplant werden die Prüfungen aus den veröffentlichten Prüfungslisten des Semesters,
+                vorausgewählt die der Prüfungsphase.
               </p>
             </div>
             <div class="space-y-1.5">
@@ -154,7 +179,20 @@
                 </Select.Content>
               </Select.Root>
             </div>
-            <Button class="w-full" onclick={create} disabled={!selectedSemester}>
+            <div class="space-y-1.5">
+              <span id="exam-plan-phase" class="text-sm font-medium">Prüfungsphase</span>
+              <Select.Root type="single" value={selectedPhase} onValueChange={(v) => (phase = v)}>
+                <Select.Trigger class="w-full" aria-labelledby="exam-plan-phase">
+                  {selectedPhase ? phaseLabel(selectedPhase) : 'Prüfungsphase'}
+                </Select.Trigger>
+                <Select.Content>
+                  {#each selectablePhases as p (p.id)}
+                    <Select.Item value={p.id} label={p.label} />
+                  {/each}
+                </Select.Content>
+              </Select.Root>
+            </div>
+            <Button class="w-full" onclick={create} disabled={!selectedPhase}>
               {#if creating}<LoaderCircle class="animate-spin" aria-hidden="true" />{/if}
               Prüfungsplan anlegen
             </Button>
@@ -170,6 +208,7 @@
         <Table.Header>
           <Table.Row class="bg-muted/40 hover:bg-muted/40">
             <Table.Head scope="col" class="pl-6">Semester</Table.Head>
+            <Table.Head scope="col">Prüfungsphase</Table.Head>
             <Table.Head scope="col" class="hidden md:table-cell">Status</Table.Head>
             <Table.Head scope="col" class="hidden md:table-cell">Zuletzt bearbeitet</Table.Head>
             <Table.Head scope="col" class="pr-6"><span class="sr-only">Aktionen</span></Table.Head>
@@ -178,20 +217,22 @@
         <Table.Body>
           {#each rows as row (row.id)}
             {@const href = resolve('/planning/exam/[draftId]', { draftId: row.id })}
-            {@const stateLabel =
-              row.publishedAt === null ? 'Nicht veröffentlicht' : 'Veröffentlicht'}
+            {@const label = `${row.semesterLabel}, ${row.phaseLabel}`}
             <Table.Row>
               <Table.Cell class="py-4 pl-6 align-top whitespace-normal">
-                <a {href} class="font-medium hover:underline">{row.label}</a>
+                <a {href} class="font-medium hover:underline">{row.semesterLabel}</a>
                 <div
                   class="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-2 text-xs md:hidden"
                 >
-                  {@render badge(row.publishedAt !== null, stateLabel)}
+                  {@render badge(row)}
                   {fmtDateTime(row.updatedAt)}
                 </div>
               </Table.Cell>
+              <Table.Cell class="py-4 align-top text-sm whitespace-normal">
+                {row.phaseLabel}
+              </Table.Cell>
               <Table.Cell class="hidden py-4 align-top md:table-cell">
-                {@render badge(row.publishedAt !== null, stateLabel)}
+                {@render badge(row)}
               </Table.Cell>
               <Table.Cell class="text-muted-foreground hidden py-4 align-top text-sm md:table-cell">
                 {fmtDateTime(row.updatedAt)}
@@ -203,20 +244,20 @@
                     size="icon"
                     class="size-8"
                     {href}
-                    title={canEdit ? 'Bearbeiten' : 'Ansehen'}
-                    aria-label="{row.label} öffnen"
+                    title={canEdit && row.closedAt === null ? 'Bearbeiten' : 'Ansehen'}
+                    aria-label="{label} öffnen"
                   >
-                    {#if canEdit}<SquarePen aria-hidden="true" />{:else}<Eye
+                    {#if canEdit && row.closedAt === null}<SquarePen
                         aria-hidden="true"
-                      />{/if}
+                      />{:else}<Eye aria-hidden="true" />{/if}
                   </Button>
-                  {#if canEdit && row.publishedAt === null}
+                  {#if canEdit && row.publishedAt === null && row.closedAt === null}
                     <Button
                       variant="ghost"
                       size="icon"
                       class="size-8 text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
                       title="Löschen"
-                      aria-label="{row.label} löschen"
+                      aria-label="{label} löschen"
                       onclick={() => (deleting = row)}
                     >
                       <Trash2 aria-hidden="true" />
@@ -235,7 +276,7 @@
           <Empty.Title class="text-sm">Keine Prüfungspläne</Empty.Title>
           <Empty.Description>
             {canEdit
-              ? 'Legen Sie einen Prüfungsplan für ein Semester an.'
+              ? 'Legen Sie einen Prüfungsplan für ein Semester und eine Prüfungsphase an.'
               : 'Es wurde noch kein Prüfungsplan angelegt.'}
           </Empty.Description>
         </Empty.Header>
@@ -244,8 +285,15 @@
   </Card.Root>
 </div>
 
-{#snippet badge(ok: boolean, label: string)}
-  <Badge variant="outline" class={cn(ok ? stateBadge.ok : stateBadge.changed)}>{label}</Badge>
+<!-- A closed plan is final rather than a state to act on, so it is the one neutral badge. -->
+{#snippet badge(row: (typeof rows)[number])}
+  {#if row.closedAt !== null}
+    <Badge variant="outline">Abgeschlossen</Badge>
+  {:else}
+    <Badge variant="outline" class={cn(row.publishedAt ? stateBadge.ok : stateBadge.changed)}>
+      {row.publishedAt ? 'Veröffentlicht' : 'Nicht veröffentlicht'}
+    </Badge>
+  {/if}
 {/snippet}
 
 <Dialog.Root open={deleting !== undefined} onOpenChange={(open) => !open && (deleting = undefined)}>
@@ -253,7 +301,8 @@
     <Dialog.Header>
       <Dialog.Title>Prüfungsplan löschen</Dialog.Title>
       <Dialog.Description>
-        Der Prüfungsplan für {deleting?.label} und alle seine Termine werden unwiderruflich gelöscht.
+        Der Prüfungsplan für {deleting?.semesterLabel}, {deleting?.phaseLabel} und alle seine Termine
+        werden unwiderruflich gelöscht.
       </Dialog.Description>
     </Dialog.Header>
     <Dialog.Footer class="gap-2">

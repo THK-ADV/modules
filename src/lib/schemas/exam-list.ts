@@ -71,5 +71,8 @@ export const examListLabelSchemas = {
     ])
   ),
   assessmentMethods: z.array(z.object({ id: z.string(), deLabel: z.string() })),
-  examPhases: z.array(z.object({ id: z.string(), label: z.string(), abbrev: z.string() }))
+  /** `deprecated` phases appear in existing data, but are not offered for new selections. */
+  examPhases: z.array(
+    z.object({ id: z.string(), label: z.string(), abbrev: z.string(), deprecated: z.boolean() })
+  )
 }

@@ -83,7 +83,7 @@
       ? upcoming.entries
       : upcoming.entries.filter((e) => e.rooms.some((r) => r.invigilators.includes(person)))
   })
-  /** Last publication time of the exam plan per semester. */
+  /** Last publication time of each exam plan, keyed by `<semester>/<phase>`. */
   const publishedAt = $derived<Record<string, string>>(
     past ? Object.assign({}, ...chunks.map((c) => c.publishedAt)) : upcoming.publishedAt
   )
@@ -188,7 +188,7 @@
         phase = {
           key,
           label: `${semesterName(entry.semester)}, ${label}`,
-          publishedAt: publishedAt[entry.semester],
+          publishedAt: publishedAt[key],
           days: []
         }
         phases.set(key, phase)

@@ -37,7 +37,6 @@
   let open = $state(false)
   let content = $state<HTMLElement | null>(null)
   let draft = $state<ExamPoolConfig>({
-    semester: '',
     phases: [],
     assessmentMethods: [],
     availableInvigilators: []
@@ -89,6 +88,13 @@
   const savedActive = $derived(
     config.availableInvigilators.some((id) => personById.get(id)?.isActive)
   )
+
+  const numbered = (p: string) => /^(wise|sose)_\d$/.test(p)
+  /** Mirrors the backend: a numbered phase like `wise_1` excludes the other numbered ones and the other semester's. */
+  const excludes = (a: string, b: string) =>
+    numbered(a) && (numbered(b) || b.includes(a.startsWith('wise') ? 'sose' : 'wise'))
+  const phaseDisabled = (id: string) =>
+    draft.phases.some((p) => p !== id && (excludes(p, id) || excludes(id, p)))
 
   const toggle = (list: string[], id: string) =>
     list.includes(id) ? list.filter((x) => x !== id) : [...list, id]
@@ -214,7 +220,9 @@
     </Select.Trigger>
     <Select.Content>
       {#each phases as phase (phase.id)}
-        <Select.Item value={phase.id} label={phase.label}>{phase.label}</Select.Item>
+        <Select.Item value={phase.id} label={phase.label} disabled={phaseDisabled(phase.id)}>
+          {phase.label}
+        </Select.Item>
       {/each}
     </Select.Content>
   </Select.Root>
@@ -238,7 +246,7 @@
   {@render row(
     'exam-pool-phases',
     'Prüfungsphasen',
-    'Angeboten werden Prüfungen dieser Phasen. Ohne Auswahl sind alle Phasen enthalten.',
+    'Angeboten werden Prüfungen dieser Phasen, vorausgewählt ist die Phase des Plans. Ein Termin wie WiSe 1 schließt die übrigen Termine und Phasen des anderen Semesters aus. Termine gehören immer zur Phase des Plans. Ohne Auswahl sind alle Phasen enthalten.',
     phaseControl
   )}
   {@render row(

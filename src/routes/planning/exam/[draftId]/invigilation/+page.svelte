@@ -16,6 +16,8 @@
   let { data }: PageProps = $props()
 
   const canEdit = $derived(data.userInfo?.hasExamPlanningPrivileges ?? false)
+  /** Whether the loaded plan is closed and thus read-only; unknown while loading. */
+  const closed = $derived(Boolean(getExamPlan(data.draftId).current?.examPlan.closedAt))
   const title = $derived(data.breadcrumbLabels[EXAM_PLAN_ROUTE_ID])
 </script>
 
@@ -26,7 +28,7 @@
       <h1 class="text-3xl font-bold tracking-tight">Aufsichten {title}</h1>
     </div>
     <p class="text-muted-foreground text-sm">
-      {canEdit
+      {canEdit && !closed
         ? 'Bedarf je Raum festlegen und Aufsichtspersonen einteilen.'
         : 'Bedarf und eingeteilte Aufsichtspersonen aller Termine.'}
     </p>

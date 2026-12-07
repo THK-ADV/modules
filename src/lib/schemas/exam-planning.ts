@@ -1,16 +1,34 @@
 import { z } from 'zod/v4'
 import { coreDataSchemas } from './core-data'
 import { examListLabelSchemas } from './exam-list'
-import { planDraftWithSemesterResponseSchema } from './plan-draft'
+import { semesterSchema } from './semester'
 import { studyProgramSchema } from './study-program'
 
 const count = z.number().int().nonnegative()
+const localDateTime = z.iso.datetime({ local: true })
 
-/** Exam plan draft with its semester and whether it differs from the published appointments. */
-export const examPlanSchema = planDraftWithSemesterResponseSchema.extend({
-  hasUnpublishedChanges: z.boolean()
+/** Semester and exam phase (any but `none`) of a new exam plan; there is one plan per both. */
+export const examPlanCreateSchema = z.object({
+  semester: z.string().regex(/^(sose|wise)_\d{4}$/),
+  phase: z.string().min(1)
+})
+
+/** Exam plan of a semester and exam phase; a closed plan is read-only for good. */
+export const examPlanSchema = examPlanCreateSchema.extend({
+  id: z.uuid(),
+  createdAt: localDateTime,
+  updatedAt: localDateTime,
+  publishedAt: localDateTime.nullable(),
+  closedAt: localDateTime.nullable()
 })
 export type ExamPlan = z.infer<typeof examPlanSchema>
+
+/** Exam plan with its semester and whether it differs from the published appointments. */
+export const examPlanDetailSchema = z.object({
+  examPlan: examPlanSchema,
+  semester: semesterSchema,
+  hasUnpublishedChanges: z.boolean()
+})
 
 /** Resolved identity of an examiner or invigilator; `label` is the last name of a person. */
 /** Identity whose label is the lastname of a person, who also has a firstname. */
@@ -33,7 +51,6 @@ export type ExamPO = z.infer<typeof examPoSchema>
 
 /** Empty `phases` and `assessmentMethods` match any. */
 export const examPoolSelectionSchema = z.object({
-  semester: z.string().regex(/^(sose|wise)_\d{4}$/),
   phases: z.array(z.string()),
   assessmentMethods: z.array(z.string())
 })
@@ -68,7 +85,7 @@ const examSourceSchema = z.object({
 })
 export type ExamSource = z.infer<typeof examSourceSchema>
 
-/** Published exam `(exam, phase)` without appointment yet, with the live name and modules of the exam. */
+/** Published exam `(exam, phase)` without appointment in the plan yet, with the live name and modules of the exam. */
 export const examOfferSchema = z.object({
   exam: z.uuid(),
   examName: z.string(),
@@ -145,9 +162,7 @@ export type ExamEntryTimes = z.infer<typeof timesSchema>
 
 export const examEntryCreateSchema = z.object({
   draftId: z.uuid(),
-  entry: z
-    .object({ exam: z.uuid(), phase: z.string(), assessmentMethod: z.string().min(1) })
-    .and(timesSchema)
+  entry: z.object({ exam: z.uuid(), assessmentMethod: z.string().min(1) }).and(timesSchema)
 })
 
 export const examEntryUpdateSchema = z.object({
@@ -234,7 +249,7 @@ export const invigilationEntrySchema = examEntryBaseSchema
   })
 export type InvigilationEntry = z.infer<typeof invigilationEntrySchema>
 
-/** Appointments with the last publication time of the exam plan of each of their semesters. */
+/** Appointments with the last publication time of each exam plan, keyed by `<semester>/<phase>`. */
 export const invigilationPageSchema = z.object({
   entries: z.array(invigilationEntrySchema),
   publishedAt: z.record(z.string(), z.iso.datetime({ offset: true }))

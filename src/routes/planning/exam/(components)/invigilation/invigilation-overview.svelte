@@ -6,7 +6,7 @@
   import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js'
   import { cn } from '#lib/utils.ts'
   import { CircleCheck, Search, TriangleAlert, UserRoundCheck, X } from '@lucide/svelte'
-  import type { Snippet } from 'svelte'
+  import { untrack, type Snippet } from 'svelte'
   import {
     getExamEntries,
     getExamPlan,
@@ -21,10 +21,13 @@
   import SelectionBar from './selection-bar.svelte'
   import InvigilationList from './invigilation-list.svelte'
 
-  let { draftId, canEdit, header }: { draftId: string; canEdit: boolean; header: Snippet } =
-    $props()
+  let {
+    draftId,
+    canEdit: mayEdit,
+    header
+  }: { draftId: string; canEdit: boolean; header: Snippet } = $props()
 
-  const [, config, labels, entries] = $derived(
+  const [plan, config, labels, entries] = $derived(
     await Promise.all([
       getExamPlan(draftId),
       getExamPoolConfig(draftId),
@@ -32,8 +35,20 @@
       getExamEntries(draftId)
     ])
   )
+  /** A closed plan is read-only for everyone. */
+  const canEdit = $derived(mayEdit && plan.examPlan.closedAt === null)
   const inv = new Invigilation(() => ({ draftId, config, labels, entries }))
   const status = $derived(inv.status)
+
+  // A plan closed meanwhile, e.g. found on refreshing, discards unsaved staffing, so the list shows the saved one.
+  $effect.pre(() => {
+    if (canEdit) return
+    untrack(() => {
+      inv.drafts = {}
+      inv.rowErrors.clear()
+      inv.pending = undefined
+    })
+  })
 
   beforeNavigate((navigation) => {
     if (!inv.dirtyCount) return
@@ -95,7 +110,11 @@
       <!-- Unsaved staffing stays in the drafts and is shown over the reloaded appointments. -->
       <RefreshButton
         refresh={() =>
-          Promise.all([getExamPoolConfig(draftId).refresh(), getExamEntries(draftId).refresh()])}
+          Promise.all([
+            getExamPlan(draftId).refresh(),
+            getExamPoolConfig(draftId).refresh(),
+            getExamEntries(draftId).refresh()
+          ])}
         onError={(message) => (inv.actionError = message)}
       />
       {#if canEdit}

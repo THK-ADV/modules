@@ -8,7 +8,6 @@ export const createPlanDraftInputSchema = z.object({
 
 export const planDraftResponseSchema = z.object({
   id: z.string().trim().min(1),
-  kind: z.enum(['schedule', 'exam']),
   semester: z.string().trim().min(1),
   createdAt: z.iso.datetime({ local: true }),
   updatedAt: z.iso.datetime({ local: true }),

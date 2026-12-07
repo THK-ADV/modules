@@ -1,7 +1,7 @@
-import type { PaginationState } from '@tanstack/table-core'
+import type { PaginationState } from '@tanstack/svelte-table'
 import type { Selection } from '../../routes/my-modules/(components)/types'
 import { getPaginationFromLocalStorage, setPaginationToLocalStorage } from './local-storage'
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 
 function getCurrentSelectionFromLocalStorage(): Selection {
   if (!browser) {

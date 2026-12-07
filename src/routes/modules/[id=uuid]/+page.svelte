@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ModuleDetail } from '$lib/components/module-detail'
+  import { ModuleDetail } from '#lib/components/module-detail/index.ts'
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import MarkdownEditor from '$lib/components/markdown-editor.svelte'
-  import MarkdownHelp from '$lib/components/markdown-help.svelte'
-  import MarkdownHint from '$lib/components/markdown-hint.svelte'
+  import MarkdownEditor from '#lib/components/markdown-editor.svelte'
+  import MarkdownHelp from '#lib/components/markdown-help.svelte'
+  import MarkdownHint from '#lib/components/markdown-hint.svelte'
   import { getModuleFormContext } from '../context'
   import type { PageProps } from './$types'
 
@@ -57,9 +57,9 @@
     <div class="space-y-2 border-b pb-4">
       <h3 class="text-foreground text-lg font-medium">Lernergebnisse (Learning Outcomes)</h3>
       <p class="text-muted-foreground text-sm">
-        Die angestrebten Lernergebnisse des Moduls. Formulieren Sie die Lernziele präzise nach der <strong
-          >"WAS", "WOMIT", "WOZU"</strong
-        >-Struktur.
+        Die angestrebten Lernergebnisse des Moduls. Formulieren Sie die Lernziele präzise nach der <strong>
+          "WAS", "WOMIT", "WOZU"
+        </strong>-Struktur.
       </p>
       <MarkdownHint />
       <MarkdownHelp />

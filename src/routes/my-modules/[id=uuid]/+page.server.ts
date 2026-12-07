@@ -1,10 +1,10 @@
-import { moduleDraftSchema, type ModuleDraft } from '$lib/schemas/module.js'
-import type { ModuleProtocol } from '$lib/schemas/module-protocol'
+import { moduleDraftSchema, type ModuleDraft } from '#lib/schemas/module.js'
+import type { ModuleProtocol } from '#lib/schemas/module-protocol.ts'
 import { fail } from '@sveltejs/kit'
 import { superValidate, type SuperValidated } from 'sveltekit-superforms'
 import { zod4 } from 'sveltekit-superforms/adapters'
 import type { Actions } from './$types.js'
-import { fetchBackendJson } from '$lib/server/backend/http.js'
+import { fetchBackendJson } from '#lib/server/backend/http.js'
 import { z } from 'zod/v4'
 
 type ModuleProtocolUpdate = Omit<ModuleProtocol, 'id'>

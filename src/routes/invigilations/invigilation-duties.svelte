@@ -1,12 +1,12 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as ButtonGroup from '$lib/components/ui/button-group/index.js'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { Separator } from '$lib/components/ui/separator/index.js'
-  import * as Tabs from '$lib/components/ui/tabs/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as ButtonGroup from '#lib/components/ui/button-group/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.js'
+  import * as Tabs from '#lib/components/ui/tabs/index.js'
   import {
     fmtDate,
     fmtDateFull,
@@ -15,9 +15,9 @@
     fmtPersonName,
     fmtPersonInitialFirst,
     fmtTime
-  } from '$lib/formats'
-  import { examRoomLabel, type InvigilationEntry } from '$lib/schemas/exam-planning'
-  import { cn } from '$lib/utils'
+  } from '#lib/formats.ts'
+  import { examRoomLabel, type InvigilationEntry } from '#lib/schemas/exam-planning.ts'
+  import { cn } from '#lib/utils.ts'
   import {
     CalendarX2,
     ChevronsDown,
@@ -28,7 +28,7 @@
     UsersRound
   } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
-  import OptionPicker from '$lib/components/option-picker.svelte'
+  import OptionPicker from '#lib/components/option-picker.svelte'
   import {
     getInvigilationLabels,
     getPastInvigilations,
@@ -288,9 +288,9 @@
             <h2 class="text-base font-semibold">{phase.label}</h2>
             {#if phase.publishedAt}
               <p class="text-muted-foreground text-xs">
-                Aktualisiert am <time datetime={phase.publishedAt}
-                  >{fmtDateTime(phase.publishedAt)} Uhr</time
-                >
+                Aktualisiert am <time datetime={phase.publishedAt}>
+                  {fmtDateTime(phase.publishedAt)} Uhr
+                </time>
               </p>
             {/if}
           </div>
@@ -310,8 +310,8 @@
                     <div>
                       <p class="text-sm font-medium tabular-nums">
                         {fmtTime(entry.start)}<span class="text-muted-foreground font-normal">
-                          – {fmtTime(entry.end)}</span
-                        >
+                          – {fmtTime(entry.end)}
+                        </span>
                       </p>
                       {#if running || isNext}
                         <p class="mt-1.5 text-xs font-medium text-sky-800 dark:text-sky-300">
@@ -367,10 +367,11 @@
                                 rel="noopener"
                                 title={m.title}
                                 class="text-muted-foreground hover:text-foreground underline decoration-current/30 underline-offset-2 hover:decoration-current"
-                                >{m.abbrev}<span class="sr-only"
-                                  >: {m.title}, öffnet in neuem Tab</span
-                                ></a
                               >
+                                {m.abbrev}<span class="sr-only">
+                                  : {m.title}, öffnet in neuem Tab
+                                </span>
+                              </a>
                             </li>
                           {/each}
                         </ul>

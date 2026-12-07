@@ -9,19 +9,19 @@
 </script>
 
 <script lang="ts">
-  import Combobox from '$lib/components/combobox.svelte'
-  import MultiSelectCombobox from '$lib/components/multi-select-combobox.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import * as Select from '$lib/components/ui/select/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { fmtStudyProgram } from '$lib/formats'
-  import { mandatoryStudyProgramRelationFormSchema } from '$lib/schemas/module'
-  import type { POMandatory } from '$lib/schemas/module-protocol'
-  import { getFullPOId, type StudyProgram } from '$lib/schemas/study-program'
-  import type { ModificationStatus } from '$lib/components/forms/module-draft-keys'
-  import { getFieldHighlightClasses } from '$lib/components/forms/module-draft-keys'
+  import Combobox from '#lib/components/combobox.svelte'
+  import MultiSelectCombobox from '#lib/components/multi-select-combobox.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { fmtStudyProgram } from '#lib/formats.ts'
+  import { mandatoryStudyProgramRelationFormSchema } from '#lib/schemas/module.ts'
+  import type { POMandatory } from '#lib/schemas/module-protocol.ts'
+  import { getFullPOId, type StudyProgram } from '#lib/schemas/study-program.ts'
+  import type { ModificationStatus } from '#lib/components/forms/module-draft-keys.ts'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import ModificationIndicator from '../modification-indicator.svelte'
   import { SquarePen, Plus, Trash2 } from '@lucide/svelte'
   import { superForm } from 'sveltekit-superforms'
@@ -280,9 +280,9 @@
   <!-- Enhanced version with modification tracking -->
   <div class="space-y-2 {getFieldHighlightClasses(modificationStatus)}">
     <div class="flex items-center justify-between">
-      <span class="text-foreground text-base font-medium"
-        >Verwendung in Studiengängen als Pflichtmodul (optional)</span
-      >
+      <span class="text-foreground text-base font-medium">
+        Verwendung in Studiengängen als Pflichtmodul (optional)
+      </span>
       <ModificationIndicator status={modificationStatus} iconOnly={false} inline={true} />
     </div>
     <p class="text-muted-foreground text-sm">
@@ -300,8 +300,10 @@
           href="/help#review-process"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary underline hover:no-underline">PAV geprüft</a
-        > werden. Die Eingaben müssen dem Studienverlaufsplan entsprechen.
+          class="text-primary underline hover:no-underline"
+        >
+          PAV geprüft
+        </a> werden. Die Eingaben müssen dem Studienverlaufsplan entsprechen.
       </Form.Description>
     </Form.Field>
   </div>
@@ -312,9 +314,9 @@
       {#snippet children({ props })}
         <div class="space-y-4">
           <div class="border-b pb-2">
-            <Form.Label class="text-foreground text-base font-medium"
-              >Verwendung in Studiengängen als Pflichtmodul (optional)</Form.Label
-            >
+            <Form.Label class="text-foreground text-base font-medium">
+              Verwendung in Studiengängen als Pflichtmodul (optional)
+            </Form.Label>
             <Form.Description class="text-muted-foreground mt-1 text-sm">
               Hier wird festgelegt, in welchen Studiengängen das Modul als Pflichtmodul gelehrt
               wird.
@@ -330,8 +332,10 @@
         href="/help#review-process"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-primary underline hover:no-underline">PAV geprüft</a
-      > werden. Die Eingaben müssen dem Studienverlaufsplan entsprechen.
+        class="text-primary underline hover:no-underline"
+      >
+        PAV geprüft
+      </a> werden. Die Eingaben müssen dem Studienverlaufsplan entsprechen.
     </Form.Description>
   </Form.Field>
 {/if}
@@ -373,9 +377,9 @@
       />
 
       <div class="space-y-2">
-        <span class="text-foreground text-sm font-medium"
-          >Empfohlenes Studiensemester im Teilzeitstudium (optional)</span
-        >
+        <span class="text-foreground text-sm font-medium">
+          Empfohlenes Studiensemester im Teilzeitstudium (optional)
+        </span>
         <Select.Root
           type="single"
           value={$dialogFormData.recommendedSemesterPartTime?.toString() ?? 'none'}

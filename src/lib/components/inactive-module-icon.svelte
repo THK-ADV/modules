@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
   import { Ban } from '@lucide/svelte'
 </script>
 

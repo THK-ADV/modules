@@ -11,9 +11,9 @@ import {
   publishedDocumentSchema,
   studyProgramPrivilegeSchema,
   type StudyProgramManagerInfo
-} from '$lib/schemas/study-program-artifacts'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
-import { fetchModuleCatalogConfigOptions } from '$lib/server/backend/module-catalog'
+} from '#lib/schemas/study-program-artifacts.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
+import { fetchModuleCatalogConfigOptions } from '#lib/server/backend/module-catalog.ts'
 
 export const getStudyProgramPrivileges = query(async () => {
   const { fetch } = getRequestEvent()

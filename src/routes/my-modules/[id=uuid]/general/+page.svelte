@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ComboboxField from '$lib/components/combobox.svelte'
-  import InputField from '$lib/components/input-field.svelte'
+  import ComboboxField from '#lib/components/combobox.svelte'
+  import InputField from '#lib/components/input-field.svelte'
   import { getGeneralOptions } from '../module-options.remote'
   import { loadEditorOptions } from '../editor-options'
   import type { PageProps } from './$types'

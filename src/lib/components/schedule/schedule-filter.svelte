@@ -1,18 +1,18 @@
 <script lang="ts">
-  import FilterOption from '$lib/components/filter-option.svelte'
-  import { FilterShareButton, resetFilter } from '$lib/components/filter-share'
-  import { ModuleMultiSelect } from '$lib/components/module-filter'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte'
-  import { cn } from '$lib/utils.js'
+  import FilterOption from '#lib/components/filter-option.svelte'
+  import { FilterShareButton, resetFilter } from '#lib/components/filter-share/index.ts'
+  import { ModuleMultiSelect } from '#lib/components/module-filter/index.ts'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.ts'
+  import { cn } from '#lib/utils.js'
   import { ChevronDown, EyeOff, Funnel, Layers, Search, X } from '@lucide/svelte'
   import type { ScheduleProps } from './types'
-  import { StudyProgramFilter } from '$lib/components/study-program-filter'
+  import { StudyProgramFilter } from '#lib/components/study-program-filter/index.ts'
 
   let {
     scheduleFilter,
@@ -321,8 +321,9 @@
         bind:checked={scheduleFilter.showFaculty}
         aria-describedby={hidden.faculty && 'source-faculty-hidden'}
       />
-      <Label for="source-faculty" class="cursor-pointer text-sm font-normal">Fakultäts-Events</Label
-      >
+      <Label for="source-faculty" class="cursor-pointer text-sm font-normal">
+        Fakultäts-Events
+      </Label>
       {@render hiddenHint('source-faculty-hidden', hidden.faculty)}
     </div>
   {/if}
@@ -364,8 +365,9 @@
         {#if showSearchShortcut}
           <kbd
             class="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs font-medium"
-            >/</kbd
           >
+            /
+          </kbd>
         {/if}
       </div>
     </div>

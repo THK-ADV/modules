@@ -5,12 +5,12 @@
 </script>
 
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { RangeCalendar } from '$lib/components/ui/range-calendar/index.js'
-  import type { DateRange } from '$lib/schemas/exam-list'
-  import { fmtDate } from '$lib/formats'
-  import { cn } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { RangeCalendar } from '#lib/components/ui/range-calendar/index.js'
+  import type { DateRange } from '#lib/schemas/exam-list.ts'
+  import { fmtDate } from '#lib/formats.ts'
+  import { cn } from '#lib/utils.ts'
   import { parseDate } from '@internationalized/date'
   import { Calendar } from '@lucide/svelte'
   import type { Snippet } from 'svelte'

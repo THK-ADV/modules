@@ -1,6 +1,6 @@
 import { getRequestEvent, query } from '$app/server'
-import { moduleExamsSchema } from '$lib/schemas/module-exams'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { moduleExamsSchema } from '#lib/schemas/module-exams.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { isHttpError } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 

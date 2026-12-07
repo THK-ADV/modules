@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
   import { Tag } from '@lucide/svelte'
-  import { renderMarkdown } from '$lib/markdown'
-  import { fmtDate } from '$lib/formats'
+  import { renderMarkdown } from '#lib/markdown.ts'
+  import { fmtDate } from '#lib/formats.ts'
   import { navigating } from '$app/state'
   import { getReleases } from './release-notes.remote'
 

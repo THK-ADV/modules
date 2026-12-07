@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Avatar from '$lib/components/ui/avatar/index.js'
-  import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js'
+  import * as Avatar from '#lib/components/ui/avatar/index.js'
+  import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js'
   import { Monitor, Moon, Sun } from '@lucide/svelte'
   import { userPrefersMode } from 'mode-watcher'
   import type { PageProps } from './$types'

@@ -1,18 +1,18 @@
-import { MY_MODULE_ROUTE_ID } from '$lib/routes.js'
+import { MY_MODULE_ROUTE_ID } from '#lib/routes.js'
 import {
   moduleFormSchema,
   permittedAssessmentMethodsSchema,
   updatePermissionsSchema
-} from '$lib/schemas/module.js'
-import { approvalSchema } from '$lib/schemas/module-approval.js'
-import { moduleDraftKeysSchema } from '$lib/schemas/module-draft.js'
-import { moduleProtocolSchema, type ModuleProtocol } from '$lib/schemas/module-protocol.js'
-import { moduleReviewEntrySchema } from '$lib/schemas/module-review.js'
-import { getValidAccessToken } from '$lib/server/auth.js'
-import { fetchBackendJson } from '$lib/server/backend/http.js'
-import { fetchModuleDraftState } from '$lib/server/backend/module-details.js'
-import { getFieldModifications } from '$lib/components/forms/module-draft-keys'
-import { canEdit } from '$lib/schemas/module-draft'
+} from '#lib/schemas/module.js'
+import { approvalSchema } from '#lib/schemas/module-approval.js'
+import { moduleDraftKeysSchema } from '#lib/schemas/module-draft.js'
+import { moduleProtocolSchema, type ModuleProtocol } from '#lib/schemas/module-protocol.js'
+import { moduleReviewEntrySchema } from '#lib/schemas/module-review.js'
+import { getValidAccessToken } from '#lib/server/auth.js'
+import { fetchBackendJson } from '#lib/server/backend/http.js'
+import { fetchModuleDraftState } from '#lib/server/backend/module-details.js'
+import { getFieldModifications } from '#lib/components/forms/module-draft-keys.ts'
+import { canEdit } from '#lib/schemas/module-draft.ts'
 import { error, redirect } from '@sveltejs/kit'
 import { superValidate } from 'sveltekit-superforms'
 import { zod4 } from 'sveltekit-superforms/adapters'
@@ -129,7 +129,7 @@ export const load: LayoutServerLoad = async ({ fetch, params, cookies, url }) =>
   const state = await fetchModuleDraftState(fetch, params.id)
 
   if (!isReview && !canEdit(state)) {
-    throw error(403, { message: 'Das Modul kann nicht bearbeitet werden.' })
+    throw error(403, 'Das Modul kann nicht bearbeitet werden.')
   }
 
   const get = <Schema extends z.ZodType>(path: string, schema: Schema, message: string) =>

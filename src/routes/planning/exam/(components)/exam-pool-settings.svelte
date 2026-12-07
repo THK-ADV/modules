@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Select from '$lib/components/ui/select/index.js'
-  import type { ExamPoolConfig } from '$lib/schemas/exam-planning'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import type { ExamPoolConfig } from '#lib/schemas/exam-planning.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
   import { LoaderCircle, Settings2, X } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
   import { type PlanningLabels } from './exam-planning'
-  import { plural } from '$lib/formats'
-  import { stateBadge } from '$lib/utils'
-  import OptionPicker from '$lib/components/option-picker.svelte'
+  import { plural } from '#lib/formats.ts'
+  import { stateBadge } from '#lib/utils.ts'
+  import OptionPicker from '#lib/components/option-picker.svelte'
 
   let {
     config,

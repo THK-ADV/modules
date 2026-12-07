@@ -1,9 +1,9 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import { getCoreDataEntity } from '$lib/core-data/entities'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getCoreDataEntity } from '#lib/core-data/entities.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
   import CoreDataView from '../(components)/core-data-view.svelte'
 
   const entity = $derived(getCoreDataEntity(page.params.entity!)!)

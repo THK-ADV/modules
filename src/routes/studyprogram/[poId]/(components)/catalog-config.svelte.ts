@@ -4,7 +4,7 @@ import {
   type ModuleCatalogConfigOptions,
   type ModuleCatalogModuleOption,
   type ModuleCatalogStudyPlan
-} from '$lib/schemas/module-catalog'
+} from '#lib/schemas/module-catalog.ts'
 import { SvelteMap, SvelteSet } from 'svelte/reactivity'
 
 export interface GenericOccurrence {

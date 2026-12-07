@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { createDraftScheduleEntryEditorApi } from '$lib/components/schedule/schedule-entry-editor-api'
-  import SchedulePlanningEditor from '$lib/components/schedule/schedule-planning-editor.svelte'
+  import { createDraftScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.ts'
+  import SchedulePlanningEditor from '#lib/components/schedule/schedule-planning-editor.svelte'
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()

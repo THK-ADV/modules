@@ -1,11 +1,11 @@
-import type { CalendarEvent, ScheduleEventProps } from '$lib/calendar'
-import type { RemoteQuery } from '@sveltejs/kit'
+import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.ts'
+import type { RemoteQuery } from '$app/server'
 import type {
   ScheduleEntryCreate,
   ScheduleEntryEdit,
   ScheduleEntryUpdateScope,
   SeriesOccurrence
-} from '$lib/schemas/schedule'
+} from '#lib/schemas/schedule.ts'
 import {
   createDraftScheduleEntries,
   deleteDraftScheduleEntry,

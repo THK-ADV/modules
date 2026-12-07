@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
   import { Check, LoaderCircle, RefreshCw } from '@lucide/svelte'
 
   let {
@@ -38,10 +38,11 @@
     <RefreshCw aria-hidden="true" />
   {/if}
   <span class="grid justify-items-start" aria-live="polite">
-    <span class={cn('col-start-1 row-start-1', status === 'done' && 'invisible')}
-      >Aktualisieren</span
-    >
-    <span class={cn('col-start-1 row-start-1', status !== 'done' && 'invisible')}>Aktualisiert</span
-    >
+    <span class={cn('col-start-1 row-start-1', status === 'done' && 'invisible')}>
+      Aktualisieren
+    </span>
+    <span class={cn('col-start-1 row-start-1', status !== 'done' && 'invisible')}>
+      Aktualisiert
+    </span>
   </span>
 </Button>

@@ -1,14 +1,14 @@
 <script lang="ts">
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { TIME_ZONE } from '$lib/formats'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { TIME_ZONE } from '#lib/formats.ts'
   import { CircleCheck, CircleAlert, ExternalLink, RefreshCw, Trash2 } from '@lucide/svelte'
   import { deleteModuleDraft, getBranchConsistency } from '../branches.remote'
 
@@ -105,9 +105,9 @@
           </h2>
           <p class="text-muted-foreground text-sm">
             Zuletzt geprüft:
-            <time class="text-foreground" datetime={report.checkedAt}
-              >{dateFormat.format(new Date(report.checkedAt))}</time
-            >
+            <time class="text-foreground" datetime={report.checkedAt}>
+              {dateFormat.format(new Date(report.checkedAt))}
+            </time>
           </p>
         </div>
       </div>
@@ -148,9 +148,9 @@
                 <p class="font-medium wrap-anywhere">
                   {label}
                   {#if issue.ects !== null}
-                    <span class="text-muted-foreground font-normal tabular-nums"
-                      >· {numberFormat.format(issue.ects)} ECTS</span
-                    >
+                    <span class="text-muted-foreground font-normal tabular-nums">
+                      · {numberFormat.format(issue.ects)} ECTS
+                    </span>
                   {/if}
                 </p>
                 <div class="mt-2 md:hidden">{@render category(issue.kind)}</div>
@@ -194,9 +194,9 @@
         <Empty.Header>
           <CircleCheck class="text-muted-foreground mx-auto size-5" aria-hidden="true" />
           <Empty.Title class="text-sm">Keine Abweichungen</Empty.Title>
-          <Empty.Description
-            >Zu jedem Modul-Branch gibt es einen Entwurf und umgekehrt.</Empty.Description
-          >
+          <Empty.Description>
+            Zu jedem Modul-Branch gibt es einen Entwurf und umgekehrt.
+          </Empty.Description>
         </Empty.Header>
       </Empty.Root>
     {/if}

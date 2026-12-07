@@ -1,11 +1,11 @@
 import { goto } from '$app/navigation'
-import { getErrorMessage } from '$lib/errors'
-import { fmtWeekdayLong } from '$lib/formats'
+import { getErrorMessage } from '#lib/errors.ts'
+import { fmtWeekdayLong } from '#lib/formats.ts'
 import {
   examModuleAbbrevs,
   type ExamEntryDraft,
   type ExamPoolConfig
-} from '$lib/schemas/exam-planning'
+} from '#lib/schemas/exam-planning.ts'
 import { SvelteMap, SvelteSet } from 'svelte/reactivity'
 import { assignInvigilators, updateExamRooms } from '../../exam-planning.remote'
 import {
@@ -19,8 +19,8 @@ import {
   type PlanningLabels,
   type Staffing
 } from '../exam-planning'
-import { plural } from '$lib/formats'
-import { stateBadge } from '$lib/utils'
+import { plural } from '#lib/formats.ts'
+import { stateBadge } from '#lib/utils.ts'
 
 type SavedRoom = ExamEntryDraft['rooms'][number]
 

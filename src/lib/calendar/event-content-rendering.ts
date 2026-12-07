@@ -1,7 +1,7 @@
-import type { CampusBooking } from '$lib/schemas/booking'
-import { examExaminers, examModuleAbbrevs, examRoomLabel } from '$lib/schemas/exam-planning'
-import { fmtCourseType } from '$lib/formats'
-import type { ScheduleEntry } from '$lib/schemas/schedule'
+import type { CampusBooking } from '#lib/schemas/booking.ts'
+import { examExaminers, examModuleAbbrevs, examRoomLabel } from '#lib/schemas/exam-planning.ts'
+import { fmtCourseType } from '#lib/formats.ts'
+import type { ScheduleEntry } from '#lib/schemas/schedule.ts'
 import type { EventContentArg } from '@fullcalendar/core/index.js'
 import {
   BOOKING_KIND_COLORS,

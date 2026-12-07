@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ModificationIndicator from '$lib/components/modification-indicator.svelte'
-  import * as Form from '$lib/components/ui/form/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { getFieldHighlightClasses } from '$lib/components/forms/module-draft-keys'
+  import ModificationIndicator from '#lib/components/modification-indicator.svelte'
+  import * as Form from '#lib/components/ui/form/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { getFieldHighlightClasses } from '#lib/components/forms/module-draft-keys.ts'
   import type { PageProps } from './$types'
   import { getModuleFormContext } from '../context'
   import { getEctsFactors } from './ects-factors.remote'
@@ -117,8 +117,10 @@
                   <span
                     class={calc.selfStudy < 0
                       ? 'text-destructive font-semibold'
-                      : 'text-green-600 dark:text-green-400'}>{calc.selfStudy} Stunden</span
+                      : 'text-green-600 dark:text-green-400'}
                   >
+                    {calc.selfStudy} Stunden
+                  </span>
                 </div>
               </div>
             {/each}
@@ -126,10 +128,10 @@
         {:else if allowedHoursCalculations.length === 1}
           <div class="space-x-0.5">
             <span class="font-medium">Stunden laut ECTS:</span>
-            <span
-              >{allowedHoursCalculations[0].allowedHours} Stunden ({$formData.ects} ECTS × {allowedHoursCalculations[0]
-                .factor})</span
-            >
+            <span>
+              {allowedHoursCalculations[0].allowedHours} Stunden ({$formData.ects} ECTS × {allowedHoursCalculations[0]
+                .factor})
+            </span>
           </div>
           <div class="space-x-0.5">
             <span class="font-medium">Selbststudium:</span>
@@ -137,8 +139,9 @@
               class={allowedHoursCalculations[0].selfStudy < 0
                 ? 'text-destructive font-semibold'
                 : 'text-green-600 dark:text-green-400'}
-              >{allowedHoursCalculations[0].selfStudy} Stunden</span
             >
+              {allowedHoursCalculations[0].selfStudy} Stunden
+            </span>
           </div>
         {:else}
           <div class="text-muted-foreground space-x-0.5">

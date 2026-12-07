@@ -1,6 +1,6 @@
-import { fmtCredits, fmtManagement } from '$lib/formats'
-import type { CourseOption } from '$lib/schemas/courses'
-import type { ModuleCore } from '$lib/schemas/module-options'
+import { fmtCredits, fmtManagement } from '#lib/formats.ts'
+import type { CourseOption } from '#lib/schemas/courses.ts'
+import type { ModuleCore } from '#lib/schemas/module-options.ts'
 
 /** Option of the module selects; courses reuse them without ECTS and with their modules as detail. */
 export interface ModuleFilterOption {

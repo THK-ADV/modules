@@ -4,8 +4,8 @@ import {
   courseSchema,
   coursesSchema,
   courseWriteSchema
-} from '$lib/schemas/courses'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/courses.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 const courses = '/auth-api/courses'

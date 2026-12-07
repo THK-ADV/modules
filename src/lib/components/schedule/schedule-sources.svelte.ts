@@ -3,12 +3,12 @@ import type {
   CalendarEvent,
   ExamEventProps,
   ScheduleEventProps
-} from '$lib/calendar'
-import type { PublishedExamEntry } from '$lib/schemas/exam-planning'
-import type { ScheduleFilter } from '$lib/stores/schedule-filter.svelte'
-import type { BookingKind } from '$lib/schemas/booking'
-import { semesterIdOf } from '$lib/schemas/semester'
-import type { RemoteQuery } from '@sveltejs/kit'
+} from '#lib/calendar/index.ts'
+import type { PublishedExamEntry } from '#lib/schemas/exam-planning.ts'
+import type { ScheduleFilter } from '#lib/stores/schedule-filter.svelte.ts'
+import type { BookingKind } from '#lib/schemas/booking.ts'
+import { semesterIdOf } from '#lib/schemas/semester.ts'
+import type { RemoteQuery } from '$app/server'
 import { fetchBookings } from './booking.remote'
 import type { ScheduleEntryEditorApi } from './schedule-entry-editor-api'
 import { fetchPublishedExamEntries } from './schedule.remote'
@@ -65,13 +65,14 @@ export class ScheduleSources {
   })
 
   readonly examEntries:
-    | RemoteQuery<CalendarEvent<ExamEventProps<PublishedExamEntry>>[]>
-    | undefined = $derived.by(() => {
-    const { filter, exams } = this.#options()
-    return this.range && exams && filter.showExams && filter.examsFilterable
-      ? fetchPublishedExamEntries(this.range)
-      : undefined
-  })
+    RemoteQuery<CalendarEvent<ExamEventProps<PublishedExamEntry>>[]> | undefined = $derived.by(
+    () => {
+      const { filter, exams } = this.#options()
+      return this.range && exams && filter.showExams && filter.examsFilterable
+        ? fetchPublishedExamEntries(this.range)
+        : undefined
+    }
+  )
 
   /** Sources whose last load failed. */
   readonly failed = $derived(

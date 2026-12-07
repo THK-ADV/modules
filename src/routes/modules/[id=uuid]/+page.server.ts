@@ -1,7 +1,7 @@
-import { MODULE_ROUTE_ID } from '$lib/routes'
-import { genericModuleOptionSchema } from '$lib/schemas/module-details'
-import { fetchBackendJson } from '$lib/server/backend/http'
-import { fetchModuleDetail } from '$lib/server/backend/module-details'
+import { MODULE_ROUTE_ID } from '#lib/routes.ts'
+import { genericModuleOptionSchema } from '#lib/schemas/module-details.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
+import { fetchModuleDetail } from '#lib/server/backend/module-details.ts'
 import { z } from 'zod/v4'
 import type { PageServerLoad } from './$types'
 

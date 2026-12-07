@@ -6,33 +6,33 @@
     type EventCopyInfo,
     type EventDropInfo,
     type EventResizeInfo
-  } from '$lib/calendar'
-  import BookingKindPicker from '$lib/components/schedule/booking-kind-picker.svelte'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import BookingEditDialog, { type Mode } from '$lib/components/schedule/booking-edit-dialog.svelte'
+  } from '#lib/calendar/index.ts'
+  import BookingKindPicker from '#lib/components/schedule/booking-kind-picker.svelte'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import BookingEditDialog, { type Mode } from '#lib/components/schedule/booking-edit-dialog.svelte'
   import {
     createBookings,
     deleteBooking,
     fetchBookingSeriesOccurrences,
     updateBooking,
     updateBookingSeries
-  } from '$lib/components/schedule/booking.remote'
-  import ScheduleEntryDetailsDialog from '$lib/components/schedule/schedule-entry-details-dialog.svelte'
-  import { liveScheduleEntryEditorApi } from '$lib/components/schedule/schedule-entry-editor-api'
-  import ScheduleEntryUpdateScopeDialog from '$lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
-  import ScheduleFilter from '$lib/components/schedule/schedule-filter.svelte'
-  import { ScheduleSources } from '$lib/components/schedule/schedule-sources.svelte'
-  import Schedule from '$lib/components/schedule/schedule.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { getErrorMessage } from '$lib/errors'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  } from '#lib/components/schedule/booking.remote.ts'
+  import ScheduleEntryDetailsDialog from '#lib/components/schedule/schedule-entry-details-dialog.svelte'
+  import { liveScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.ts'
+  import ScheduleEntryUpdateScopeDialog from '#lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
+  import ScheduleFilter from '#lib/components/schedule/schedule-filter.svelte'
+  import { ScheduleSources } from '#lib/components/schedule/schedule-sources.svelte.ts'
+  import Schedule from '#lib/components/schedule/schedule.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import {
     toBookingEdit,
     type BookingCreate,
     type BookingEdit,
     type BookingKind
-  } from '$lib/schemas/booking'
-  import type { ScheduleEntry, ScheduleEntryUpdateScope } from '$lib/schemas/schedule'
+  } from '#lib/schemas/booking.ts'
+  import type { ScheduleEntry, ScheduleEntryUpdateScope } from '#lib/schemas/schedule.ts'
   import { Plus } from '@lucide/svelte'
   import type { PageProps } from './$types'
 

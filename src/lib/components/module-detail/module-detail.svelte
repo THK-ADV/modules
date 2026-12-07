@@ -10,7 +10,7 @@
     Person,
     POMandatory,
     Prerequisite
-  } from '$lib/schemas/module-details'
+  } from '#lib/schemas/module-details.ts'
 
   function createWorkloadContactHours({ workload }: ModuleDetail) {
     return (
@@ -256,15 +256,15 @@
 
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import * as Avatar from '$lib/components/ui/avatar/index.js'
-  import { Badge } from '$lib/components/ui/badge'
-  import StudyProgramRow from '$lib/components/study-program-row.svelte'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import { Separator } from '$lib/components/ui/separator'
-  import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import type { Other } from '$lib/schemas/module-details'
-  import { cn } from '$lib/utils'
+  import * as Avatar from '#lib/components/ui/avatar/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import StudyProgramRow from '#lib/components/study-program-row.svelte'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import { Separator } from '#lib/components/ui/separator/index.ts'
+  import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import type { Other } from '#lib/schemas/module-details.ts'
+  import { cn } from '#lib/utils.ts'
   import {
     Award,
     ChevronDown,
@@ -280,8 +280,8 @@
     CircleX,
     History
   } from '@lucide/svelte'
-  import { renderMarkdown } from '$lib/markdown'
-  import { fmtDate } from '$lib/formats'
+  import { renderMarkdown } from '#lib/markdown.ts'
+  import { fmtDate } from '#lib/formats.ts'
   import { resolve } from '$app/paths'
 
   const {
@@ -432,8 +432,10 @@
     <a
       title={module.title}
       href={resolve('/modules/[id=uuid]', { id: module.id })}
-      class="font-medium underline">{module.abbreviation}</a
-    >{#if i < modules.length - 1}<span>,&nbsp</span>{/if}
+      class="font-medium underline"
+    >
+      {module.abbreviation}
+    </a>{#if i < modules.length - 1}<span>,&nbsp</span>{/if}
   {/each}
 {/snippet}
 
@@ -652,10 +654,10 @@
                 <ChevronDown class="text-muted-foreground size-4" />
               {/if}
             </div>
-            <span class="font-medium"
-              >{genericModuleOptions.length}
-              {genericModuleOptions.length === 1 ? 'Modul' : 'Module'}</span
-            >
+            <span class="font-medium">
+              {genericModuleOptions.length}
+              {genericModuleOptions.length === 1 ? 'Modul' : 'Module'}
+            </span>
           </button>
           {#if isGenericModuleExpanded}
             <div id="generic-module-details" class="pl-4">
@@ -727,8 +729,10 @@
                     href={`/assessment-methods#${assessment.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hover:underline">{assessment.label}</a
+                    class="hover:underline"
                   >
+                    {assessment.label}
+                  </a>
                 {:else}
                   {assessment.label}
                 {/if}

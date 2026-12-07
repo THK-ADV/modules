@@ -10,10 +10,10 @@ import {
   examPoolSelectionSchema,
   examRoomsUpdateSchema,
   invigilatorAssignmentSchema
-} from '$lib/schemas/exam-planning'
-import { planDraftResponseSchema } from '$lib/schemas/plan-draft'
-import { semesterSchema } from '$lib/schemas/semester'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/exam-planning.ts'
+import { planDraftResponseSchema } from '#lib/schemas/plan-draft.ts'
+import { semesterSchema } from '#lib/schemas/semester.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { error } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 

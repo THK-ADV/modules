@@ -11,17 +11,17 @@
     type EventDropInfo,
     type HolidayEventProps,
     type SemesterPlanEventProps
-  } from '$lib/calendar'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as Resizable from '$lib/components/ui/resizable/index.js'
-  import * as Sheet from '$lib/components/ui/sheet/index.js'
-  import type { ExamEntryDraft, ExamOffer } from '$lib/schemas/exam-planning'
-  import { getErrorMessage } from '$lib/errors'
-  import { fmtDateTime } from '$lib/formats'
-  import { uiStore } from '$lib/stores/ui.svelte.js'
-  import { cn } from '$lib/utils'
+  } from '#lib/calendar/index.ts'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as Resizable from '#lib/components/ui/resizable/index.js'
+  import * as Sheet from '#lib/components/ui/sheet/index.js'
+  import type { ExamEntryDraft, ExamOffer } from '#lib/schemas/exam-planning.ts'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { fmtDateTime } from '#lib/formats.ts'
+  import { uiStore } from '#lib/stores/ui.svelte.js'
+  import { cn } from '#lib/utils.ts'
   import {
     CalendarClock,
     CircleCheck,
@@ -53,10 +53,10 @@
     preselectMethod,
     putEntry
   } from './exam-planning'
-  import { plural } from '$lib/formats'
+  import { plural } from '#lib/formats.ts'
   import ExamPoolSettings from './exam-pool-settings.svelte'
   import ExamPool from './exam-pool.svelte'
-  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import RefreshButton from '#lib/components/refresh-button.svelte'
 
   let {
     draftId: planId,
@@ -433,14 +433,14 @@
             <h2 class="text-lg font-semibold tracking-tight">
               {entries.length ? plural(entries.length, 'Termin', 'Termine') : 'Noch keine Termine'}
               {#if withoutRoom}
-                <span class="text-muted-foreground text-base font-normal"
-                  >· {withoutRoom} ohne Raum</span
-                >
+                <span class="text-muted-foreground text-base font-normal">
+                  · {withoutRoom} ohne Raum
+                </span>
               {/if}
               {#if openInvigilations}
-                <span class="text-muted-foreground text-base font-normal"
-                  >· {plural(openInvigilations, 'Aufsicht', 'Aufsichten')} offen</span
-                >
+                <span class="text-muted-foreground text-base font-normal">
+                  · {plural(openInvigilations, 'Aufsicht', 'Aufsichten')} offen
+                </span>
               {/if}
             </h2>
             <p class="text-muted-foreground text-sm">
@@ -479,12 +479,12 @@
                   aria-hidden="true"
                 />{/if}
               <span class="grid justify-items-start" aria-live="polite">
-                <span class={cn('col-start-1 row-start-1', published && 'invisible')}
-                  >Veröffentlichen</span
-                >
-                <span class={cn('col-start-1 row-start-1', !published && 'invisible')}
-                  >Veröffentlicht</span
-                >
+                <span class={cn('col-start-1 row-start-1', published && 'invisible')}>
+                  Veröffentlichen
+                </span>
+                <span class={cn('col-start-1 row-start-1', !published && 'invisible')}>
+                  Veröffentlicht
+                </span>
               </span>
             </Button>
           {/if}
@@ -574,8 +574,10 @@
         onclick={() => {
           pendingMode = undefined
           pendingUrl = undefined
-        }}>Weiter bearbeiten</Button
+        }}
       >
+        Weiter bearbeiten
+      </Button>
       <Button variant="destructive" onclick={discardAndOpen}>Verwerfen</Button>
     </Dialog.Footer>
   </Dialog.Content>

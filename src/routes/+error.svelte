@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dev } from '$app/environment'
+  import { dev } from '$app/env'
   import { page } from '$app/state'
 
   // throw Error() is used for unexpected errors. Its error message is always 'Internal Error', since it does not expose sensitive informations to the users

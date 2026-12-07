@@ -1,12 +1,12 @@
 import { command, getRequestEvent, query } from '$app/server'
-import { moduleDraftActionRequestSchema } from '$lib/schemas/module-actions'
+import { moduleDraftActionRequestSchema } from '#lib/schemas/module-actions.ts'
 import {
   moduleDraftsResponseSchema,
   type ModuleDraft,
   type ModuleDraftResponse,
   type ModuleDraftState
-} from '$lib/schemas/module-draft'
-import { fetchBackend, fetchBackendJson } from '$lib/server/backend/http'
+} from '#lib/schemas/module-draft.ts'
+import { fetchBackend, fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 import { getCurrentUserInfo } from '../user-info.remote'
 

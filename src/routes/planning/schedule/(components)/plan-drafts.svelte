@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { buttonVariants } from '$lib/components/ui/button/index.js'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import Button from '$lib/components/ui/button/button.svelte'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import * as Select from '$lib/components/ui/select/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
+  import { buttonVariants } from '#lib/components/ui/button/index.js'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import Button from '#lib/components/ui/button/button.svelte'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
   import {
     CalendarPlus,
     ChevronDown,
@@ -22,8 +22,8 @@
     Upload
   } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
-  import type { Semester } from '$lib/schemas/semester'
-  import { fmtSemester } from '$lib/formats'
+  import type { Semester } from '#lib/schemas/semester.ts'
+  import { fmtSemester } from '#lib/formats.ts'
   import { resolve } from '$app/paths'
   import { goto, refreshAll } from '$app/navigation'
   import { navigating } from '$app/state'
@@ -33,9 +33,9 @@
     getSchedulePlanDrafts,
     publishSchedulePlanDraft
   } from '../planning.remote'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { cn } from '$lib/utils'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { cn } from '#lib/utils.ts'
 
   const { canEdit, header }: { canEdit: boolean; header: Snippet<[Snippet?]> } = $props()
   const planDrafts = getSchedulePlanDrafts()
@@ -79,7 +79,7 @@
       switch (target.action) {
         case 'publish':
           await publishSchedulePlanDraft(target.id)
-          await refreshAll({ includeLoadFunctions: false })
+          await refreshAll()
           break
         case 'delete':
           await deleteSchedulePlanDraft(target.id)
@@ -332,18 +332,18 @@
                                   class="size-8 p-0 shadow-sm"
                                   disabled={isMutatingDraft}
                                 >
-                                  <span class="sr-only"
-                                    >Aktionen für {draft.semesterLabel} öffnen</span
-                                  >
+                                  <span class="sr-only">
+                                    Aktionen für {draft.semesterLabel} öffnen
+                                  </span>
                                   <Ellipsis class="size-4" />
                                 </Button>
                               {/snippet}
                             </DropdownMenu.Trigger>
                             <DropdownMenu.Content align="end" class="w-60">
                               <DropdownMenu.Group>
-                                <DropdownMenu.GroupHeading
-                                  >Planungsaktionen</DropdownMenu.GroupHeading
-                                >
+                                <DropdownMenu.GroupHeading>
+                                  Planungsaktionen
+                                </DropdownMenu.GroupHeading>
                                 <DropdownMenu.Item
                                   class="font-medium text-blue-600 focus:text-blue-700 dark:text-blue-400 dark:focus:text-blue-300"
                                   onclick={() => goto(draftHref)}
@@ -378,8 +378,10 @@
                   {:else}
                     <span
                       class="text-muted-foreground text-sm"
-                      aria-label="Keine Aktionen verfügbar">—</span
+                      aria-label="Keine Aktionen verfügbar"
                     >
+                      —
+                    </span>
                   {/if}
                 </Table.Cell>
               </Table.Row>
@@ -412,8 +414,10 @@
         <Button
           variant="outline"
           disabled={isMutatingDraft}
-          onclick={() => (confirmationDialogOpen = false)}>Abbrechen</Button
+          onclick={() => (confirmationDialogOpen = false)}
         >
+          Abbrechen
+        </Button>
         <Button
           variant={actionTarget.action === 'delete' ? 'destructive' : 'default'}
           disabled={isMutatingDraft}

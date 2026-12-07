@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { fmtDate, fmtSemesterShort } from '$lib/formats'
+  import { fmtDate, fmtSemesterShort } from '#lib/formats.ts'
   type Tab = 'module-catalog' | 'exam-list' | 'exam-load'
 
   export const SELECTED_TAB_COOKIE_NAME = 'studyprogram:selected-tab'
@@ -12,21 +12,20 @@
 
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { renderComponent } from '$lib/components/ui/data-table/index.js'
-  import * as Tabs from '$lib/components/ui/tabs/index.js'
-  import { previewExamLoad } from '$lib/preview-action'
+  import * as Tabs from '#lib/components/ui/tabs/index.js'
+  import { previewExamLoad } from '#lib/preview-action.ts'
   import { ArrowRight, Eye, FlaskConical } from '@lucide/svelte'
-  import type { ColumnDef } from '@tanstack/table-core'
+  import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import type { PageProps } from './$types'
   import StudyProgramTableAction from './(components)/studyProgram-table-action.svelte'
   import StudyProgramTableStatus from './(components)/studyProgram-table-status.svelte'
-  import StudyProgramTable from './(components)/studyProgram-table.svelte'
+  import StudyProgramTable, { features } from './(components)/studyProgram-table.svelte'
   import type {
     PublishedDocument,
     StudyProgramManagerInfo
-  } from '$lib/schemas/study-program-artifacts'
+  } from '#lib/schemas/study-program-artifacts.ts'
   import { getStudyProgramManagement } from './studyprogram.remote'
-  import { fmtDateTime, fmtStudyProgramWithoutPO } from '$lib/formats'
+  import { fmtDateTime, fmtStudyProgramWithoutPO } from '#lib/formats.ts'
 
   let { data }: PageProps = $props()
   const management = $derived(await getStudyProgramManagement())
@@ -37,8 +36,8 @@
     document.cookie = `${SELECTED_TAB_COOKIE_NAME}=${value}; path=/; max-age=${SELECTED_TAB_COOKIE_MAX_AGE}`
   }
 
-  const columns: ColumnDef<StudyProgramManagerInfo>[] = $derived.by(() => {
-    let cols: ColumnDef<StudyProgramManagerInfo>[] = [
+  const columns: ColumnDef<typeof features, StudyProgramManagerInfo>[] = $derived.by(() => {
+    let cols: ColumnDef<typeof features, StudyProgramManagerInfo>[] = [
       {
         accessorKey: 'title',
         header: 'Studiengang',
@@ -174,9 +173,9 @@
         <p class="text-muted-foreground text-sm">
           Über den jeweiligen Studiengang wird die Prüfungsliste eines Semesters konfiguriert, in
           der Vorschau geprüft und von PAVs freigegeben. Die PDF wird anschließend unter
-          <a href={resolve('/exam-lists')} class="text-primary underline hover:no-underline"
-            >Prüfungslisten</a
-          >
+          <a href={resolve('/exam-lists')} class="text-primary underline hover:no-underline">
+            Prüfungslisten
+          </a>
           veröffentlicht. Pro Studiengang, PO und Semester gibt es eine Prüfungsliste; eine erneute Freigabe
           ersetzt sie.
         </p>
@@ -185,9 +184,9 @@
         <p class="text-muted-foreground text-sm">
           Über den jeweiligen Studiengang kann das Modulhandbuch konfiguriert, in der Vorschau
           geprüft und freigegeben werden. Die Freigabe veröffentlicht diese Fassung. Sie ist unter
-          <a href={resolve('/module-catalogs')} class="text-primary underline hover:no-underline"
-            >Modulhandbücher</a
-          >
+          <a href={resolve('/module-catalogs')} class="text-primary underline hover:no-underline">
+            Modulhandbücher
+          </a>
           öffentlich abrufbar. Eine erneute Freigabe ersetzt die vorherige Fassung.
         </p>
       </Tabs.Content>

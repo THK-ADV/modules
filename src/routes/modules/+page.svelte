@@ -1,9 +1,9 @@
 <script lang="ts" module>
-  import DataTableTitleButton from '$lib/components/modules-table-title-button.svelte'
-  import { renderComponent } from '$lib/components/ui/data-table/index.js'
-  import type { ModuleView, StudyProgramModuleAssociation } from '$lib/schemas/module-view'
-  import type { ColumnDef } from '@tanstack/table-core'
+  import DataTableTitleButton from '#lib/components/modules-table-title-button.svelte'
+  import type { ModuleView, StudyProgramModuleAssociation } from '#lib/schemas/module-view.ts'
+  import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import DataTableModuleTypeCell from './(components)/modules-table-moduleType-cell.svelte'
+  import type { features } from './(components)/modules-table.svelte'
 
   function fmtRecommendedSemesters(xs: ReadonlyArray<StudyProgramModuleAssociation>) {
     let semester: number[]
@@ -22,7 +22,7 @@
     }
   }
 
-  const columns: ColumnDef<ModuleView>[] = [
+  const columns: ColumnDef<typeof features, ModuleView>[] = [
     {
       accessorKey: 'title',
       header: ({ column }) => {
@@ -41,7 +41,7 @@
           status: row.original.status
         })
       },
-      sortingFn: 'alphanumeric'
+      sortFn: 'alphanumeric'
     },
     {
       accessorKey: 'moduleManagement',
@@ -58,7 +58,7 @@
           management: row.original.moduleManagement
         })
       },
-      sortingFn: (lhs, rhs) => {
+      sortFn: (lhs, rhs) => {
         const lhsEmpty = lhs.original.moduleManagement.length === 0
         const rhsEmpty = rhs.original.moduleManagement.length === 0
 
@@ -104,7 +104,7 @@
   import type { PageProps } from './$types'
   import ModuleTableTitleCell from './(components)/module-table-title-cell.svelte'
   import ModulesTable from './(components)/modules-table.svelte'
-  import { fmtCredits, fmtDate, peopleShortOrdering } from '$lib/formats'
+  import { fmtCredits, fmtDate, peopleShortOrdering } from '#lib/formats.ts'
   import ModuleTableManagementCell from './(components)/modules-table-management-cell.svelte'
 
   let { data }: PageProps = $props()

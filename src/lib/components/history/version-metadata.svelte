@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { isParsed, type ModuleVersion } from '$lib/schemas/module-version'
-  import { fmtDateLong, fmtSemester } from '$lib/formats'
+  import { isParsed, type ModuleVersion } from '#lib/schemas/module-version.ts'
+  import { fmtDateLong, fmtSemester } from '#lib/formats.ts'
 
   type Props = { version: ModuleVersion }
 

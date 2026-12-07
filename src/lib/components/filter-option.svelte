@@ -7,12 +7,12 @@
 </script>
 
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge'
-  import { Button, buttonVariants } from '$lib/components/ui/button'
-  import * as Command from '$lib/components/ui/command'
-  import * as Popover from '$lib/components/ui/popover'
-  import { Separator } from '$lib/components/ui/separator'
-  import { cn } from '$lib/utils.js'
+  import { Badge } from '#lib/components/ui/badge/index.ts'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.ts'
+  import * as Command from '#lib/components/ui/command/index.ts'
+  import * as Popover from '#lib/components/ui/popover/index.ts'
+  import { Separator } from '#lib/components/ui/separator/index.ts'
+  import { cn } from '#lib/utils.js'
   import { Check, CirclePlus } from '@lucide/svelte'
   import { PagedSearch } from './paged-search.svelte'
   import CommandShowMore from './command-show-more.svelte'

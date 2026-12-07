@@ -1,21 +1,20 @@
 <script lang="ts">
-  import QueryError from '$lib/components/query-error.svelte'
-  import { browser } from '$app/environment'
+  import QueryError from '#lib/components/query-error.svelte'
+  import { browser } from '$app/env'
   import { goto } from '$app/navigation'
   import { navigating, page } from '$app/state'
-  import { ModulePreviewPlaceholder } from '$lib/components/module-detail'
-  import SuccessMessage from '$lib/components/success-message.svelte'
-  import { Button } from '$lib/components/ui/button'
-  import { renderComponent } from '$lib/components/ui/data-table/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import type { ModuleDraft } from '$lib/schemas/module-draft'
+  import { ModulePreviewPlaceholder } from '#lib/components/module-detail/index.ts'
+  import SuccessMessage from '#lib/components/success-message.svelte'
+  import { Button } from '#lib/components/ui/button/index.ts'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import type { ModuleDraft } from '#lib/schemas/module-draft.ts'
   import { BookOpen, Plus } from '@lucide/svelte'
-  import type { ColumnDef } from '@tanstack/table-core'
+  import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'
   import type { PageProps } from './$types'
   import { getModuleDrafts } from './module-drafts.remote'
   import ModuleDraftStatusCell from './(components)/module-draft-status-cell.svelte'
   import ModuleDraftTableActions from './(components)/module-draft-table-actions.svelte'
-  import ModuleDraftTable from './(components)/module-draft-table.svelte'
+  import ModuleDraftTable, { features } from './(components)/module-draft-table.svelte'
   import ModuleDraftTitleCell from './(components)/module-draft-title-cell.svelte'
   import SemesterCycleProgress from './(components)/semester-cycle-progress.svelte'
 
@@ -33,7 +32,7 @@
     drafts.current?.moduleDrafts.find(({ module }) => module.id === selectedModuleId) ?? null
   )
 
-  const columns: ColumnDef<ModuleDraft>[] = [
+  const columns: ColumnDef<typeof features, ModuleDraft>[] = [
     {
       accessorKey: 'title',
       header: 'Modulbezeichnung',
@@ -80,9 +79,9 @@
         action === 'updated' ? 'Modul wurde aktualisiert' : 'Modul wurde erstellt'
 
       // clean up URL after showing message
-      const url = new URL(page.url)
+      const url = new URL(page.url.href)
       url.searchParams.delete('action')
-      goto(url.toString(), { replaceState: true, noScroll: true })
+      goto(url.toString(), { replace: true, reset: false })
     }
   })
 
@@ -113,8 +112,10 @@
             class="text-foreground decoration-muted-foreground/40 hover:decoration-foreground underline underline-offset-2 transition-colors"
             href="/help#review-process"
             target="_blank"
-            rel="noopener noreferrer">Änderungen bestimmter Attribute</a
+            rel="noopener noreferrer"
           >
+            Änderungen bestimmter Attribute
+          </a>
           notwendig.
         </p>
       </div>
@@ -157,10 +158,11 @@
       ? 'w-[min(42vw,48rem)]'
       : 'w-0 border-l-0'}"
   >
-    {#if selectedModule}
+    {#if selectedModuleId && selectedModule}
       <div class="h-full w-[min(42vw,48rem)]">
+        <!-- the id must not depend on the draft object: a refreshed draft would restart the preview query -->
         <ModulePreviewPlaceholder
-          id={selectedModule.module.id}
+          id={selectedModuleId}
           moduleDraftState={selectedModule.moduleDraftState}
           onClose={() => (selectedModuleId = null)}
         />

@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { browser } from '$app/environment'
-  import BookingDetailsDialog from '$lib/components/schedule/booking-details-dialog.svelte'
+  import { browser } from '$app/env'
+  import BookingDetailsDialog from '#lib/components/schedule/booking-details-dialog.svelte'
   import BookingEditDialog, {
     type Mode as BookingMode
-  } from '$lib/components/schedule/booking-edit-dialog.svelte'
-  import BookingKindPicker from '$lib/components/schedule/booking-kind-picker.svelte'
+  } from '#lib/components/schedule/booking-edit-dialog.svelte'
+  import BookingKindPicker from '#lib/components/schedule/booking-kind-picker.svelte'
   import {
     createBookings,
     deleteBooking,
     fetchBookingSeriesOccurrences,
     updateBooking,
     updateBookingSeries
-  } from '$lib/components/schedule/booking.remote'
-  import * as RadioGroup from '$lib/components/ui/radio-group/index.js'
+  } from '#lib/components/schedule/booking.remote.ts'
+  import * as RadioGroup from '#lib/components/ui/radio-group/index.js'
   import {
     toBookingEdit,
     type BookingCreate,
@@ -20,7 +20,7 @@
     type BookingKind,
     type CampusBooking,
     type TeachingBooking
-  } from '$lib/schemas/booking'
+  } from '#lib/schemas/booking.ts'
   import {
     isScheduleLike,
     type CalendarEvent,
@@ -29,31 +29,31 @@
     type EventCopyInfo,
     type EventDropInfo,
     type EventResizeInfo
-  } from '$lib/calendar'
-  import ErrorMessage from '$lib/components/error-message.svelte'
-  import ScheduleEntryDetailsDialog from '$lib/components/schedule/schedule-entry-details-dialog.svelte'
+  } from '#lib/calendar/index.ts'
+  import ErrorMessage from '#lib/components/error-message.svelte'
+  import ScheduleEntryDetailsDialog from '#lib/components/schedule/schedule-entry-details-dialog.svelte'
   import ScheduleEntryEditDialog, {
     type Mode
-  } from '$lib/components/schedule/schedule-entry-edit-dialog.svelte'
-  import ScheduleEntryUpdateScopeDialog from '$lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
-  import type { ScheduleEntryEditorApi } from '$lib/components/schedule/schedule-entry-editor-api'
-  import ScheduleFilter from '$lib/components/schedule/schedule-filter.svelte'
-  import { ScheduleSources } from '$lib/components/schedule/schedule-sources.svelte'
-  import Schedule from '$lib/components/schedule/schedule.svelte'
-  import { getErrorMessage } from '$lib/errors'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { schedulePlanningFilter } from '$lib/stores/schedule-filter.svelte'
+  } from '#lib/components/schedule/schedule-entry-edit-dialog.svelte'
+  import ScheduleEntryUpdateScopeDialog from '#lib/components/schedule/schedule-entry-update-scope-dialog.svelte'
+  import type { ScheduleEntryEditorApi } from '#lib/components/schedule/schedule-entry-editor-api.ts'
+  import ScheduleFilter from '#lib/components/schedule/schedule-filter.svelte'
+  import { ScheduleSources } from '#lib/components/schedule/schedule-sources.svelte.ts'
+  import Schedule from '#lib/components/schedule/schedule.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
   import type {
     ScheduleEntry,
     ScheduleEntryCreate,
     ScheduleEntryEdit,
     ScheduleEntryUpdateScope
-  } from '$lib/schemas/schedule'
+  } from '#lib/schemas/schedule.ts'
   import type {
     CalendarEvent as HolidayCalendarEvent,
     HolidayEventProps,
     SemesterPlanEventProps
-  } from '$lib/calendar'
+  } from '#lib/calendar/index.ts'
   import type { Snippet } from 'svelte'
 
   interface CalendarData {
@@ -459,7 +459,7 @@
                 <RadioGroup.Item id="create-schedule" value="schedule" class="peer sr-only" />
                 <Label
                   for="create-schedule"
-                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
                 >
                   Veranstaltungen
                 </Label>
@@ -468,7 +468,7 @@
                 <RadioGroup.Item id="create-booking" value="booking" class="peer sr-only" />
                 <Label
                   for="create-booking"
-                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-data-[state=checked]:shadow-sm peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                  class="text-muted-foreground hover:text-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:text-foreground peer-focus-visible:ring-ring flex h-9 cursor-pointer items-center rounded-md px-3 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-data-[state=checked]:shadow-sm"
                 >
                   Einzelbuchung
                 </Label>

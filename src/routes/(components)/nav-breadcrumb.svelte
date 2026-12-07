@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import * as Breadcrumb from '$lib/components/ui/breadcrumb'
-  import { createBreadcrumbItems } from '$lib/routes'
+  import * as Breadcrumb from '#lib/components/ui/breadcrumb/index.ts'
+  import { createBreadcrumbItems } from '#lib/routes.ts'
 
   const breadcrumbItems = $derived(
     createBreadcrumbItems(page.route.id, page.url.pathname, page.data.breadcrumbLabels)

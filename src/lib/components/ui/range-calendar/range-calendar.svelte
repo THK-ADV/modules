@@ -1,8 +1,8 @@
 <script lang="ts">
   import { isEqualMonth, type DateValue } from '@internationalized/date'
   import { RangeCalendar as RangeCalendarPrimitive } from 'bits-ui'
-  import type { ButtonVariant } from '$lib/components/ui/button/index.js'
-  import { cn, type WithoutChildrenOrChild } from '$lib/utils.js'
+  import type { ButtonVariant } from '#lib/components/ui/button/index.js'
+  import { cn, type WithoutChildrenOrChild } from '#lib/utils.js'
   import RangeCalendarCaption from './range-calendar-caption.svelte'
   import RangeCalendarCell from './range-calendar-cell.svelte'
   import RangeCalendarDay from './range-calendar-day.svelte'
@@ -59,7 +59,7 @@
   {weekdayFormat}
   {disableDaysOutsideMonth}
   class={cn(
-    'p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] group/calendar bg-background p-3 [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',
+    'group/calendar bg-background p-2 p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',
     className
   )}
   {locale}

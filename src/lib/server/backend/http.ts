@@ -23,12 +23,12 @@ export async function fetchBackend(
   try {
     resp = await fetch(input, init)
   } catch {
-    throw error(503, { message: 'Backend ist nicht erreichbar' })
+    throw error(503, 'Backend ist nicht erreichbar')
   }
 
   if (!resp.ok && !accepted.includes(resp.status)) {
     const message = (await readBackendErrorMessage(resp)) || fallbackMessage
-    throw error(resp.status, { message })
+    throw error(resp.status, message)
   }
 
   return resp
@@ -49,13 +49,13 @@ export async function fetchBackendJson<Schema extends ZodType>(
   try {
     data = await resp.json()
   } catch {
-    throw error(502, { message: fallbackMessage })
+    throw error(502, fallbackMessage)
   }
 
   const result = schema.safeParse(data)
   if (!result.success) {
     console.error(`Ungültige Backend-Antwort für ${String(input)}`, result.error.issues)
-    throw error(502, { message: fallbackMessage })
+    throw error(502, fallbackMessage)
   }
 
   return result.data
@@ -69,7 +69,7 @@ export function parseBackendRequestInput<Schema extends ZodType>(
   const result = schema.safeParse(input)
   if (!result.success) {
     console.error(message, result.error.issues)
-    throw error(400, { message })
+    throw error(400, message)
   }
 
   return result.data

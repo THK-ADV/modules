@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import InactiveModuleIcon from '$lib/components/inactive-module-icon.svelte'
+  import InactiveModuleIcon from '#lib/components/inactive-module-icon.svelte'
 
   let { id, title, abbrev, status }: { id: string; title: string; abbrev: string; status: string } =
     $props()

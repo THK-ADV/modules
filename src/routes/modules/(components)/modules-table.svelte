@@ -1,23 +1,49 @@
+<script lang="ts" module>
+  import {
+    columnFilteringFeature,
+    columnVisibilityFeature,
+    createFilteredRowModel,
+    createPaginatedRowModel,
+    createSortedRowModel,
+    globalFilteringFeature,
+    rowPaginationFeature,
+    rowSortingFeature,
+    sortFn_alphanumeric,
+    sortFn_datetime,
+    sortFn_text,
+    tableFeatures
+  } from '@tanstack/svelte-table'
+
+  export const features = tableFeatures({
+    columnFilteringFeature,
+    globalFilteringFeature,
+    rowSortingFeature,
+    rowPaginationFeature,
+    columnVisibilityFeature,
+    filteredRowModel: createFilteredRowModel(),
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+    sortFns: { alphanumeric: sortFn_alphanumeric, datetime: sortFn_datetime, text: sortFn_text }
+  })
+</script>
+
 <script lang="ts">
-  import TablePagination from '$lib/components/table-pagination.svelte'
-  import { createSvelteTable, FlexRender } from '$lib/components/ui/data-table/index.js'
-  import * as Table from '$lib/components/ui/table/index.js'
-  import { moduleFilter, showModuleTableRow } from '$lib/stores/module-filter.svelte'
-  import type { ModuleView } from '$lib/schemas/module-view'
+  import TablePagination from '#lib/components/table-pagination.svelte'
+  import * as Table from '#lib/components/ui/table/index.js'
+  import { moduleFilter, showModuleTableRow } from '#lib/stores/module-filter.svelte.ts'
+  import type { ModuleView } from '#lib/schemas/module-view.ts'
   import {
     type ColumnDef,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
+    createTable,
+    FlexRender,
     type SortingState,
-    type VisibilityState
-  } from '@tanstack/table-core'
+    type ColumnVisibilityState
+  } from '@tanstack/svelte-table'
   import DataTableFilter from './modules-table-filter.svelte'
-  import { IsMobile } from '$lib/hooks/is-mobile.svelte'
+  import { IsMobile } from '#lib/hooks/is-mobile.svelte.ts'
 
   type DataTableProps = {
-    columns: ColumnDef<ModuleView>[]
+    columns: ColumnDef<typeof features, ModuleView>[]
     data: ModuleView[]
   }
 
@@ -28,7 +54,7 @@
 
   let sorting = $state<SortingState>([{ id: 'title', desc: false }])
 
-  let columnVisibility: VisibilityState = $derived.by(() => {
+  let columnVisibility: ColumnVisibilityState = $derived.by(() => {
     if (isMobile.current) {
       return {
         title: true,
@@ -49,7 +75,8 @@
 
   const globalFilter = $derived(moduleFilter.changed)
 
-  const table = createSvelteTable({
+  const table = createTable({
+    features,
     // data
     get data() {
       return data
@@ -57,9 +84,7 @@
     get columns() {
       return columns
     },
-    getCoreRowModel: getCoreRowModel(),
     // sorting
-    getSortedRowModel: getSortedRowModel(),
     onSortingChange: (updater) => {
       if (typeof updater === 'function') {
         sorting = updater(sorting)
@@ -67,10 +92,8 @@
         sorting = updater
       }
     },
-    getFilteredRowModel: getFilteredRowModel(),
     globalFilterFn: (row) => showModuleTableRow(row.original),
     // pagination
-    getPaginationRowModel: getPaginationRowModel(),
     onPaginationChange: (updater) => {
       moduleFilter.pagination =
         typeof updater === 'function' ? updater(moduleFilter.pagination) : updater
@@ -103,10 +126,7 @@
             {#each headerGroup.headers as header (header.id)}
               <Table.Head>
                 {#if !header.isPlaceholder}
-                  <FlexRender
-                    content={header.column.columnDef.header}
-                    context={header.getContext()}
-                  />
+                  <FlexRender {header} />
                 {/if}
               </Table.Head>
             {/each}
@@ -115,18 +135,18 @@
       </Table.Header>
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
-          <Table.Row data-state={row.getIsSelected() && 'selected'}>
+          <Table.Row>
             {#each row.getVisibleCells() as cell (cell.id)}
               <Table.Cell>
-                <FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+                <FlexRender {cell} />
               </Table.Cell>
             {/each}
           </Table.Row>
         {:else}
           <Table.Row>
-            <Table.Cell colspan={columns.length} class="h-24 text-center"
-              >Keine Ergebnisse.</Table.Cell
-            >
+            <Table.Cell colspan={columns.length} class="h-24 text-center">
+              Keine Ergebnisse.
+            </Table.Cell>
           </Table.Row>
         {/each}
       </Table.Body>

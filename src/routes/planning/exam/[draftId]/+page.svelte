@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import Spinner from '$lib/components/ui/spinner/spinner.svelte'
-  import { getErrorMessage } from '$lib/errors'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import Spinner from '#lib/components/ui/spinner/spinner.svelte'
+  import { getErrorMessage } from '#lib/errors.ts'
   import { CalendarClock } from '@lucide/svelte'
   import type { PageProps } from './$types'
   import ExamPlanEditor from '../(components)/exam-plan-editor.svelte'
@@ -76,8 +76,10 @@
                 getExamEntries(data.draftId).refresh()
               ]).catch(() => {})
               reset()
-            }}>Erneut versuchen</Button
+            }}
           >
+            Erneut versuchen
+          </Button>
         </div>
       </div>
     {/snippet}

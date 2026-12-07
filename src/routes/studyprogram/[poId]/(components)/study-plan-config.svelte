@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import * as Select from '$lib/components/ui/select/index.js'
-  import { Switch } from '$lib/components/ui/switch/index.js'
-  import type { ModuleCatalogModuleOption } from '$lib/schemas/module-catalog'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as Select from '#lib/components/ui/select/index.js'
+  import { Switch } from '#lib/components/ui/switch/index.js'
+  import type { ModuleCatalogModuleOption } from '#lib/schemas/module-catalog.ts'
   import { Info, Plus, Trash2, X } from '@lucide/svelte'
-  import { fmtCredits } from '$lib/formats'
+  import { fmtCredits } from '#lib/formats.ts'
   import { slide } from 'svelte/transition'
   import {
     earliestSemester,

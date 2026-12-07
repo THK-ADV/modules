@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { examModuleAbbrevs } from '$lib/schemas/exam-planning'
-  import * as Card from '$lib/components/ui/card/index.js'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import * as Empty from '$lib/components/ui/empty/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
-  import { fmtTime } from '$lib/formats'
-  import { Badge } from '$lib/components/ui/badge/index.js'
-  import { cn } from '$lib/utils'
+  import { examModuleAbbrevs } from '#lib/schemas/exam-planning.ts'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import * as Empty from '#lib/components/ui/empty/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
+  import { fmtTime } from '#lib/formats.ts'
+  import { Badge } from '#lib/components/ui/badge/index.js'
+  import { cn } from '#lib/utils.ts'
   import { CircleCheck } from '@lucide/svelte'
   import { isCount, missingPartition } from '../exam-planning'
   import InvigilatorPicker from '../invigilator-picker.svelte'
@@ -47,8 +47,8 @@
             {/if}
             <p class={cn('text-sm font-medium tabular-nums', col)}>
               {fmtTime(row.start)}<span class="text-muted-foreground font-normal">
-                – {fmtTime(row.end)}</span
-              >
+                – {fmtTime(row.end)}
+              </span>
             </p>
             <div class={cn('min-w-0 space-y-2', col)}>
               <div>
@@ -110,9 +110,9 @@
                       {#if canEdit}
                         {@const id = `required-${row.id}-${r.room}`}
                         <div class="flex items-center gap-2">
-                          <Label for={id} class="text-muted-foreground text-xs font-normal"
-                            >Bedarf</Label
-                          >
+                          <Label for={id} class="text-muted-foreground text-xs font-normal">
+                            Bedarf
+                          </Label>
                           <Input
                             {id}
                             type="number"
@@ -133,9 +133,9 @@
                           />
                         </div>
                       {/if}
-                      <Badge variant="outline" class={cn('font-normal', stateClass)}
-                        >{stateLabel}</Badge
-                      >
+                      <Badge variant="outline" class={cn('font-normal', stateClass)}>
+                        {stateLabel}
+                      </Badge>
                     </div>
                   </li>
                 {/each}
@@ -152,9 +152,9 @@
       <Empty.Root class="py-10">
         <Empty.Header>
           <CircleCheck class="text-muted-foreground mx-auto size-5" aria-hidden="true" />
-          <Empty.Title class="text-sm"
-            >{inv.rows.length ? 'Keine Treffer' : 'Keine Termine'}</Empty.Title
-          >
+          <Empty.Title class="text-sm">
+            {inv.rows.length ? 'Keine Treffer' : 'Keine Termine'}
+          </Empty.Title>
           <Empty.Description>
             {inv.rows.length
               ? 'Kein Termin passt zu Suche und Filter.'

@@ -1,14 +1,14 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import {
   indexCourses,
   type IndexedCourse,
   type ModuleFilterOption
-} from '$lib/components/module-filter/types'
-import { type StudyProgramFilterOption } from '$lib/components/study-program-filter'
-import { toStudyProgramFilterOption } from '$lib/components/study-program-filter/options'
-import type { FilterData } from '$lib/components/filter-option.svelte'
-import type { StudyProgram } from '$lib/schemas/study-program'
-import { getShareList, type FilterShareParams } from '$lib/components/filter-share'
+} from '#lib/components/module-filter/types.ts'
+import { type StudyProgramFilterOption } from '#lib/components/study-program-filter/index.ts'
+import { toStudyProgramFilterOption } from '#lib/components/study-program-filter/options.ts'
+import type { FilterData } from '#lib/components/filter-option.svelte'
+import type { StudyProgram } from '#lib/schemas/study-program.ts'
+import { getShareList, type FilterShareParams } from '#lib/components/filter-share/index.ts'
 import { uiStore } from './ui.svelte'
 import {
   getArrayFromLocalStorage,

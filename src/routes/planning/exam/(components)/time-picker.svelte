@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js'
-  import * as Popover from '$lib/components/ui/popover/index.js'
-  import { ScrollArea } from '$lib/components/ui/scroll-area/index.js'
-  import { cn } from '$lib/utils'
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
+  import * as Popover from '#lib/components/ui/popover/index.js'
+  import { ScrollArea } from '#lib/components/ui/scroll-area/index.js'
+  import { cn } from '#lib/utils.ts'
   import { Clock } from '@lucide/svelte'
 
   /** Time of day as `HH:mm`, chosen by hour and five-minute step like the booking dialog. */

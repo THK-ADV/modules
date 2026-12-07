@@ -1,10 +1,10 @@
 <script lang="ts">
   import { beforeNavigate } from '$app/navigation'
-  import { Button } from '$lib/components/ui/button/index.js'
-  import * as Dialog from '$lib/components/ui/dialog/index.js'
-  import { Input } from '$lib/components/ui/input/index.js'
-  import * as ToggleGroup from '$lib/components/ui/toggle-group/index.js'
-  import { cn } from '$lib/utils'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import * as Dialog from '#lib/components/ui/dialog/index.js'
+  import { Input } from '#lib/components/ui/input/index.js'
+  import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js'
+  import { cn } from '#lib/utils.ts'
   import { CircleCheck, Search, TriangleAlert, UserRoundCheck, X } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
   import {
@@ -14,9 +14,9 @@
     getExamPoolConfig,
     saveExamPoolConfig
   } from '../../exam-planning.remote'
-  import { plural } from '$lib/formats'
+  import { plural } from '#lib/formats.ts'
   import ExamPoolSettings from '../exam-pool-settings.svelte'
-  import RefreshButton from '$lib/components/refresh-button.svelte'
+  import RefreshButton from '#lib/components/refresh-button.svelte'
   import { Invigilation } from './invigilation.svelte'
   import SelectionBar from './selection-bar.svelte'
   import InvigilationList from './invigilation-list.svelte'
@@ -157,8 +157,9 @@
       <ToggleGroup.Item
         value="overlaps"
         class={cn('px-3', !status.overlapPersons && inv.view !== 'overlaps' && 'hidden')}
-        >Überschneidungen</ToggleGroup.Item
       >
+        Überschneidungen
+      </ToggleGroup.Item>
     </ToggleGroup.Root>
   </div>
 

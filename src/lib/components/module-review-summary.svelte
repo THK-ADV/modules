@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
-  import { getErrorMessage } from '$lib/errors'
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js'
-  import { Label } from '$lib/components/ui/label/index.js'
+  import { getErrorMessage } from '#lib/errors.ts'
+  import { Checkbox } from '#lib/components/ui/checkbox/index.js'
+  import { Label } from '#lib/components/ui/label/index.js'
   import { CircleCheck, CircleX, Eye, FileDiff, SquarePen } from '@lucide/svelte'
   import ErrorMessage from './error-message.svelte'
   import Button from './ui/button/button.svelte'
@@ -116,9 +116,9 @@
           >
             <Eye class="size-4" />
           </span>
-          <span class="text-foreground text-sm"
-            >Änderungen, die im Review geprüft werden müssen</span
-          >
+          <span class="text-foreground text-sm">
+            Änderungen, die im Review geprüft werden müssen
+          </span>
         </div>
         <div class="flex items-center gap-2.5">
           <span
@@ -135,8 +135,10 @@
           href="/help#review-process"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-primary font-medium underline-offset-2 hover:underline">Hilfe</a
-        >.
+          class="text-primary font-medium underline-offset-2 hover:underline"
+        >
+          Hilfe
+        </a>.
       </p>
     </div>
 
@@ -181,9 +183,9 @@
               />
               <span class="text-foreground text-sm font-medium select-none">
                 {review.studyProgram}
-                <span class="text-muted-foreground ml-1 text-xs font-normal"
-                  >(als {review.role})</span
-                >
+                <span class="text-muted-foreground ml-1 text-xs font-normal">
+                  (als {review.role})
+                </span>
               </span>
             </Label>
           {/each}

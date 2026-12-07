@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { Button } from '$lib/components/ui/button/index.js'
-  import { cn } from '$lib/utils.js'
+  import { Button } from '#lib/components/ui/button/index.js'
+  import { cn } from '#lib/utils.js'
   import PanelLeft from '@lucide/svelte/icons/panel-left'
   import type { ComponentProps } from 'svelte'
   import { useSidebar } from './context.svelte.js'
 
   let {
-    // eslint-disable-next-line no-useless-assignment -- required for Svelte bindable prop
     ref = $bindable(null),
     class: className,
     onclick,

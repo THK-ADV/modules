@@ -1,6 +1,6 @@
 import { getRequestEvent, query } from '$app/server'
-import { examPlanningLabelSchemas, invigilationPageSchema } from '$lib/schemas/exam-planning'
-import { fetchBackendJson } from '$lib/server/backend/http'
+import { examPlanningLabelSchemas, invigilationPageSchema } from '#lib/schemas/exam-planning.ts'
+import { fetchBackendJson } from '#lib/server/backend/http.ts'
 import { z } from 'zod/v4'
 
 const PAGE_SIZE = 20

@@ -8,7 +8,7 @@ import type {
   CourseType,
   ScheduleEntry,
   SemesterPlanEntry,
-  SemesterPlanType
+  SemesterPlanKind
 } from '#lib/schemas/schedule.ts'
 import type { ExamEntry } from '#lib/schemas/exam-planning.ts'
 import type { EventInput } from '@fullcalendar/core'
@@ -35,10 +35,7 @@ export interface HolidayEventProps {
 /**
  * Extended props for semester plan events.
  */
-export interface SemesterPlanEventProps extends Pick<
-  SemesterPlanEntry,
-  'type' | 'teachingUnit' | 'semesterIndex'
-> {
+export interface SemesterPlanEventProps extends Pick<SemesterPlanEntry, 'kind'> {
   source: 'semesterPlan'
 }
 
@@ -95,14 +92,18 @@ export type EventSource = CalendarEventProps['source']
 
 export const HOLIDAY_COLOR = '#5C5462'
 
-export const SEMESTER_PLAN_TYPE_COLORS: Record<SemesterPlanType, string> = {
+/** Calendar background per kind; its white text reads in light and dark mode. */
+export const SEMESTER_PLAN_KIND_COLORS: Record<SemesterPlanKind, string> = {
   exam: '#D06B5A',
-  lecture: '#000000',
   block: '#4E8E84',
-  project: '#4E8E84',
-  closed_building: HOLIDAY_COLOR,
-  self_study: '#8CB84A',
-  semester_break: '#8CB84A'
+  closed_building: HOLIDAY_COLOR
+}
+
+/** Day backgrounds per kind in the semester plan editor, in the hues of `SEMESTER_PLAN_KIND_COLORS`. */
+export const SEMESTER_PLAN_KIND_CLASSES: Record<SemesterPlanKind, string> = {
+  exam: 'bg-red-200 dark:bg-red-900',
+  block: 'bg-teal-200 dark:bg-teal-800',
+  closed_building: 'bg-stone-300 dark:bg-stone-600'
 }
 
 export const COURSE_TYPE_COLORS: Record<CourseType, string> = {

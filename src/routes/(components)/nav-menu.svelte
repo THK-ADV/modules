@@ -4,7 +4,6 @@
   import {
     Book,
     CalendarClock,
-    CalendarCog,
     CalendarDays,
     CalendarPlus,
     ChevronRight,
@@ -19,6 +18,7 @@
     Megaphone,
     Pencil,
     Presentation,
+    RouteArrowRight,
     Search,
     Shield,
     Signature,
@@ -27,7 +27,16 @@
   } from '@lucide/svelte'
   import { coreDataEntities } from '#lib/core-data/entities.ts'
 
-  type NavPath = Exclude<keyof typeof routeLabels, `${string}[${string}`>
+  /** Static routes linked from the sidebar; `resolve` cannot check a union of more than 25 routes. */
+  type NavPath = Exclude<
+    keyof typeof routeLabels,
+    | `${string}[${string}`
+    | '/assessment-methods'
+    | '/git'
+    | '/planning/schedule/live'
+    | '/privacy'
+    | '/settings'
+  >
 
   const mainRoutes = [
     { path: '/', icon: House },
@@ -123,6 +132,9 @@
     <Sidebar.Menu>
       {#if userInfo?.hasSchedulePlanningPrivileges}
         <Sidebar.MenuItem>
+          {@render navButton('/planning/schedule/semester-plan', RouteArrowRight)}
+        </Sidebar.MenuItem>
+        <Sidebar.MenuItem>
           {@render navButton('/planning/schedule/courses', Presentation)}
         </Sidebar.MenuItem>
       {/if}
@@ -130,8 +142,10 @@
         <Sidebar.MenuItem>
           {@render navButton(
             '/planning/schedule',
-            CalendarCog,
-            isActive('/planning/schedule') && !isActive('/planning/schedule/courses')
+            CalendarPlus,
+            isActive('/planning/schedule') &&
+              !isActive('/planning/schedule/courses') &&
+              !isActive('/planning/schedule/semester-plan')
           )}
         </Sidebar.MenuItem>
       {/if}

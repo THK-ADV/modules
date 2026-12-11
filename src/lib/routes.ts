@@ -48,6 +48,7 @@ export const routeLabels = {
   '/planning/exam/[draftId]/invigilation': 'Aufsichten',
   '/planning/exam/exams': 'Prüfungen',
   '/planning/schedule/courses': 'Veranstaltungen',
+  '/planning/schedule/semester-plan': 'Semesterplan',
   '/planning/schedule/live': 'Veröffentlichter Veranstaltungsplan',
   '/planning/bookings': 'Einzelbuchung',
   '/invigilations': 'Klausuraufsichten',

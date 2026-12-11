@@ -8,7 +8,7 @@
   import { cn } from '#lib/utils.ts'
   import { CopyCheck, CornerDownRight, RotateCcw, Search } from '@lucide/svelte'
   import { type Exam, type ExamListState, type Exclusion } from './exam-list-config.svelte'
-  import DateRangePicker from './date-range-picker.svelte'
+  import DateRangePicker from '#lib/components/date-range-picker.svelte'
 
   type LabelKind = 'identities' | 'assessmentMethods' | 'examPhases' | 'examPhaseAbbrevs'
 

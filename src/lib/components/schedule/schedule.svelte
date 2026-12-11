@@ -43,8 +43,8 @@
   })
 
   // Every source applies each active filter to its own fields. A source without a field for an
-  // active filter is hidden instead of shown unfiltered. The semester plan is context and only
-  // follows teaching unit and semester; holidays always show.
+  // active filter is hidden instead of shown unfiltered. The semester plan applies faculty-wide and,
+  // like holidays, always shows.
   const filteredEvents = $derived.by(() => {
     const {
       showSemester,
@@ -117,15 +117,7 @@
           has(moduleTypes, po.mandatory ? 'pm' : 'wm')
       )
 
-    if (showSemester) {
-      for (const entry of semesterEntries) {
-        const { teachingUnit, semesterIndex } = entry.extendedProps
-        // Entries without teaching unit or semester apply to all and stay.
-        if (teachingUnit !== null && !has(teachingUnits, teachingUnit)) continue
-        if (semesterIndex !== null && !hasAny(semesters, semesterIndex, self)) continue
-        allEvents.push(entry)
-      }
-    }
+    if (showSemester) allEvents.push(...semesterEntries)
 
     // Schedule entries and teaching bookings; `title` is the booking title for bookings. The search
     // also matches the course name and abbreviation and the titles and abbreviations of its modules.

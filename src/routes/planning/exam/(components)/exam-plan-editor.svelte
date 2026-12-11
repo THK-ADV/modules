@@ -125,7 +125,7 @@
       entries[0]?.start ??
       semesterEntries.find(
         (e) =>
-          e.extendedProps.type === 'exam' &&
+          e.extendedProps.kind === 'exam' &&
           String(e.start) >= plan.semester.start &&
           String(e.start) <= plan.semester.end
       )?.start ??

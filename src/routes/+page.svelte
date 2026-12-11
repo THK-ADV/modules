@@ -177,7 +177,7 @@
             <div>
               <p class="font-medium">Semesterplan</p>
               <p class="text-muted-foreground text-sm">
-                Vorlesungsfreie Zeit, Blockwochen und Prüfungswochen
+                Prüfungszeiträume, Blockwochen und Gebäudeschließungen
               </p>
             </div>
           </div>

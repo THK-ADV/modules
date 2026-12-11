@@ -9,7 +9,7 @@
   import { cn } from '#lib/utils.ts'
   import { LoaderCircle, Settings2 } from '@lucide/svelte'
   import { untrack, type Snippet } from 'svelte'
-  import DateRangePicker from './date-range-picker.svelte'
+  import DateRangePicker from '#lib/components/date-range-picker.svelte'
   import {
     forSemester,
     isComplete,

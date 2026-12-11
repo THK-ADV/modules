@@ -18,17 +18,15 @@ export const courseTypeSchema = z.enum(['lecture', 'lab', 'exercise', 'seminar',
 
 export type CourseType = z.infer<typeof courseTypeSchema>
 
-export const semesterPlanTypeSchema = z.enum([
-  'exam',
-  'lecture',
-  'block',
-  'project',
-  'closed_building',
-  'self_study',
-  'semester_break'
-])
+export const semesterPlanKindSchema = z.enum(['exam', 'block', 'closed_building'])
 
-export type SemesterPlanType = z.infer<typeof semesterPlanTypeSchema>
+export type SemesterPlanKind = z.infer<typeof semesterPlanKindSchema>
+
+export const semesterPlanKindLabels: Record<SemesterPlanKind, string> = {
+  exam: 'Prüfungszeitraum',
+  block: 'Blockwoche',
+  closed_building: 'Gebäude geschlossen'
+}
 
 export const schedulePoSchema = z.object({
   po: z.string().trim().min(1),
@@ -256,20 +254,49 @@ export const calendarHolidayListResponseSchema = z.array(
   })
 )
 
-export const semesterPlanEntryListResponseSchema = z.array(
-  z.object({
-    id: z.string().trim().min(1),
-    start: z.iso.date(),
-    end: z.iso.date(),
-    type: semesterPlanTypeSchema,
-    teachingUnit: z.string().trim().min(1).nullable(),
-    teachingUnitLabel: z.string().trim().min(1).nullable(),
-    semesterIndex: z.array(z.number().int()).nullable(),
-    phase: z.string().nullable()
-  })
-)
+const semesterPlanEntryWriteFields = {
+  start: z.iso.date(),
+  end: z.iso.date(),
+  kind: semesterPlanKindSchema,
+  label: z.string().trim().nullish()
+}
 
-export type SemesterPlanEntry = z.infer<typeof semesterPlanEntryListResponseSchema>[number]
+/** Faculty-wide entry from `start` to `end`, both inclusive. */
+export const semesterPlanEntrySchema = z.object({
+  ...semesterPlanEntryWriteFields,
+  id: z.uuid(),
+  label: z.string().nullable()
+})
+
+export type SemesterPlanEntry = z.infer<typeof semesterPlanEntrySchema>
+
+export const semesterPlanEntryWriteSchema = z
+  .object(semesterPlanEntryWriteFields)
+  .refine(({ start, end }) => end >= start, {
+    message: 'Ende darf nicht vor Beginn liegen',
+    path: ['end']
+  })
+
+export type SemesterPlanEntryWrite = z.infer<typeof semesterPlanEntryWriteSchema>
+
+/** First and second half of a semester's lecture period, each inclusive. */
+export const semesterPhasesSchema = z
+  .object({
+    semester: z.string().trim().min(1),
+    firstHalfStart: z.iso.date(),
+    firstHalfEnd: z.iso.date(),
+    secondHalfStart: z.iso.date(),
+    secondHalfEnd: z.iso.date()
+  })
+  .refine(
+    (p) =>
+      p.firstHalfStart <= p.firstHalfEnd &&
+      p.firstHalfEnd < p.secondHalfStart &&
+      p.secondHalfStart <= p.secondHalfEnd,
+    { message: 'Die Semesterhälften müssen aufeinander folgen und dürfen sich nicht überschneiden' }
+  )
+
+export type SemesterPhases = z.infer<typeof semesterPhasesSchema>
 
 // Client-side forms
 export const scheduleEntryFormFields = {

@@ -9,7 +9,7 @@ import {
   SELECTED_CALENDAR_VIEW_COOKIE_NAME,
   CALENDAR_VISIBLE_DAY_END,
   CALENDAR_VISIBLE_DAY_START,
-  SEMESTER_PLAN_TYPE_COLORS
+  SEMESTER_PLAN_KIND_COLORS
 } from '#lib/calendar/types.ts'
 import {
   calendarHolidayListResponseSchema,
@@ -18,11 +18,11 @@ import {
   scheduleEntriesRangeInputSchema,
   scheduleEntryListResponseSchema,
   scheduleSeriesOccurrenceListResponseSchema,
-  semesterPlanEntryListResponseSchema,
+  semesterPlanEntrySchema,
+  semesterPlanKindLabels,
   updateScheduleEntryInputSchema,
   type ScheduleEntryCreate,
   type ScheduleEntryEdit,
-  type SemesterPlanEntry,
   type SeriesOccurrence
 } from '#lib/schemas/schedule.ts'
 import { courseDefaultsSchema } from '#lib/schemas/courses.ts'
@@ -78,78 +78,33 @@ export async function fetchHolidays(fetch: typeof globalThis.fetch): Promise<Hol
   return { timeGrid, monthBg }
 }
 
-/** Fetches the semester plan entries for the current semester */
+/** The ISO date after `date`. */
+function nextDay(date: string): string {
+  const day = new Date(`${date}T00:00:00Z`)
+  day.setUTCDate(day.getUTCDate() + 1)
+  return day.toISOString().slice(0, 10)
+}
+
+/** Fetches the semester plan entries of the current and next semester. */
 export async function fetchSemesterEntries(
   fetch: typeof globalThis.fetch
 ): Promise<CalendarEvent<SemesterPlanEventProps>[]> {
-  const entries: SemesterPlanEntry[] = await fetchBackendJson(
+  const entries = await fetchBackendJson(
     fetch,
     '/api/semesterPlan',
-    semesterPlanEntryListResponseSchema,
+    z.array(semesterPlanEntrySchema),
     'Fehler beim Laden des Semesterplans'
   )
-
-  return entries.map((entry) => {
-    let title: string
-
-    switch (entry.type) {
-      case 'lecture': {
-        title = 'Vorlesung'
-        break
-      }
-      case 'exam': {
-        title = 'Prüfung'
-        break
-      }
-      case 'block': {
-        title = 'Block'
-        break
-      }
-      case 'project': {
-        title = 'Projekt'
-        break
-      }
-      case 'closed_building': {
-        title = 'Gebäude geschlossen'
-        break
-      }
-      case 'self_study': {
-        title = 'Selbstlernphase'
-        break
-      }
-      case 'semester_break': {
-        title = 'Vorlesungsfreie Zeit'
-        break
-      }
-      default: {
-        title = 'Unbekannt'
-        break
-      }
-    }
-
-    if (entry.teachingUnitLabel) {
-      title += ` (${entry.teachingUnitLabel})`
-    }
-
-    if (entry.semesterIndex) {
-      title += ` (${entry.semesterIndex.join(', ')})`
-    }
-
-    return {
-      id: entry.id,
-      title,
-      start: entry.start,
-      end: entry.end,
-      allDay: true,
-      backgroundColor: SEMESTER_PLAN_TYPE_COLORS[entry.type],
-      extendedProps: {
-        source: 'semesterPlan',
-        type: entry.type,
-        teachingUnit: entry.teachingUnit,
-        semesterIndex: entry.semesterIndex
-      }
-    }
-  })
+  return entries.map(({ id, start, end, kind, label }) => ({
+    id,
+    title: label ? `${semesterPlanKindLabels[kind]}: ${label}` : semesterPlanKindLabels[kind],
+    start,
+    // FullCalendar's all-day end is exclusive.
+    end: nextDay(end),
+    allDay: true,
+    backgroundColor: SEMESTER_PLAN_KIND_COLORS[kind],
+    extendedProps: { source: 'semesterPlan', kind }
+  }))
 }
 
 /** Fetches the schedule entries for a given date range */

@@ -31,10 +31,10 @@ export default ts.config(
     }
   },
   {
+    // Without `projectService`, since type information makes linting 15 times slower and only serves svelte/no-unused-props
     files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
     languageOptions: {
       parserOptions: {
-        projectService: true,
         extraFileExtensions: ['.svelte'],
         parser: ts.parser,
         svelteConfig

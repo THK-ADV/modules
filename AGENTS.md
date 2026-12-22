@@ -1,11 +1,28 @@
 # Agent guidelines
 
-## Code principles
+## Engineering principles
 
-- Use the least code necessary to fully achieve a goal
-- Prefer simple, concise implementations; avoid unnecessary abstractions
-- Do not write tests unless explicitly requested
-- Reach for slim and performant code in space and time. Consider appropriate data structures and algorithms
+- Solve the actual problem with the least and simplest correct code. Keep the diff focused, one purpose per PR, and remove complexity made obsolete by the change
+- Introduce an abstraction or dependency only for a concrete benefit today. Prefer existing platform capabilities and local conventions
+- Reach for slim and performant code in space and time. Choose data structures and algorithms for the expected volume; avoid repeated scans, redundant copies and unnecessary round trips
+- Make control flow, data ownership and invariants easy to follow
+- Preserve behavior and public contracts unless the task changes them. When the backend API ([mocogi](https://github.com/THK-ADV/mocogi)) changes, check roles, status codes and JSON formats against it and state the deployment order in the PR
+- Never weaken a check, silence a diagnostic or discard a meaningful test to make a change pass
+
+## Verification
+
+Follow the prompt if it says how to verify. At least:
+
+- `pnpm check` passes; `pnpm format` fixes the formatting
+- If necessary, write and run tests. Keep a new test only if it catches a realistic regression which existing checks miss
+- If necessary, click through the affected flow in a browser
+- Reread your diff for speculative abstractions, redundant state and repeated work. Report what you verified and what you could not
+
+## Code reviews
+
+- GPT-6.3 Astra (`high`) and Claude Opus 5.6 (`xhigh`) review in tandem: first in parallel and independently, then they discuss their findings, agree and report one joint result
+- Without being asked, get a review for changes to permissions, schemas, remote functions or shared abstractions, and for more than 300 changed lines
+- Report at most three consequential findings, each with evidence and a proposed fix. None is a valid result. Fix only confirmed findings within the scope of the change
 
 ## Frontend
 

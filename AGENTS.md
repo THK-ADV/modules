@@ -15,10 +15,11 @@ Follow the prompt if it says how to verify. At least:
 
 - `pnpm check` passes; `pnpm format` fixes the formatting
 - If necessary, write and run tests. Keep a new test only if it catches a realistic regression which existing checks miss
-- If necessary, click through the affected flow in a browser. `pnpm dev` targets production by default: for tests that write data, start a local backend and set `BACKEND_URL_PREFIX` to `http://localhost:9000`
+- If necessary, click through the affected flow in a browser. `pnpm dev` targets production by default. For writes or unreleased backend changes, use a local backend with `BACKEND_URL_PREFIX=http://localhost:9000 pnpm dev`. Keep local overrides out of commits
+- There is no test GitLab project: a local backend also writes to the production one. Edit only the module "Full Stack iOS Entwicklung mit Swift" (`6d7e31f7-0b9e-4162-be4e-89a977c0a9ed`) and treat everything else in GitLab as read-only
 - Reread your diff for speculative abstractions, redundant state and repeated work. Report what you verified and what you could not
 - Use semantic commit messages without agent co-author trailers
-- PR descriptions have two sections: `## Summary` (what changed and why, as short bullet points) and `## Testing` (what you verified and what you could not)
+- PR titles are short plain English without a `feat:`-style prefix. PR descriptions have two sections: `## Summary` (what changed and why, as short bullet points) and `## Testing` (what you verified and what you could not)
 
 ## Code reviews
 
@@ -30,7 +31,7 @@ Follow the prompt if it says how to verify. At least:
 ## Frontend
 
 - Before building or reworking a UI, research modern UX patterns for the task, e.g. how established products and design systems solve it today, and follow them. The patterns below and those already used in the app take precedence; if a researched pattern is clearly better, suggest changing them
-- Prefer shadcn components and Lucide icons, and ensure accessibility, dark mode support and responsive layouts
+- Reuse the components and behavior of the closest existing flow. Prefer shadcn components and Lucide icons, and ensure accessibility, dark mode support and responsive layouts
 - For new protected pages, check `protectedRoutePrefixes` in `src/hooks.server.ts` and enforce the required permissions server-side
 
 ### Admin and dashboard UX
@@ -70,6 +71,7 @@ Follow the prompt if it says how to verify. At least:
 
 ### Loading and mutating data
 
+- Avoid fetching or aggregating unused data. Use backend filters and projections where appropriate, and filter already-loaded data locally
 - Prefer colocated remote queries and commands (`*.remote.ts`) with targeted refresh over `load` and `invalidateAll`
 - Use server loads for access checks, redirects, request-specific data, breadcrumbs or avoiding waterfalls
 - A `svelte:boundary` with `pending` renders its fallback during SSR

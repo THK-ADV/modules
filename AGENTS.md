@@ -20,13 +20,14 @@ Follow the prompt if it says how to verify. At least:
 
 ## Code reviews
 
-- GPT-6.3 Astra (`high`) and Claude Opus 5.6 (`xhigh`) review in tandem: first in parallel and independently, then they discuss their findings, agree and report one joint result
+- GPT-6.3 Astra (`high`) and Claude Opus 5.6 (`high`) review in tandem: first in parallel and independently, then they discuss their findings, agree and report one joint result
 - Without being asked, get a review for changes to permissions, schemas, remote functions or shared abstractions, and for more than 300 changed lines
 - Report at most three consequential findings, each with evidence and a proposed fix. None is a valid result. Fix only confirmed findings within the scope of the change
 
 ## Frontend
 
-- For frontend work, use the frontend-design skill, follow existing UI patterns, prefer shadcn components and Lucide icons, and ensure accessibility, dark mode support, and responsive layouts
+- Before building or reworking a UI, research modern UX patterns for the task, e.g. how established products and design systems solve it today, and follow them. The patterns below and those already used in the app take precedence; if a researched pattern is clearly better, suggest changing them
+- Prefer shadcn components and Lucide icons, and ensure accessibility, dark mode support and responsive layouts
 
 ### Admin and dashboard UX
 

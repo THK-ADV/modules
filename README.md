@@ -24,6 +24,8 @@ pnpm install
 pnpm dev
 ```
 
+`pnpm check` prüft Formatierung, Lint, Typen und Build. CI führt denselben Befehl aus und muss vor dem Merge grün sein. `pnpm format` behebt die Formatierung.
+
 ## Kontakt & Support
 
 [schedule-dev@gm.fh-koeln.de](mailto:schedule-dev@gm.fh-koeln.de)

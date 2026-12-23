@@ -17,6 +17,7 @@ Follow the prompt if it says how to verify. At least:
 - If necessary, write and run tests. Keep a new test only if it catches a realistic regression which existing checks miss
 - If necessary, click through the affected flow in a browser
 - Reread your diff for speculative abstractions, redundant state and repeated work. Report what you verified and what you could not
+- PR descriptions have two sections: `## Summary` (what changed and why, as short bullet points) and `## Testing` (what you verified and what you could not)
 
 ## Code reviews
 

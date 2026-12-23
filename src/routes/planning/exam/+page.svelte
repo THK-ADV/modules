@@ -28,7 +28,7 @@
 <svelte:boundary>
   <ExamPlanList {header} {canEdit} />
   {#snippet pending()}
-    <div class="mx-auto w-full max-w-5xl space-y-8">
+    <div class="mx-auto w-full max-w-6xl space-y-8">
       {@render header()}
       <div
         class="bg-muted/30 flex items-center justify-center gap-3 rounded-xl border px-6 py-20"
@@ -40,7 +40,7 @@
     </div>
   {/snippet}
   {#snippet failed(error, reset)}
-    <div class="mx-auto w-full max-w-5xl space-y-8">
+    <div class="mx-auto w-full max-w-6xl space-y-8">
       {@render header()}
       <div class="space-y-4 rounded-xl border p-6" role="alert">
         <div class="space-y-1">

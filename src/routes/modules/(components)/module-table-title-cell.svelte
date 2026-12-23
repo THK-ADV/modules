@@ -10,8 +10,12 @@
   {#if status === 'inactive'}
     <InactiveModuleIcon />
   {/if}
-  <a href={resolve('/modules/[id=uuid]', { id })} title={`${title} (${abbrev})`}>
-    <span class="md:hidden">{abbrev}</span>
-    <span class="hidden md:inline">{title} ({abbrev})</span>
+  <!-- Two lines keep titles apart that only differ at the end, e.g. by a number. -->
+  <a
+    href={resolve('/modules/[id=uuid]', { id })}
+    title={`${title} (${abbrev})`}
+    class="line-clamp-2 wrap-anywhere hyphens-auto @3xl:line-clamp-none"
+  >
+    {title}<span class="hidden @3xl:inline">{` (${abbrev})`}</span>
   </a>
 </div>

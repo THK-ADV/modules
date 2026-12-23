@@ -24,7 +24,7 @@
   })
 </script>
 
-<div class="mx-auto max-w-3xl space-y-10">
+<div class="mx-auto w-full max-w-6xl space-y-10">
   <div>
     <h1 class="text-3xl font-bold tracking-tight">Einstellungen</h1>
     <p class="text-muted-foreground mt-1 text-sm">
@@ -44,7 +44,7 @@
       <!-- Theme -->
       <div class="space-y-3">
         <div class="text-sm font-medium">Erscheinungsbild</div>
-        <ToggleGroup.Root type="single" bind:value={userPrefersMode.current}>
+        <ToggleGroup.Root type="single" class="justify-start" bind:value={userPrefersMode.current}>
           <ToggleGroup.Item value="dark" aria-label="Dunkelmodus">
             <Moon class="size-4" />
           </ToggleGroup.Item>

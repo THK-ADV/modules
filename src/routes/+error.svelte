@@ -10,7 +10,7 @@
   const message = isUnexpectedError ? undefined : page.error?.message
 </script>
 
-<div class="space-y-2">
+<div class="mx-auto w-full max-w-6xl space-y-2">
   <h1 class="text-2xl font-bold tracking-tight">{title}</h1>
   {#if message}
     <p>Fehlernachricht: {message}</p>

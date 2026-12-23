@@ -28,6 +28,7 @@
     createTable,
     FlexRender
   } from '@tanstack/svelte-table'
+  import ModuleDraftStatusCell from './module-draft-status-cell.svelte'
   import ModuleDraftTableFilter from './module-draft-table-filter.svelte'
   import type { Selection } from './types'
 
@@ -120,15 +121,17 @@
   })
 </script>
 
-<div class="group/module-table space-y-4" data-preview={selectedModuleId !== null}>
+<div class="space-y-4">
   <ModuleDraftTableFilter {table} {hasAdditionalModules} />
-  <div class="rounded-md border">
+  <div class="@container rounded-md border">
     <Table.Root>
       <Table.Header>
         {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
           <Table.Row>
             {#each headerGroup.headers as header (header.id)}
-              <Table.Head>
+              <Table.Head
+                class={header.column.id === 'status' ? 'hidden @3xl:table-cell' : undefined}
+              >
                 {#if !header.isPlaceholder}
                   <FlexRender {header} />
                 {/if}
@@ -146,8 +149,15 @@
               : ''}
           >
             {#each row.getAllCells() as cell (cell.id)}
-              <Table.Cell>
+              <Table.Cell
+                class={cell.column.id === 'status' ? 'hidden @3xl:table-cell' : undefined}
+              >
                 <FlexRender {cell} />
+                {#if cell.column.id === 'title'}
+                  <div class="mt-1 @3xl:hidden">
+                    <ModuleDraftStatusCell state={row.original.moduleDraftState} />
+                  </div>
+                {/if}
               </Table.Cell>
             {/each}
           </Table.Row>

@@ -1,7 +1,6 @@
 <script lang="ts" module>
   import {
     columnFilteringFeature,
-    columnVisibilityFeature,
     createFilteredRowModel,
     createPaginatedRowModel,
     createSortedRowModel,
@@ -19,7 +18,6 @@
     globalFilteringFeature,
     rowSortingFeature,
     rowPaginationFeature,
-    columnVisibilityFeature,
     filteredRowModel: createFilteredRowModel(),
     sortedRowModel: createSortedRowModel(),
     paginatedRowModel: createPaginatedRowModel(),
@@ -36,11 +34,9 @@
     type ColumnDef,
     createTable,
     FlexRender,
-    type SortingState,
-    type ColumnVisibilityState
+    type SortingState
   } from '@tanstack/svelte-table'
   import DataTableFilter from './modules-table-filter.svelte'
-  import { IsMobile } from '#lib/hooks/is-mobile.svelte.ts'
 
   type DataTableProps = {
     columns: ColumnDef<typeof features, ModuleView>[]
@@ -50,28 +46,11 @@
   let { data, columns }: DataTableProps = $props()
 
   const pages = moduleFilter.pages
-  const isMobile = new IsMobile()
+
+  /** Shown below the title in narrow tables instead of as own columns. */
+  const secondaryColumns = new Set(['moduleType', 'semester'])
 
   let sorting = $state<SortingState>([{ id: 'title', desc: false }])
-
-  let columnVisibility: ColumnVisibilityState = $derived.by(() => {
-    if (isMobile.current) {
-      return {
-        title: true,
-        credits: true,
-        semester: false,
-        moduleManagement: true,
-        moduleType: false
-      }
-    }
-    return {
-      title: true,
-      credits: true,
-      semester: true,
-      moduleManagement: true,
-      moduleType: true
-    }
-  })
 
   const globalFilter = $derived(moduleFilter.changed)
 
@@ -108,9 +87,6 @@
       },
       get globalFilter() {
         return globalFilter
-      },
-      get columnVisibility() {
-        return columnVisibility
       }
     }
   })
@@ -118,13 +94,17 @@
 
 <div class="min-w-0 space-y-4">
   <DataTableFilter />
-  <div class="rounded-md border">
+  <div class="@container rounded-md border">
     <Table.Root>
       <Table.Header>
         {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
           <Table.Row>
             {#each headerGroup.headers as header (header.id)}
-              <Table.Head>
+              <Table.Head
+                class={secondaryColumns.has(header.column.id)
+                  ? 'hidden @3xl:table-cell'
+                  : undefined}
+              >
                 {#if !header.isPlaceholder}
                   <FlexRender {header} />
                 {/if}
@@ -136,9 +116,24 @@
       <Table.Body>
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row>
-            {#each row.getVisibleCells() as cell (cell.id)}
-              <Table.Cell>
+            {#each row.getAllCells() as cell (cell.id)}
+              <Table.Cell
+                class={secondaryColumns.has(cell.column.id) ? 'hidden @3xl:table-cell' : undefined}
+              >
                 <FlexRender {cell} />
+                {#if cell.column.id === 'title'}
+                  <div
+                    class="text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs @3xl:hidden"
+                  >
+                    {#each row.getAllCells() as secondary (secondary.id)}
+                      {#if secondary.column.id === 'moduleType'}
+                        <FlexRender cell={secondary} />
+                      {:else if secondary.column.id === 'semester' && row.original.studyProgram.some((sp) => sp.recommendedSemester.length)}
+                        <div>Semester <FlexRender cell={secondary} /></div>
+                      {/if}
+                    {/each}
+                  </div>
+                {/if}
               </Table.Cell>
             {/each}
           </Table.Row>

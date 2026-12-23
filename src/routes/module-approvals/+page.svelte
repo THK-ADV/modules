@@ -80,7 +80,7 @@
   })
 </script>
 
-<div class="flex h-full flex-1 flex-col space-y-8">
+<div class="mx-auto flex h-full w-full max-w-6xl flex-1 flex-col space-y-8">
   <!-- Success message -->
   {#if showSuccessMessage}
     <div class="rounded-md border border-green-200 bg-green-50 p-4">

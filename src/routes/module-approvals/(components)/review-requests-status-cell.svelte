@@ -29,7 +29,7 @@
 
 <Tooltip.Provider>
   <Tooltip.Root>
-    <Tooltip.Trigger>
+    <Tooltip.Trigger class="text-left">
       <span class="cursor-help">{status.deLabel}</span>
     </Tooltip.Trigger>
     <Tooltip.Content class="max-w-[24rem] whitespace-normal">

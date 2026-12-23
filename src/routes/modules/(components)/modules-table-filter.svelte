@@ -221,8 +221,8 @@
         <Search class="size-4" />
         <span>Suche</span>
       </div>
-      <div class="flex w-full min-w-0 flex-1 items-center gap-2 md:w-auto md:flex-none">
-        <div class="relative w-full md:w-md">
+      <div class="flex w-full min-w-0 flex-1 items-center gap-2">
+        <div class="relative w-full md:max-w-md">
           <Input
             placeholder="Suche nach Modulbezeichnung oder Kürzel…"
             class={cn(

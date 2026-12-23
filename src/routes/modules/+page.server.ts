@@ -10,9 +10,9 @@ import { z } from 'zod/v4'
 import type { PageServerLoad } from './$types'
 
 // Shared instances, so the serialized page holds each module type once.
-const pm: ModuleType = { id: 'pm', label: 'Pflichtmodul', abbrev: 'PM' }
-const wm: ModuleType = { id: 'wm', label: 'Wahlmodul', abbrev: 'WM' }
-const pwm: ModuleType = { id: 'pwm', label: 'Als Modul wählbar', abbrev: 'P/WM' }
+const pm: ModuleType = { id: 'pm', label: 'Pflichtmodul' }
+const wm: ModuleType = { id: 'wm', label: 'Wahlmodul' }
+const pwm: ModuleType = { id: 'pwm', label: 'Als Modul wählbar' }
 
 function getModuleType(studyPrograms: StudyProgramModuleAssociation[]): ModuleType | undefined {
   const mandatory = studyPrograms.some((s) => s.mandatory)

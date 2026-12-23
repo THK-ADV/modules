@@ -4,16 +4,16 @@
 
   let { moduleType }: { moduleType: ModuleType | undefined } = $props()
 
-  const { label, abbrev, Icon } = $derived.by(() => {
+  const { label, Icon } = $derived.by(() => {
     switch (moduleType?.id) {
       case 'pm':
-        return { label: moduleType.label, abbrev: moduleType.abbrev, Icon: CirclePlus }
+        return { label: moduleType.label, Icon: CirclePlus }
       case 'wm':
-        return { label: moduleType.label, abbrev: moduleType.abbrev, Icon: CircleQuestionMark }
+        return { label: moduleType.label, Icon: CircleQuestionMark }
       case 'pwm':
-        return { label: moduleType.label, abbrev: moduleType.abbrev, Icon: CircleFadingPlus }
+        return { label: moduleType.label, Icon: CircleFadingPlus }
       default:
-        return { label: '???', abbrev: '???', Icon: undefined }
+        return { label: '???', Icon: undefined }
     }
   })
 </script>
@@ -23,6 +23,5 @@
     <!-- The shrink-0 will prevent the icon from shrinking if space is limited -->
     <Icon class="text-muted-foreground mr-2 size-4 shrink-0" />
   {/if}
-  <span class="hidden md:inline">{label}</span>
-  <span class="inline md:hidden">{abbrev}</span>
+  {label}
 </div>

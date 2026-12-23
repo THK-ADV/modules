@@ -159,7 +159,7 @@
   </div>
   <div class="space-y-4">
     <Tabs.Root bind:value={selectedTab} onValueChange={updateSelectedTab}>
-      <Tabs.List>
+      <Tabs.List class="h-auto max-w-full flex-wrap justify-start">
         <Tabs.Trigger value="module-catalog">Modulhandbücher</Tabs.Trigger>
         <Tabs.Trigger value="exam-list">Prüfungslisten</Tabs.Trigger>
         <Tabs.Trigger value="exam-load">

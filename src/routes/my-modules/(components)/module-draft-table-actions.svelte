@@ -277,8 +277,8 @@
     class:pointer-events-none={isPerformingAction}
     class:opacity-75={isPerformingAction}
   >
-    <!-- Desktop: Show all actions inline -->
-    <div class="hidden items-center gap-1 lg:flex group-data-[preview=true]/module-table:lg:hidden">
+    <!-- Show all actions inline if four of them leave enough room for the title -->
+    <div class="hidden items-center gap-1 @7xl:flex">
       <div class="flex items-center gap-1">
         {#each moduleActions as action (action.key)}
           {@render buttonRow(action)}
@@ -286,8 +286,8 @@
       </div>
     </div>
 
-    <!-- Mobile: Dropdown menu -->
-    <div class="lg:hidden group-data-[preview=true]/module-table:lg:block">
+    <!-- Otherwise: dropdown menu -->
+    <div class="@7xl:hidden">
       <DropdownMenu.Root>
         <DropdownMenu.Trigger>
           {#snippet child({ props })}

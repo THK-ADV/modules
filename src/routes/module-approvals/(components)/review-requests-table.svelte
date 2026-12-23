@@ -6,6 +6,7 @@
 
 <script lang="ts">
   import * as Table from '#lib/components/ui/table/index.js'
+  import { fmtPersonInitial } from '#lib/formats.ts'
   import type { ModuleReview } from '#lib/schemas/module-review.ts'
   import { type ColumnDef, createTable, FlexRender } from '@tanstack/svelte-table'
 
@@ -27,13 +28,15 @@
   })
 </script>
 
-<div class="rounded-md border">
+<div class="@container rounded-md border">
   <Table.Root>
     <Table.Header>
       {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
         <Table.Row>
           {#each headerGroup.headers as header (header.id)}
-            <Table.Head>
+            <Table.Head
+              class={header.column.id === 'author' ? 'hidden @3xl:table-cell' : undefined}
+            >
               {#if !header.isPlaceholder}
                 <FlexRender {header} />
               {/if}
@@ -50,8 +53,13 @@
             : ''}
         >
           {#each row.getAllCells() as cell (cell.id)}
-            <Table.Cell>
+            <Table.Cell class={cell.column.id === 'author' ? 'hidden @3xl:table-cell' : undefined}>
               <FlexRender {cell} />
+              {#if cell.column.id === 'title'}
+                <div class="text-muted-foreground mt-1 text-xs @3xl:hidden">
+                  Angefragt von {fmtPersonInitial(row.original.author)}
+                </div>
+              {/if}
             </Table.Cell>
           {/each}
         </Table.Row>

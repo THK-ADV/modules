@@ -80,6 +80,13 @@
     }
   ]
 
+  /** Shown below the title in narrow tables instead of as own columns, with short labels for sorting. */
+  const secondaryColumns = new Map([
+    ['po', 'PO'],
+    ['semester', 'Semester'],
+    ['date', 'Datum']
+  ])
+
   let sorting = $state<SortingState>([{ id: 'title', desc: false }])
   let search = $state('')
   let searchInput: HTMLInputElement | null = $state(null)
@@ -147,7 +154,7 @@
 
 <svelte:window onkeydown={handleSearchShortcut} />
 
-<div class="min-w-0 space-y-4">
+<div class="@container min-w-0 space-y-4">
   <div class="flex min-w-0 items-center gap-3">
     <label
       for="document-search"
@@ -174,6 +181,26 @@
       {/if}
     </div>
   </div>
+  <div
+    class="text-muted-foreground flex flex-wrap items-center gap-x-4 text-sm @4xl:hidden"
+    role="group"
+    aria-label="Sortierung"
+  >
+    Sortieren
+    {#each secondaryColumns as [id, label] (id)}
+      {@const column = table.getColumn(id)}
+      {@const sorted = column?.getIsSorted()}
+      <DataTableTitleButton
+        fullText={label}
+        shortText={label}
+        sort={sorted}
+        aria-label={sorted
+          ? `${label}, ${sorted === 'asc' ? 'aufsteigend' : 'absteigend'} sortiert`
+          : label}
+        onclick={column?.getToggleSortingHandler()}
+      />
+    {/each}
+  </div>
   <div class="rounded-md border">
     <Table.Root>
       <Table.Header>
@@ -181,6 +208,9 @@
           <Table.Row>
             {#each headerGroup.headers as header (header.id)}
               <Table.Head
+                class={secondaryColumns.has(header.column.id)
+                  ? 'hidden @4xl:table-cell'
+                  : undefined}
                 aria-sort={header.column.getCanSort()
                   ? header.column.getIsSorted() === 'asc'
                     ? 'ascending'
@@ -210,7 +240,9 @@
         {#each table.getRowModel().rows as row (row.id)}
           <Table.Row>
             {#each row.getAllCells() as cell (cell.id)}
-              <Table.Cell>
+              <Table.Cell
+                class={secondaryColumns.has(cell.column.id) ? 'hidden @4xl:table-cell' : undefined}
+              >
                 {#if cell.column.id === 'download'}
                   <Button
                     variant="outline"
@@ -224,6 +256,13 @@
                   </Button>
                 {:else}
                   <FlexRender {cell} />
+                  {#if cell.column.id === 'title'}
+                    {@const { studyProgram, semester, date } = row.original}
+                    <div class="text-muted-foreground mt-1 text-xs @4xl:hidden">
+                      <div>PO {studyProgram.po.version}, {fmtSemester(semester)}</div>
+                      <div>Veröffentlicht am {fmtDate(date)}</div>
+                    </div>
+                  {/if}
                 {/if}
               </Table.Cell>
             {/each}

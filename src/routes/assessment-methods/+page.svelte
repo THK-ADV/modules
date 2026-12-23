@@ -102,7 +102,7 @@
   </p>
 {/snippet}
 
-<div class="w-full max-w-none space-y-8">
+<div class="mx-auto w-full max-w-6xl space-y-8">
   <div class="flex gap-8">
     <main class="min-w-0 flex-1 space-y-8">
       <header class="space-y-2">

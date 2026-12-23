@@ -13,7 +13,7 @@
   const releases = $derived(await query)
 </script>
 
-<div class="flex h-full max-w-5xl flex-1 flex-col space-y-8">
+<div class="mx-auto flex h-full w-full max-w-6xl flex-1 flex-col space-y-8">
   <div class="space-y-2">
     <h2 class="text-3xl font-bold tracking-tight">Release Notes</h2>
     <p class="text-muted-foreground text-sm">

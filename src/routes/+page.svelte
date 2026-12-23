@@ -34,7 +34,7 @@
 <div class="from-background via-background to-muted/20 flex h-full flex-1 flex-col bg-linear-to-b">
   <!-- Hero -->
   <section class="pt-10 pb-14">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2 md:items-center md:gap-12">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 md:items-center md:gap-12">
       <div class="space-y-6">
         <div class="space-y-3">
           <p class="text-muted-foreground text-xs font-semibold tracking-[0.2em] uppercase">
@@ -128,7 +128,7 @@
 
   <!-- Calendar Feature Highlight -->
   <section class="border-y py-16">
-    <div class="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-5">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-5">
       <div class="space-y-4 md:col-span-2">
         <h2 class="text-3xl font-bold tracking-tight">Semesterkalender</h2>
         <p class="text-muted-foreground leading-relaxed">
@@ -244,7 +244,7 @@
 
   <!-- Features -->
   <section class="py-16">
-    <div class="mx-auto max-w-7xl space-y-12 px-4">
+    <div class="mx-auto max-w-6xl space-y-12 px-4">
       <div class="max-w-2xl">
         <h2 class="mb-3 text-3xl font-bold tracking-tight">Was MATE bietet</h2>
         <p class="text-muted-foreground">
@@ -345,7 +345,7 @@
 
   <!-- Target Audience -->
   <section class="bg-muted/20 border-y py-16">
-    <div class="mx-auto max-w-7xl px-4">
+    <div class="mx-auto max-w-6xl px-4">
       <div class="mb-12 max-w-2xl">
         <h2 class="mb-3 text-3xl font-bold tracking-tight">Für wen ist MATE?</h2>
         <p class="text-muted-foreground">Unterschiedliche Zielgruppen, ein gemeinsames System</p>
@@ -380,7 +380,7 @@
 
   <!-- Contact -->
   <section class="border-t py-16">
-    <div class="mx-auto max-w-7xl px-4">
+    <div class="mx-auto max-w-6xl px-4">
       <div class="grid gap-12 md:grid-cols-2">
         <div class="space-y-6">
           <div>
@@ -463,7 +463,7 @@
   </section>
 
   <footer class="bg-muted/20 mt-auto border-t py-6">
-    <div class="mx-auto max-w-7xl px-4">
+    <div class="mx-auto max-w-6xl px-4">
       <p class="text-muted-foreground text-center text-sm">
         MATE · © {currentYear} TH Köln · Campus Gummersbach · Fakultät für Informatik und Ingenieurwissenschaften
       </p>

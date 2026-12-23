@@ -281,7 +281,7 @@
 
 <svelte:window {onkeydown} />
 
-<div class="mx-auto w-full max-w-[88rem]" bind:clientWidth={width}>
+<div bind:clientWidth={width}>
   <Resizable.PaneGroup
     direction="horizontal"
     onLayoutChange={(layout: number[]) => {

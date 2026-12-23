@@ -5,12 +5,7 @@
   let { Icon, label, ...rest }: ButtonProps & { Icon: LucideIcon; label: string } = $props()
 </script>
 
-<Button
-  {...rest}
-  variant="outline"
-  size="sm"
-  class="border-gray-300 font-medium text-gray-700 shadow-sm hover:bg-gray-50 hover:text-gray-800"
->
+<Button {...rest} variant="outline" size="sm" class="shadow-sm">
   <Icon />
   {label}
 </Button>

@@ -25,17 +25,19 @@
   </div>
 {/snippet}
 
-<svelte:boundary>
-  <PlanDrafts {canEdit} {header} />
-  {#snippet failed(error, reset)}
-    <div class="flex h-full flex-1 flex-col space-y-8">
-      {@render header()}
-      <QueryError
-        title="Planungen nicht verfügbar"
-        {error}
-        {reset}
-        query={getSchedulePlanDrafts()}
-      />
-    </div>
-  {/snippet}
-</svelte:boundary>
+<div class="mx-auto w-full max-w-6xl">
+  <svelte:boundary>
+    <PlanDrafts {canEdit} {header} />
+    {#snippet failed(error, reset)}
+      <div class="flex h-full flex-1 flex-col space-y-8">
+        {@render header()}
+        <QueryError
+          title="Planungen nicht verfügbar"
+          {error}
+          {reset}
+          query={getSchedulePlanDrafts()}
+        />
+      </div>
+    {/snippet}
+  </svelte:boundary>
+</div>

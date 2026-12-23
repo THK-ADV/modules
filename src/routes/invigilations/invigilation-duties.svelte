@@ -224,7 +224,7 @@
   </p>
 {/snippet}
 
-<div class="mx-auto w-full max-w-5xl space-y-6">
+<div class="mx-auto w-full max-w-6xl space-y-6">
   {@render header()}
 
   <!-- The view switches once `change` has loaded it, so the selected tab always matches the list. -->

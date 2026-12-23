@@ -9,7 +9,7 @@
   const entity = $derived(getCoreDataEntity(page.params.entity!)!)
 </script>
 
-<div class="flex h-full flex-1 flex-col space-y-6">
+<div class="mx-auto flex h-full w-full max-w-6xl flex-1 flex-col space-y-6">
   <div class="space-y-2">
     <h1 class="text-3xl font-bold tracking-tight">{entity.label}</h1>
     <p class="text-muted-foreground text-sm">Stammdaten anlegen und bearbeiten.</p>

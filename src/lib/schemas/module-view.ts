@@ -39,7 +39,6 @@ export type ModuleViewJson = z.infer<typeof moduleViewSchema>
 export interface ModuleType {
   id: 'pm' | 'wm' | 'pwm'
   label: string
-  abbrev: string
 }
 
 export interface ModuleView extends ModuleViewJson {

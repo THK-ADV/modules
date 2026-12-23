@@ -9,7 +9,7 @@
   if (navigating.type && !documents.loading) void documents.refresh()
 </script>
 
-<div class="flex h-full flex-1 flex-col space-y-8">
+<div class="mx-auto flex h-full w-full max-w-6xl flex-1 flex-col space-y-8">
   <div class="space-y-2">
     <h2 class="text-3xl font-bold tracking-tight">Modulhandbücher</h2>
     <p class="text-muted-foreground text-sm">

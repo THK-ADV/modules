@@ -305,7 +305,7 @@
                 </button>
               </Table.Head>
             {/each}
-            <Table.Head class="bg-muted/40 sticky right-0 w-14">Aktionen</Table.Head>
+            <Table.Head class="bg-muted sticky right-0 w-14">Aktionen</Table.Head>
           </Table.Row>
         {/each}
       </Table.Header>

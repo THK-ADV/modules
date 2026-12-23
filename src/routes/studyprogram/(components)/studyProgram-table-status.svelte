@@ -21,7 +21,7 @@
       <Tooltip.Provider>
         <Tooltip.Root>
           <Tooltip.Trigger>
-            <span class="hidden lg:inline">{badgeContent}</span>
+            {badgeContent}
           </Tooltip.Trigger>
           <Tooltip.Content>
             <div class="max-w-sm">{tooltipBadge()}</div>
@@ -29,7 +29,7 @@
         </Tooltip.Root>
       </Tooltip.Provider>
     {:else}
-      <span class="hidden lg:inline">{badgeContent}</span>
+      {badgeContent}
     {/if}
   </Badge>
 {:else}
@@ -38,16 +38,14 @@
     {#if tooltipPending}
       <Tooltip.Provider>
         <Tooltip.Root>
-          <Tooltip.Trigger>
-            <span class="hidden lg:inline">Ausstehend</span>
-          </Tooltip.Trigger>
+          <Tooltip.Trigger>Ausstehend</Tooltip.Trigger>
           <Tooltip.Content>
             <div class="max-w-sm">{tooltipPending()}</div>
           </Tooltip.Content>
         </Tooltip.Root>
       </Tooltip.Provider>
     {:else}
-      <span class="hidden lg:inline">Ausstehend</span>
+      Ausstehend
     {/if}
   </Badge>
 {/if}

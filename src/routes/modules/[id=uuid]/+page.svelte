@@ -7,5 +7,7 @@
 </script>
 
 {#if module}
-  <ModuleDetail {module} {genericModuleOptions} isAuthenticated={isAuthenticated ?? false} />
+  <div class="mx-auto w-full max-w-6xl">
+    <ModuleDetail {module} {genericModuleOptions} isAuthenticated={isAuthenticated ?? false} />
+  </div>
 {/if}

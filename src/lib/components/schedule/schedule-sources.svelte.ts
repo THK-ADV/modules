@@ -156,7 +156,7 @@ export class ScheduleSources {
   readonly failed = $derived(this.#shown.filter((query) => query.error !== undefined))
 
   retry() {
-    for (const query of this.failed) query.refresh()
+    for (const query of this.failed) if (!query.loading) query.refresh()
   }
 
   /** Applies saved schedule entries to everything loaded, without refetching it. */
@@ -223,7 +223,8 @@ class HeldQueries<Range extends DateRange, T extends Dated> {
   revalidate(shown: unknown[]) {
     const now = Date.now()
     for (const held of this.#held.values()) {
-      if (now - held.loadedAt <= STALE_AFTER || !shown.includes(held.query)) continue
+      if (now - held.loadedAt <= STALE_AFTER || !shown.includes(held.query) || held.query.loading)
+        continue
       held.loadedAt = now
       held.query.refresh()
     }
@@ -237,19 +238,21 @@ class HeldQueries<Range extends DateRange, T extends Dated> {
         ...entries.filter(({ id }) => !touched.has(id)),
         ...changed.filter((entry) => startsIn(range, entry))
       ]
-      const save = () => {
-        if (query.current) query.set(apply(query.current))
-      }
-      // A response under way may predate the write, so another request follows.
-      const outdated = query.loading || query.error !== undefined
-      if (query.ready) {
-        // `set` drops the response as well as an earlier error.
-        save()
-        if (outdated) query.refresh()
-      } else {
-        // The first response cannot be dropped: the change stays on top of it until the next one settles.
+      if (query.loading) {
+        // Keep writes in order on top of the response, even if it predates the save.
         const release = query.withOverride(apply)
-        query.refresh().then(save, save).then(release)
+        const settle = () => {
+          const entries = query.current
+          const failed = query.error !== undefined
+          release()
+          if (entries) query.set(entries)
+          if (failed) query.refresh()
+        }
+        query.then(settle, settle)
+      } else {
+        const failed = query.error !== undefined
+        if (query.current) query.set(apply(query.current))
+        if (failed) query.refresh()
       }
     }
   }

@@ -1,3 +1,4 @@
+import { isSameScheduleDate } from '#lib/schemas/schedule.ts'
 import { createContext } from 'svelte'
 import { SvelteMap } from 'svelte/reactivity'
 import { dateOf, isoOf } from './dates.ts'
@@ -88,19 +89,25 @@ interface Geometry {
   page: Scroller
 }
 
-interface Options {
-  items: Item[]
-  editableSource: EventSource | EventSource[]
+export interface InteractionOptions {
+  /** Selecting, moving, copying and resizing are possible only with their callback. */
   onDateSelect?: (info: DateSelectInfo) => void
   onEventDrop?: (info: EventDropInfo) => void
+  /** Moving with Alt, or with Ctrl except on Apple devices. */
   onEventCopy?: (info: EventCopyInfo) => void
   onEventResize?: (info: EventResizeInfo) => void
+  /**
+   * An element made `draggable` was dropped. `dateStr` is the day without time for all-day drops. Nothing is
+   * added to the calendar by itself.
+   */
   onExternalDrop?: (info: {
     date: Date
     dateStr: string
     allDay: boolean
     draggedEl: HTMLElement
   }) => void
+  /** Sources whose events can be moved, copied and resized. */
+  editableSource?: EventSource | EventSource[]
 }
 
 /** The grids and events of a calendar reach its controller through the context. */
@@ -150,13 +157,12 @@ function timesAt({ kind, item, from }: Gesture, { day, minute }: Hit) {
   const days = day - from.day
   const minutes = (minute ?? 0) - (from.minute ?? 0)
   const { firstDay, lastDay } = item
-  // The backend takes no entries across midnight.
-  if (kind === 'move' && firstDay === lastDay && item.to + minutes >= 1440) return null
   const start =
     kind === 'end' ? dateOf(firstDay, item.from) : dateOf(firstDay + days, item.from + minutes)
   const end =
     kind === 'start' ? dateOf(lastDay, item.to) : dateOf(lastDay + days, item.to + minutes)
-  return start < end ? { start, end } : null
+  // The backend takes no entries across midnight in Berlin.
+  return start < end && isSameScheduleDate(start, end) ? { start, end } : null
 }
 
 function keepFromScrolling(event: Event) {
@@ -229,7 +235,8 @@ export class Interaction {
   readonly #pending = new SvelteMap<string, { from: Item; to: Item }>()
   readonly #replaced = $derived(this.preview !== null && this.preview.mode !== 'copy')
 
-  readonly #options: Options
+  readonly #options: () => InteractionOptions
+  readonly #items: () => Item[]
   #root: HTMLElement | undefined
   /** Read once and again after scrolling. */
   #geometry: Geometry | undefined
@@ -237,8 +244,9 @@ export class Interaction {
   #lastFrame = 0
   #scrolled = 0
 
-  /** Reads the options when it needs them, so they may be getters of reactive values. */
-  constructor(options: Options) {
+  /** Reads the current options and items when it needs them. */
+  constructor(options: () => InteractionOptions, items: () => Item[]) {
+    this.#items = items
     this.#options = options
   }
 
@@ -288,16 +296,18 @@ export class Interaction {
   }
 
   #isEditable({ event }: Item) {
-    return [this.#options.editableSource].flat().includes(event.extendedProps.source)
+    const editable = this.#options().editableSource ?? 'schedule'
+    const { source } = event.extendedProps
+    return Array.isArray(editable) ? editable.includes(source) : editable === source
   }
 
   isMovable(item: Item) {
-    const { onEventDrop, onEventCopy } = this.#options
+    const { onEventDrop, onEventCopy } = this.#options()
     return Boolean(onEventDrop ?? onEventCopy) && this.#isEditable(item)
   }
 
   isResizable(item: Item) {
-    return Boolean(this.#options.onEventResize) && this.#isEditable(item)
+    return Boolean(this.#options().onEventResize) && this.#isEditable(item)
   }
 
   // Start
@@ -319,11 +329,11 @@ export class Interaction {
       minute: column ? minuteAt(y, column) : null
     }
     if (!element) {
-      if (!column || !this.#options.onDateSelect) return
+      if (!column || !this.#options().onDateSelect) return
       this.#begin(event, { kind: 'select', event: NO_ENTRY, from })
       return
     }
-    const item = this.#options.items.find(({ key }) => key === element.dataset.key)
+    const item = this.#items().find(({ key }) => key === element.dataset.key)
     if (!item || this.#pending.has(item.key) || (!edge && !this.isMovable(item))) return
     // The bars of a row lie above its cells, not in them.
     from ??= this.#hitAt(x, y)
@@ -339,7 +349,7 @@ export class Interaction {
     source: HTMLElement,
     shown: { title: string; backgroundColor: string }
   ) {
-    if (!this.#options.onExternalDrop) return
+    if (!this.#options().onExternalDrop) return
     this.#begin(event, { kind: 'external', event: { ...NO_ENTRY, ...shown }, source, from: null })
   }
 
@@ -423,7 +433,7 @@ export class Interaction {
 
   #isCopy(event: MouseEvent | KeyboardEvent) {
     return (
-      this.#options.onEventCopy !== undefined && (event.altKey || (event.ctrlKey && !isApple()))
+      this.#options().onEventCopy !== undefined && (event.altKey || (event.ctrlKey && !isApple()))
     )
   }
 
@@ -561,7 +571,8 @@ export class Interaction {
   }
 
   #commit({ kind, item, source, from }: Gesture, hit: Hit, preview: Preview) {
-    const { onDateSelect, onEventDrop, onEventCopy, onEventResize, onExternalDrop } = this.#options
+    const { onDateSelect, onEventDrop, onEventCopy, onEventResize, onExternalDrop } =
+      this.#options()
     const [start, end] = [preview.item.event.start as Date, preview.item.event.end as Date]
     if (kind === 'select') {
       // Stays, as the dialog to create an entry refers to it.
@@ -573,10 +584,11 @@ export class Interaction {
       onExternalDrop?.({ date: start, dateStr, allDay, draggedEl: source! })
     }
     if (!item || isSame(hit, from)) return
-    // It may have been reloaded meanwhile: its other fields are saved as they are now, new times win.
-    const current = this.#options.items.find(({ key }) => key === item.key)
-    if (current?.start !== item.start || current.end !== item.end) return
-    const { id: eventId, extendedProps } = current.event
+    // It may have been reloaded meanwhile: its other fields are saved as they are now, new times win. Scrolling into
+    // another semester unloads it, then it is saved as it was grabbed.
+    const current = this.#items().find(({ key }) => key === item.key)
+    if (current && (current.start !== item.start || current.end !== item.end)) return
+    const { id: eventId, extendedProps } = (current ?? item).event
     const info = { eventId, extendedProps, newStart: start, newEnd: end }
     if (preview.mode === 'copy') return onEventCopy?.({ ...info, revert: () => {} })
     const save = preview.mode === 'move' ? onEventDrop : onEventResize

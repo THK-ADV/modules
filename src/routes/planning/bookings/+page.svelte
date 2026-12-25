@@ -50,7 +50,6 @@
   // Kind picker before creating (`null` = closed); keeps the selected slot until a kind is chosen.
   let pendingCreate = $state<{ slot?: { start: Date; end: Date } } | null>(null)
   // Update by mouse (drop / resize)
-  let mouseUpdateScopeDialogOpen = $state(false)
   let mouseUpdateScopeDialog: {
     requestUpdateScope: (entry: BookingEdit) => Promise<void>
   } | null = $state(null)
@@ -232,7 +231,6 @@
 
   <ScheduleEntryUpdateScopeDialog
     bind:this={mouseUpdateScopeDialog}
-    bind:open={mouseUpdateScopeDialogOpen}
     onUpdate={updateEntryFromCalendar}
     onCancel={finishCalendarUpdate}
     getSeries={fetchBookingSeriesOccurrences}

@@ -43,11 +43,12 @@
   import { getErrorMessage } from '#lib/errors.ts'
   import { Label } from '#lib/components/ui/label/index.js'
   import { schedulePlanningFilter } from '#lib/stores/schedule-filter.svelte.ts'
-  import type {
-    ScheduleEntry,
-    ScheduleEntryCreate,
-    ScheduleEntryEdit,
-    ScheduleEntryUpdateScope
+  import {
+    clonePOs,
+    type ScheduleEntry,
+    type ScheduleEntryCreate,
+    type ScheduleEntryEdit,
+    type ScheduleEntryUpdateScope
   } from '#lib/schemas/schedule.ts'
   import type {
     CalendarEvent as HolidayCalendarEvent,
@@ -100,7 +101,6 @@
   let dialogMode: Mode | null = $state(null)
   let selectedScheduleEntry = $state<ScheduleEntry | TeachingBooking | null>(null)
   // Actions: update entry by mouse
-  let mouseUpdateScopeDialogOpen = $state(false)
   let mouseUpdateScopeDialog: {
     requestUpdateScope: (entry: ScheduleEntryEdit) => Promise<void>
   } | null = $state(null)
@@ -130,20 +130,7 @@
     const raw = info.event.extendedProps.raw
     dialogMode = {
       id: 'edit',
-      entry: {
-        id: raw.id,
-        course: raw.course,
-        courseType: raw.courseType,
-        start: new Date(raw.start),
-        end: new Date(raw.end),
-        rooms: raw.rooms.map(({ id }) => id),
-        po: raw.po.map((po) => ({
-          ...po,
-          recommendedSemester: [...po.recommendedSemester]
-        })),
-        lecturer: raw.lecturer.map(({ id }) => id),
-        seriesId: raw.seriesId
-      },
+      entry: { id: raw.id, ...scheduleFields(raw) },
       getSeries: api.getSeries,
       onUpdate: updateEntry,
       onDuplicate: duplicateEntry,
@@ -171,37 +158,19 @@
     })
   }
 
-  /** Called when a user drags and drops an event on the calendar */
-  async function onUpdateByDrop(info: EventDropInfo) {
-    await requestUpdateFromCalendar(info)
-  }
-
-  /** Called when a user resizes an event on the calendar */
-  async function onUpdateByResize(info: EventResizeInfo) {
-    await requestUpdateFromCalendar(info)
-  }
-
-  function createUpdateEntryFromCalendar(info: EventDropInfo | EventResizeInfo) {
-    if (
-      info.extendedProps.source !== 'schedule' ||
-      info.newStart === null ||
-      info.newEnd === null
-    ) {
-      return null
-    }
-
-    const raw = info.extendedProps.raw
+  /** Input of the entry with ids instead of the resolved names, and copies of what the form edits. */
+  function scheduleFields(
+    raw: ScheduleEntry,
+    start = new Date(raw.start),
+    end = new Date(raw.end)
+  ): ScheduleEntryCreate {
     return {
-      id: raw.id,
       course: raw.course,
       courseType: raw.courseType,
-      start: info.newStart,
-      end: info.newEnd,
+      start,
+      end,
       rooms: raw.rooms.map(({ id }) => id),
-      po: raw.po.map((po) => ({
-        ...po,
-        recommendedSemester: [...po.recommendedSemester]
-      })),
+      po: clonePOs(raw.po),
       lecturer: raw.lecturer.map(({ id }) => id),
       seriesId: raw.seriesId
     }
@@ -210,47 +179,21 @@
   // Note(BK7D2E): Calendar drop/resize/copy handling and the optimistic list updates below mirror
   // Note(BK7D2E) in routes/planning/bookings/+page.svelte. Keep both in sync.
   async function requestUpdateFromCalendar(info: EventDropInfo | EventResizeInfo) {
+    const { extendedProps: props, newStart, newEnd, revert } = info
     // One update at a time, also while the series is being looked up.
-    if (mouseUpdateRevert) {
-      info.revert()
-      return
-    }
-    if (info.extendedProps.source === 'booking') {
-      if (
-        info.newStart === null ||
-        info.newEnd === null ||
-        bookingMouseUpdateScopeDialog === null
-      ) {
-        info.revert()
-        return
-      }
-      mouseUpdateRevert = info.revert
-      try {
-        await bookingMouseUpdateScopeDialog.requestUpdateScope(
-          toBookingEdit(info.extendedProps.raw, info.newStart, info.newEnd)
-        )
-      } catch (err) {
-        finishCalendarUpdate()
-        errorMessage = getErrorMessage(err)
-      }
-      return
-    }
-
-    const entry = createUpdateEntryFromCalendar(info)
-
-    if (entry === null) {
-      info.revert()
-      return
-    }
-
-    if (mouseUpdateScopeDialog === null) {
-      info.revert()
-      return
-    }
-
-    mouseUpdateRevert = info.revert
+    if (mouseUpdateRevert || !newStart || !newEnd) return revert()
+    mouseUpdateRevert = revert
     try {
-      await mouseUpdateScopeDialog.requestUpdateScope(entry)
+      if (props.source === 'booking' && bookingMouseUpdateScopeDialog) {
+        await bookingMouseUpdateScopeDialog.requestUpdateScope(
+          toBookingEdit(props.raw, newStart, newEnd)
+        )
+      } else if (props.source === 'schedule' && mouseUpdateScopeDialog) {
+        await mouseUpdateScopeDialog.requestUpdateScope({
+          id: props.raw.id,
+          ...scheduleFields(props.raw, newStart, newEnd)
+        })
+      } else finishCalendarUpdate()
     } catch (err) {
       finishCalendarUpdate()
       errorMessage = getErrorMessage(err)
@@ -273,36 +216,12 @@
 
   /** Called when a user copies an event on the calendar by alt + drag */
   async function onCreateFromCopy(info: EventCopyInfo) {
-    if (info.extendedProps.source === 'booking' && info.newStart !== null && info.newEnd !== null) {
-      await createBookingEntries([
-        toBookingEdit(info.extendedProps.raw, info.newStart, info.newEnd)
-      ])
-      return
-    }
-    if (
-      info.extendedProps.source !== 'schedule' ||
-      info.newStart === null ||
-      info.newEnd === null
-    ) {
-      return
-    }
-
-    const raw = info.extendedProps.raw
-    await createEntry([
-      {
-        course: raw.course,
-        courseType: raw.courseType,
-        start: info.newStart,
-        end: info.newEnd,
-        rooms: raw.rooms.map(({ id }) => id),
-        po: raw.po.map((po) => ({
-          ...po,
-          recommendedSemester: [...po.recommendedSemester]
-        })),
-        lecturer: raw.lecturer.map(({ id }) => id),
-        seriesId: raw.seriesId
-      }
-    ])
+    const { extendedProps: props, newStart, newEnd } = info
+    if (!newStart || !newEnd) return
+    if (props.source === 'booking')
+      await createBookingEntries([toBookingEdit(props.raw, newStart, newEnd)])
+    else if (props.source === 'schedule')
+      await createEntry([scheduleFields(props.raw, newStart, newEnd)])
   }
 
   function resetDialog() {
@@ -478,9 +397,9 @@
       semesterEntries={calendarData.semesterEntries}
       onEventClick={canEdit ? onUpdateEntry : onViewEntry}
       onDateSelect={canEdit ? onCreateFromSelection : undefined}
-      onEventDrop={canEdit ? onUpdateByDrop : undefined}
+      onEventDrop={canEdit ? requestUpdateFromCalendar : undefined}
       onEventCopy={canEdit ? onCreateFromCopy : undefined}
-      onEventResize={canEdit ? onUpdateByResize : undefined}
+      onEventResize={canEdit ? requestUpdateFromCalendar : undefined}
       scheduleFilter={schedulePlanningFilter}
     />
   </div>
@@ -526,7 +445,6 @@
 
   <ScheduleEntryUpdateScopeDialog
     bind:this={mouseUpdateScopeDialog}
-    bind:open={mouseUpdateScopeDialogOpen}
     onUpdate={updateEntryFromCalendar}
     onCancel={finishCalendarUpdate}
     getSeries={api.getSeries}

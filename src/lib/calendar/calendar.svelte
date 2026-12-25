@@ -19,24 +19,14 @@
     weekdaysFrom
   } from './dates.ts'
   import { eventText } from './event-text.ts'
-  import { Interaction, setInteraction } from './interaction.svelte.ts'
+  import { Interaction, setInteraction, type InteractionOptions } from './interaction.svelte.ts'
   import { compareItems, itemsBetween, toItems, type Item } from './layout.ts'
   import MonthGrid from './month-grid.svelte'
   import TimeGrid from './time-grid.svelte'
   import YearGrid from './year-grid.svelte'
-  import type {
-    CalendarEvent,
-    CalendarView,
-    DateRangeInfo,
-    DateSelectInfo,
-    EventClickInfo,
-    EventCopyInfo,
-    EventDropInfo,
-    EventResizeInfo,
-    EventSource
-  } from './types.ts'
+  import type { CalendarEvent, CalendarView, DateRangeInfo, EventClickInfo } from './types.ts'
 
-  interface Props {
+  interface Props extends InteractionOptions {
     /** The parent filters them. Unchanged event objects keep their rendered elements. */
     events?: CalendarEvent[]
     onEventClick?: (info: EventClickInfo) => void
@@ -45,24 +35,6 @@
     /** Date shown on mount instead of the last viewed one. */
     initialDate?: string | Date
     class?: string
-    /** Selecting, moving, copying and resizing are possible only with their callback. */
-    onDateSelect?: (info: DateSelectInfo) => void
-    onEventDrop?: (info: EventDropInfo) => void
-    /** Moving with Alt, or with Ctrl except on Apple devices. */
-    onEventCopy?: (info: EventCopyInfo) => void
-    onEventResize?: (info: EventResizeInfo) => void
-    /**
-     * An element made `draggable` was dropped. `dateStr` is the day without time for all-day drops. Nothing is
-     * added to the calendar by itself.
-     */
-    onExternalDrop?: (info: {
-      date: Date
-      dateStr: string
-      allDay: boolean
-      draggedEl: HTMLElement
-    }) => void
-    /** Sources whose events can be moved, copied and resized. */
-    editableSource?: EventSource | EventSource[]
   }
 
   let {
@@ -71,12 +43,7 @@
     onDateRangeSet,
     initialDate,
     class: className,
-    onDateSelect,
-    onEventDrop,
-    onEventCopy,
-    onEventResize,
-    onExternalDrop,
-    editableSource = 'schedule'
+    ...options
   }: Props = $props()
 
   const VIEWS: { value: CalendarView; label: string }[] = [
@@ -147,29 +114,10 @@
   })
 
   const interaction = setInteraction(
-    new Interaction({
-      get items() {
-        return allItems
-      },
-      get editableSource() {
-        return editableSource
-      },
-      get onDateSelect() {
-        return onDateSelect
-      },
-      get onEventDrop() {
-        return onEventDrop
-      },
-      get onEventCopy() {
-        return onEventCopy
-      },
-      get onEventResize() {
-        return onEventResize
-      },
-      get onExternalDrop() {
-        return onExternalDrop
-      }
-    })
+    new Interaction(
+      () => options,
+      () => allItems
+    )
   )
 
   const loadedItems = $derived(toItems(events))

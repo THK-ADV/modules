@@ -216,10 +216,6 @@ export const scheduleEntryResponseSchema = z
     message: 'Ende muss nach Beginn liegen',
     path: ['end']
   })
-  .refine(({ start, end }) => isSameScheduleDate(start, end), {
-    message: 'Beginn und Ende müssen am selben Tag liegen',
-    path: ['end']
-  })
 
 /**
  * Shared frontend read model for live schedule entries and schedule plan draft entries.

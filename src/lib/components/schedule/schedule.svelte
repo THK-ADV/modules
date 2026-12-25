@@ -9,15 +9,13 @@
   import { Button } from '#lib/components/ui/button/index.js'
   import { getErrorMessage } from '#lib/errors.ts'
   import type { PublishedExamEntry } from '#lib/schemas/exam-planning.ts'
-  import { uiStore } from '#lib/stores/ui.svelte.js'
   import type { PO, ScheduleEntry } from '#lib/schemas/schedule.ts'
   import { isTeachingKind, type CampusBooking } from '#lib/schemas/booking.ts'
   import { RefreshCw, TriangleAlert } from '@lucide/svelte'
-  import { untrack } from 'svelte'
+  import { toScheduleEvent } from './schedule-sources.svelte'
 
   const {
     holidays,
-    holidaysMonth,
     semesterEntries,
     sources,
     onEventClick,
@@ -29,18 +27,7 @@
     editableSource
   }: ScheduleProps = $props()
 
-  const holidayEventsForView = $derived(
-    uiStore.selectedCalendarView === 'dayGridMonth' ? holidaysMonth : holidays
-  )
-
-  // The calendar re-renders the visible events on every change, which costs far more than the
-  // filter itself. Typing therefore applies the search once it pauses.
-  let search = $state(untrack(() => scheduleFilter.searchString.trim().toLowerCase()))
-  $effect(() => {
-    const next = scheduleFilter.searchString.trim().toLowerCase()
-    const timeout = setTimeout(() => (search = next), 150)
-    return () => clearTimeout(timeout)
-  })
+  const search = $derived(scheduleFilter.searchString.trim().toLowerCase())
 
   // Every source applies each active filter to its own fields. A source without a field for an
   // active filter is hidden instead of shown unfiltered. The semester plan applies faculty-wide and,
@@ -67,7 +54,7 @@
       eventsFilterable,
       courseIndex
     } = scheduleFilter
-    const allEvents: CalendarEvent<CalendarEventProps>[] = [...holidayEventsForView]
+    const allEvents: CalendarEvent<CalendarEventProps>[] = [...holidays]
     // A set per filter, `null` while the filter is off. Checks allocate nothing per entry.
     const set = <T,>(ids: T[]) => (ids.length > 0 ? new Set(ids) : null)
     const teachingUnits = set(selectedTeachingUnits)
@@ -145,13 +132,13 @@
       hasAny(rooms, raw.rooms, id)
 
     if (showSchedule) {
-      for (const entry of sources.scheduleEntries?.current ?? []) {
-        if (matchesScheduleEntry(entry.title, entry.extendedProps.raw)) allEvents.push(entry)
+      for (const entry of sources.scheduleEntries) {
+        if (matchesScheduleEntry(entry.courseName, entry)) allEvents.push(toScheduleEvent(entry))
       }
     }
 
     if (showExams && examsFilterable) {
-      for (const entry of sources.examEntries?.current ?? []) {
+      for (const entry of sources.examEntries) {
         if (matchesExam(entry.extendedProps.raw)) allEvents.push(entry)
       }
     }
@@ -176,10 +163,7 @@
   })
 
   function onDateRangeSet({ start, end }: DateRangeInfo) {
-    const range = sources.range
-    if (range?.start !== start.getTime() || range.end !== end.getTime()) {
-      sources.range = { start: start.getTime(), end: end.getTime() }
-    }
+    sources.show(start.getTime(), end.getTime())
   }
 </script>
 

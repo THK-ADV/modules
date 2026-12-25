@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { draggable } from '#lib/calendar/interaction.svelte.ts'
   import { EXAM_COLOR } from '#lib/calendar/types.ts'
   import { fmtExamPO } from '#lib/components/schedule/exam-entry-facts.svelte'
   import { Badge } from '#lib/components/ui/badge/index.js'
@@ -9,7 +10,6 @@
   import { fmtDate } from '#lib/formats.ts'
   import type { StudyProgram } from '#lib/schemas/study-program.ts'
   import { cn } from '#lib/utils.ts'
-  import { Draggable } from '@fullcalendar/interaction'
   import { CalendarPlus, GripVertical, Search } from '@lucide/svelte'
   import { offerKey, type LabelMaps } from './exam-planning'
   import { stateBadge } from '#lib/utils.ts'
@@ -90,23 +90,13 @@
   }
 
   // Offers dragged into the calendar show a one-hour appointment at the hovered slot.
-  function draggableOffers(list: HTMLElement) {
-    if (!canEdit) return
-    const draggable = new Draggable(list, {
-      itemSelector: '[data-offer-key]',
-      minDistance: 5,
-      eventData: (el) => {
-        const offer = offers.find((o) => offerKey(o) === el.dataset.offerKey)
-        return {
-          title: offer ? `${offer.examName} (${maps.phases.get(offer.phase) ?? offer.phase})` : '',
-          duration: '01:00',
-          color: EXAM_COLOR,
-          create: false
-        }
-      }
-    })
-    return () => draggable.destroy()
-  }
+  const draggableOffers = draggable('[data-offer-key]', (el) => {
+    const offer = offers.find((o) => offerKey(o) === el.dataset.offerKey)
+    return {
+      title: offer ? `${offer.examName} (${maps.phases.get(offer.phase) ?? offer.phase})` : '',
+      backgroundColor: EXAM_COLOR
+    }
+  })
 </script>
 
 <section aria-labelledby="exam-pool-title" class="flex min-h-0 flex-1 flex-col">

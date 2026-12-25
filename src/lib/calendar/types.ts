@@ -11,19 +11,18 @@ import type {
   SemesterPlanKind
 } from '#lib/schemas/schedule.ts'
 import type { ExamEntry } from '#lib/schemas/exam-planning.ts'
-import type { EventInput } from '@fullcalendar/core'
 
 export const SELECTED_CALENDAR_VIEW_COOKIE_NAME = 'calendar:selected-view'
 export const SELECTED_CALENDAR_DATE_COOKIE_NAME = 'calendar:selected-date'
 
-/** Must stay in sync with `slotMinTime` / `slotMaxTime` in `calendar.svelte`. */
+/** The time grid shows these hours, always full ones. */
 export const CALENDAR_VISIBLE_DAY_START = '08:00:00'
 export const CALENDAR_VISIBLE_DAY_END = '21:00:00'
 
 /**
  * Calendar view types supported by the calendar component.
  */
-export type CalendarView = 'timeGridWeek' | 'dayGridMonth' | 'timeGridDay'
+export type CalendarView = 'timeGridWeek' | 'dayGridMonth' | 'timeGridDay' | 'year'
 
 /**
  * Extended props for holiday events.
@@ -127,36 +126,18 @@ export function bookingEventColor(booking: Booking): string {
     : BOOKING_KIND_COLORS[booking.kind]
 }
 
-/**
- * Calendar event type - a superset of FullCalendar's EventInput.
- * Uses CalendarEventProps for type-safe extendedProps with discriminated unions.
- */
-export interface CalendarEvent<
-  T extends CalendarEventProps = CalendarEventProps
-> extends EventInput {
-  /** Unique identifier for the event */
+/** An event of the calendar. `extendedProps.source` tells its kind. */
+export interface CalendarEvent<T extends CalendarEventProps = CalendarEventProps> {
   id: string
-  /** Display title of the event */
   title: string
-  /** Event start date/time (ISO string or Date) */
+  /** ISO string or date; a string without time is a local calendar date. */
   start: string | Date
-  /** Event end date/time (ISO string or Date) */
+  /** Exclusive. */
   end?: string | Date
-  /** Whether this is an all-day event */
   allDay?: boolean
-  /** Background color for the event (CSS color value) */
+  /** Shown behind the other events, without interaction. */
+  display?: 'background'
   backgroundColor?: string
-  /** Border color for the event (CSS color value) */
-  borderColor?: string
-  /** Text color for the event (CSS color value) */
-  textColor?: string
-  /** CSS class name(s) to apply to the event element */
-  classNames?: string[]
-  /** Whether the event can be edited (dragged/resized) */
-  editable?: boolean
-  /** URL to navigate to when the event is clicked */
-  url?: string
-  /** Custom data associated with the event */
   extendedProps: T
 }
 
@@ -166,8 +147,6 @@ export interface CalendarEvent<
 export interface DateSelectInfo {
   start: Date
   end: Date
-  startStr: string
-  endStr: string
   allDay: boolean
 }
 
@@ -183,7 +162,8 @@ export interface EventClickInfo {
 }
 
 /**
- * Arguments passed to the event drop callback.
+ * Arguments passed to the event drop callback. The event stays at its new times until `revert` is called or it
+ * arrives with other times, so call it after success as well.
  */
 export interface EventDropInfo {
   eventId: string
@@ -205,7 +185,7 @@ export interface EventCopyInfo {
 }
 
 /**
- * Arguments passed to the event resize callback.
+ * Arguments passed to the event resize callback, `revert` as for drops.
  */
 export interface EventResizeInfo {
   eventId: string
@@ -223,8 +203,4 @@ export interface DateRangeInfo {
   start: Date
   /** End of the visible date range */
   end: Date
-  /** ISO string of the start date */
-  startStr: string
-  /** ISO string of the end date */
-  endStr: string
 }

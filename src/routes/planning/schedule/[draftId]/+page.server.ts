@@ -27,12 +27,10 @@ export const load: PageServerLoad = async ({ fetch, cookies, params, parent }) =
     throw error(409, 'Veröffentlichte Planungen können nicht bearbeitet werden')
   }
 
-  const { timeGrid, monthBg } = holidays
   const { selectedCalendarView, selectedCalendarDate } = getCalendarCookies(cookies)
 
   return {
-    holidays: timeGrid,
-    holidaysMonth: monthBg,
+    holidays,
     semesterEntries,
     ...bookingAccess(user),
     selectedCalendarView,

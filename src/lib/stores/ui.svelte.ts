@@ -1,4 +1,5 @@
 import { browser } from '$app/env'
+import { dayOf, isoOf } from '#lib/calendar/dates.ts'
 import { getDefaultCalendarView } from '#lib/calendar/index.ts'
 
 function getSelectedCalendarView() {
@@ -36,7 +37,8 @@ function setStringToLocalStorage(key: string, value: string) {
 const sharedViews = new Map([
   ['day', 'timeGridDay'],
   ['week', 'timeGridWeek'],
-  ['month', 'dayGridMonth']
+  ['month', 'dayGridMonth'],
+  ['year', 'year']
 ])
 
 function createUiStore() {
@@ -63,8 +65,7 @@ function createUiStore() {
     get shareParams() {
       return {
         view: [...sharedViews].find(([, view]) => view === selectedCalendarView)?.[0] ?? '',
-        // Local day as YYYY-MM-DD; the ISO string is UTC and may fall on the previous day.
-        date: new Date(selectedCalendarDate).toLocaleDateString('sv-SE')
+        date: isoOf(dayOf(selectedCalendarDate))
       }
     },
     /** Shows the view and date of a shared link, or restores the viewer's own on `null`. */

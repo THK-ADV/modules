@@ -20,10 +20,10 @@ import {
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
 
-// Note(BK9C2F): Event mapping and create/update/series/delete/occurrence helpers
-// are a twin of Note(BK9C2F) in schedule-entry.ts (mapping) and calendar.ts
-// (schedule-entry CRUD). Keep request parsing, HTTP verbs/paths, and calendar
-// event mapping in sync. Fetch-by-semester and faculty kinds are booking-specific.
+// Note(BK9C2F): Write-request mapping and create/update/series/delete/occurrence
+// helpers are a twin of Note(BK9C2F) in schedule-entry.ts (mapping) and calendar.ts
+// (schedule-entry CRUD). Keep request parsing and HTTP verbs/paths in sync. Event
+// mapping, fetch-by-semester and faculty kinds are booking-specific.
 function toBookingEvent(booking: Booking): CalendarEvent<BookingEventProps> {
   return {
     id: booking.id,

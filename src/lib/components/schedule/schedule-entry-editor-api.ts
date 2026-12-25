@@ -1,6 +1,6 @@
-import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.ts'
 import type { RemoteQuery } from '$app/server'
 import type {
+  ScheduleEntry,
   ScheduleEntryCreate,
   ScheduleEntryEdit,
   ScheduleEntryUpdateScope,
@@ -30,14 +30,11 @@ export interface ScheduleEntryLoadOptions {
 }
 
 export interface ScheduleEntryEditorApi {
-  load: (options: ScheduleEntryLoadOptions) => RemoteQuery<CalendarEvent<ScheduleEventProps>[]>
-  create: (entries: ScheduleEntryCreate[]) => Promise<CalendarEvent<ScheduleEventProps>[]>
-  update: (
-    entry: ScheduleEntryEdit,
-    scope: ScheduleEntryUpdateScope
-  ) => Promise<CalendarEvent<ScheduleEventProps>[]>
+  load: (options: ScheduleEntryLoadOptions) => RemoteQuery<ScheduleEntry[]>
+  create: (entries: ScheduleEntryCreate[]) => Promise<ScheduleEntry[]>
+  update: (entry: ScheduleEntryEdit, scope: ScheduleEntryUpdateScope) => Promise<ScheduleEntry[]>
   delete: (id: string) => Promise<void>
-  getSeries: (seriesId: string) => Promise<SeriesOccurrence[]>
+  getSeries: (seriesId: string) => RemoteQuery<SeriesOccurrence[]>
 }
 
 export const liveScheduleEntryEditorApi: ScheduleEntryEditorApi = {
@@ -54,9 +51,7 @@ export const liveScheduleEntryEditorApi: ScheduleEntryEditorApi = {
   async delete(id) {
     await deleteLiveScheduleEntry(id)
   },
-  async getSeries(seriesId) {
-    return await fetchLiveScheduleEntrySeriesOccurrences(seriesId)
-  }
+  getSeries: fetchLiveScheduleEntrySeriesOccurrences
 }
 
 export function createDraftScheduleEntryEditorApi(draftId: string): ScheduleEntryEditorApi {
@@ -74,8 +69,6 @@ export function createDraftScheduleEntryEditorApi(draftId: string): ScheduleEntr
     async delete(id) {
       await deleteDraftScheduleEntry({ draftId, id })
     },
-    async getSeries(seriesId) {
-      return await fetchDraftScheduleEntrySeriesOccurrences({ draftId, seriesId })
-    }
+    getSeries: (seriesId) => fetchDraftScheduleEntrySeriesOccurrences({ draftId, seriesId })
   }
 }

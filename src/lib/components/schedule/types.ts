@@ -14,7 +14,6 @@ import type { ScheduleSources } from './schedule-sources.svelte'
 
 export interface ScheduleProps {
   holidays: CalendarEvent<HolidayEventProps>[]
-  holidaysMonth: CalendarEvent<HolidayEventProps>[]
   semesterEntries: CalendarEvent<SemesterPlanEventProps>[]
   /** Range-dependent sources; the calendar reports its visible range to them. */
   sources: ScheduleSources

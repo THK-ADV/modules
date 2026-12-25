@@ -54,6 +54,7 @@
   let mouseUpdateScopeDialog: {
     requestUpdateScope: (entry: BookingEdit) => Promise<void>
   } | null = $state(null)
+  /** Takes back the preview of a drop. Set from the drop until it is saved or cancelled. */
   let mouseUpdateRevert: (() => void) | null = null
 
   const holidays = $derived(data.holidays.map((h) => new Date(h.start as string)))
@@ -92,7 +93,9 @@
 
   /** Drop and resize only apply to bookings; the calendar reverts every other source. */
   async function onUpdateByMouse(info: EventDropInfo | EventResizeInfo) {
+    // One update at a time, also while the series is being looked up.
     if (
+      mouseUpdateRevert ||
       info.extendedProps.source !== 'booking' ||
       info.newStart === null ||
       info.newEnd === null ||
@@ -102,27 +105,24 @@
       return
     }
 
-    mouseUpdateRevert?.()
     mouseUpdateRevert = info.revert
-
     try {
       await mouseUpdateScopeDialog.requestUpdateScope(
         toBookingEdit(info.extendedProps.raw, info.newStart, info.newEnd)
       )
     } catch (err) {
-      info.revert()
-      mouseUpdateRevert = null
+      finishCalendarUpdate()
       errorMessage = getErrorMessage(err)
     }
   }
 
   async function updateEntryFromCalendar(entry: BookingEdit, scope: ScheduleEntryUpdateScope) {
-    const revert = mouseUpdateRevert
-    mouseUpdateRevert = null
-    await updateEntry(entry, scope, revert ?? undefined)
+    await updateEntry(entry, scope)
+    finishCalendarUpdate()
   }
 
-  function cancelCalendarUpdate() {
+  /** After saving, a failure or cancelling: the calendar shows the bookings as they are again. */
+  function finishCalendarUpdate() {
     mouseUpdateRevert?.()
     mouseUpdateRevert = null
   }
@@ -149,17 +149,12 @@
     }
   }
 
-  async function updateEntry(
-    entry: BookingEdit,
-    scope: ScheduleEntryUpdateScope,
-    onError?: () => void
-  ) {
+  async function updateEntry(entry: BookingEdit, scope: ScheduleEntryUpdateScope) {
     try {
       sources.patchBookings(
         scope === 'series' ? await updateBookingSeries(entry) : await updateBooking(entry)
       )
     } catch (err) {
-      onError?.()
       errorMessage = getErrorMessage(err)
     } finally {
       dialogMode = null
@@ -208,7 +203,6 @@
     {sources}
     editableSource="booking"
     holidays={data.holidays}
-    holidaysMonth={data.holidaysMonth}
     semesterEntries={data.semesterEntries}
     {onEventClick}
     {onDateSelect}
@@ -240,7 +234,7 @@
     bind:this={mouseUpdateScopeDialog}
     bind:open={mouseUpdateScopeDialogOpen}
     onUpdate={updateEntryFromCalendar}
-    onCancel={cancelCalendarUpdate}
+    onCancel={finishCalendarUpdate}
     getSeries={fetchBookingSeriesOccurrences}
   />
 </div>

@@ -20,7 +20,6 @@
   import type { ExamEntryDraft, ExamOffer } from '#lib/schemas/exam-planning.ts'
   import { getErrorMessage } from '#lib/errors.ts'
   import { fmtDateTime } from '#lib/formats.ts'
-  import { uiStore } from '#lib/stores/ui.svelte.js'
   import { cn } from '#lib/utils.ts'
   import {
     CalendarClock,
@@ -70,10 +69,7 @@
     header
   }: {
     draftId: string
-    holidays: {
-      timeGrid: CalendarEvent<HolidayEventProps>[]
-      monthBg: CalendarEvent<HolidayEventProps>[]
-    }
+    holidays: CalendarEvent<HolidayEventProps>[]
     semesterEntries: CalendarEvent<SemesterPlanEventProps>[]
     canEdit: boolean
     header: Snippet
@@ -114,7 +110,7 @@
   })
 
   const events = $derived([
-    ...(uiStore.selectedCalendarView === 'dayGridMonth' ? holidays.monthBg : holidays.timeGrid),
+    ...holidays,
     ...semesterEntries,
     ...entries.map((e) => toExamEvent(e, maps.methods))
   ])
@@ -325,8 +321,10 @@
       })
       onSaved(updated, false)
     } catch (error) {
-      info.revert()
       errorMessage = getErrorMessage(error)
+    } finally {
+      // The saved appointment is in the list by now, or the old one still is.
+      info.revert()
     }
   }
 

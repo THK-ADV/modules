@@ -12,7 +12,6 @@ export function toExamEvent<E extends ExamEntry>(
     start: entry.start,
     end: entry.end,
     backgroundColor: EXAM_COLOR,
-    borderColor: EXAM_COLOR,
     extendedProps: {
       source: 'exam',
       raw: entry,

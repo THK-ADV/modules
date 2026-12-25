@@ -58,7 +58,6 @@
 
   interface CalendarData {
     holidays: HolidayCalendarEvent<HolidayEventProps>[]
-    holidaysMonth: HolidayCalendarEvent<HolidayEventProps>[]
     semesterEntries: CalendarEvent<SemesterPlanEventProps>[]
     bookingKinds: BookingKind[]
     canSeeFaculty: boolean
@@ -105,6 +104,7 @@
   let mouseUpdateScopeDialog: {
     requestUpdateScope: (entry: ScheduleEntryEdit) => Promise<void>
   } | null = $state(null)
+  /** Takes back the preview of a drop. Set from the drop until it is saved or cancelled. */
   let mouseUpdateRevert: (() => void) | null = null
 
   // Dialog callbacks specific to ScheduleEntryEdit and ScheduleEntryCreate
@@ -210,6 +210,11 @@
   // Note(BK7D2E): Calendar drop/resize/copy handling and the optimistic list updates below mirror
   // Note(BK7D2E) in routes/planning/bookings/+page.svelte. Keep both in sync.
   async function requestUpdateFromCalendar(info: EventDropInfo | EventResizeInfo) {
+    // One update at a time, also while the series is being looked up.
+    if (mouseUpdateRevert) {
+      info.revert()
+      return
+    }
     if (info.extendedProps.source === 'booking') {
       if (
         info.newStart === null ||
@@ -219,15 +224,13 @@
         info.revert()
         return
       }
-      mouseUpdateRevert?.()
       mouseUpdateRevert = info.revert
       try {
         await bookingMouseUpdateScopeDialog.requestUpdateScope(
           toBookingEdit(info.extendedProps.raw, info.newStart, info.newEnd)
         )
       } catch (err) {
-        info.revert()
-        mouseUpdateRevert = null
+        finishCalendarUpdate()
         errorMessage = getErrorMessage(err)
       }
       return
@@ -240,20 +243,16 @@
       return
     }
 
-    mouseUpdateRevert?.()
-    mouseUpdateRevert = info.revert
-
     if (mouseUpdateScopeDialog === null) {
       info.revert()
-      mouseUpdateRevert = null
       return
     }
 
+    mouseUpdateRevert = info.revert
     try {
       await mouseUpdateScopeDialog.requestUpdateScope(entry)
     } catch (err) {
-      info.revert()
-      mouseUpdateRevert = null
+      finishCalendarUpdate()
       errorMessage = getErrorMessage(err)
     }
   }
@@ -262,12 +261,12 @@
     entry: ScheduleEntryEdit,
     scope: ScheduleEntryUpdateScope
   ) {
-    const revert = mouseUpdateRevert
-    mouseUpdateRevert = null
-    await updateEntry(entry, scope, { onError: revert ?? undefined })
+    await updateEntry(entry, scope)
+    finishCalendarUpdate()
   }
 
-  function cancelCalendarUpdate() {
+  /** After saving, a failure or cancelling: the calendar shows the entries as they are again. */
+  function finishCalendarUpdate() {
     mouseUpdateRevert?.()
     mouseUpdateRevert = null
   }
@@ -322,15 +321,10 @@
     }
   }
 
-  async function updateEntry(
-    entry: ScheduleEntryEdit,
-    scope: ScheduleEntryUpdateScope,
-    options?: { onError?: () => void }
-  ) {
+  async function updateEntry(entry: ScheduleEntryEdit, scope: ScheduleEntryUpdateScope) {
     try {
       sources.patchScheduleEntries(await api.update(entry, scope))
     } catch (err) {
-      options?.onError?.()
       errorMessage = getErrorMessage(err)
     } finally {
       resetDialog()
@@ -383,17 +377,12 @@
     }
   }
 
-  async function updateBookingEntry(
-    entry: BookingEdit,
-    scope: ScheduleEntryUpdateScope,
-    onError?: () => void
-  ) {
+  async function updateBookingEntry(entry: BookingEdit, scope: ScheduleEntryUpdateScope) {
     try {
       sources.patchBookings(
         scope === 'series' ? await updateBookingSeries(entry) : await updateBooking(entry)
       )
     } catch (err) {
-      onError?.()
       errorMessage = getErrorMessage(err)
     } finally {
       bookingDialogMode = null
@@ -401,9 +390,8 @@
   }
 
   async function updateBookingFromCalendar(entry: BookingEdit, scope: ScheduleEntryUpdateScope) {
-    const revert = mouseUpdateRevert
-    mouseUpdateRevert = null
-    await updateBookingEntry(entry, scope, revert ?? undefined)
+    await updateBookingEntry(entry, scope)
+    finishCalendarUpdate()
   }
 
   async function deleteBookingEntry(id: string) {
@@ -487,7 +475,6 @@
       {sources}
       editableSource={['schedule', 'booking']}
       holidays={calendarData.holidays}
-      holidaysMonth={calendarData.holidaysMonth}
       semesterEntries={calendarData.semesterEntries}
       onEventClick={canEdit ? onUpdateEntry : onViewEntry}
       onDateSelect={canEdit ? onCreateFromSelection : undefined}
@@ -516,7 +503,7 @@
     <ScheduleEntryUpdateScopeDialog
       bind:this={bookingMouseUpdateScopeDialog}
       onUpdate={updateBookingFromCalendar}
-      onCancel={cancelCalendarUpdate}
+      onCancel={finishCalendarUpdate}
       getSeries={fetchBookingSeriesOccurrences}
     />
   {/if}
@@ -541,7 +528,7 @@
     bind:this={mouseUpdateScopeDialog}
     bind:open={mouseUpdateScopeDialogOpen}
     onUpdate={updateEntryFromCalendar}
-    onCancel={cancelCalendarUpdate}
+    onCancel={finishCalendarUpdate}
     getSeries={api.getSeries}
   />
 </div>

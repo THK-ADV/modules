@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends { id: string; seriesId: string }">
+  import type { RemoteQuery } from '$app/server'
   import { Badge } from '#lib/components/ui/badge/index.ts'
   import { Button } from '#lib/components/ui/button/index.js'
   import * as Dialog from '#lib/components/ui/dialog/index.js'
@@ -11,7 +12,7 @@
     open?: boolean
     onUpdate: (entry: T, scope: ScheduleEntryUpdateScope) => Promise<void>
     onCancel?: () => void
-    getSeries: (seriesId: string) => Promise<SeriesOccurrence[]>
+    getSeries: (seriesId: string) => RemoteQuery<SeriesOccurrence[]>
   }
 
   let { open = $bindable(false), onUpdate, onCancel, getSeries }: Props = $props()
@@ -35,7 +36,10 @@
       return
     }
 
-    const series = await getSeries(updateEntry.seriesId)
+    const query = getSeries(updateEntry.seriesId)
+    // A query keeps its result, a failure as well.
+    await query.refresh()
+    const series = await query
 
     if (series.length === 0) {
       await updateEntryWithScope(updateEntry, 'single')

@@ -1,7 +1,6 @@
 import type {
   CalendarEvent,
   HolidayEventProps,
-  ScheduleEventProps,
   SemesterPlanEventProps
 } from '#lib/calendar/index.ts'
 import {
@@ -21,6 +20,7 @@ import {
   semesterPlanEntrySchema,
   semesterPlanKindLabels,
   updateScheduleEntryInputSchema,
+  type ScheduleEntry,
   type ScheduleEntryCreate,
   type ScheduleEntryEdit,
   type SeriesOccurrence
@@ -29,16 +29,13 @@ import { courseDefaultsSchema } from '#lib/schemas/courses.ts'
 import type { Cookies } from '@sveltejs/kit'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
-import { toScheduleEvent, toScheduleEntryWriteRequest, toScheduleEvents } from './schedule-entry'
+import { shareArrays, toScheduleEntryWriteRequest } from './schedule-entry'
 
 // Backend API functions
 
-export type HolidaysForCalendar = {
-  timeGrid: CalendarEvent<HolidayEventProps>[]
-  monthBg: CalendarEvent<HolidayEventProps>[]
-}
-
-export async function fetchHolidays(fetch: typeof globalThis.fetch): Promise<HolidaysForCalendar> {
+export async function fetchHolidays(
+  fetch: typeof globalThis.fetch
+): Promise<CalendarEvent<HolidayEventProps>[]> {
   const data = await fetchBackendJson(
     fetch,
     '/api/holidays',
@@ -46,36 +43,14 @@ export async function fetchHolidays(fetch: typeof globalThis.fetch): Promise<Hol
     'Fehler beim Laden der Feiertage'
   )
 
-  const timeGrid: CalendarEvent<HolidayEventProps>[] = []
-  const monthBg: CalendarEvent<HolidayEventProps>[] = []
-
-  for (const { date, label } of data) {
-    const id = `${date}-${label}`
-    const extendedProps: HolidayEventProps = { source: 'holiday' }
-
-    timeGrid.push({
-      id,
-      title: label,
-      start: `${date}T${CALENDAR_VISIBLE_DAY_START}`,
-      end: `${date}T${CALENDAR_VISIBLE_DAY_END}`,
-      allDay: false,
-      display: 'background' as const,
-      classNames: ['holiday-bg-event', 'holiday-bg-event--slots'],
-      extendedProps
-    })
-
-    monthBg.push({
-      id,
-      title: label,
-      start: date,
-      allDay: true,
-      display: 'background' as const,
-      classNames: ['holiday-bg-event', 'holiday-bg-event--slots'],
-      extendedProps
-    })
-  }
-
-  return { timeGrid, monthBg }
+  return data.map(({ date, label }) => ({
+    id: `${date}-${label}`,
+    title: label,
+    start: `${date}T${CALENDAR_VISIBLE_DAY_START}`,
+    end: `${date}T${CALENDAR_VISIBLE_DAY_END}`,
+    display: 'background',
+    extendedProps: { source: 'holiday' }
+  }))
 }
 
 /** The ISO date after `date`. */
@@ -99,7 +74,7 @@ export async function fetchSemesterEntries(
     id,
     title: label ? `${semesterPlanKindLabels[kind]}: ${label}` : semesterPlanKindLabels[kind],
     start,
-    // FullCalendar's all-day end is exclusive.
+    // The end of an event is exclusive.
     end: nextDay(end),
     allDay: true,
     backgroundColor: SEMESTER_PLAN_KIND_COLORS[kind],
@@ -113,7 +88,7 @@ export async function fetchScheduleEntriesByRange(
   start: number,
   end: number,
   bypassCache: boolean
-): Promise<CalendarEvent<ScheduleEventProps>[]> {
+): Promise<ScheduleEntry[]> {
   const input = parseBackendRequestInput(
     scheduleEntriesRangeInputSchema,
     { start, end, bypassCache },
@@ -136,13 +111,13 @@ export async function fetchScheduleEntriesByRange(
     'Fehler beim Laden des Veranstaltungsplans',
     { headers }
   )
-  return toScheduleEvents(entries)
+  return shareArrays(entries)
 }
 
 // Note(BK9C2F): Create/update/series/delete/occurrence helpers are a twin of
-// Note(BK9C2F) in booking.ts. Keep request parsing, HTTP verbs/paths, and
-// calendar event mapping in sync. Range fetch and course defaults are
-// schedule-specific.
+// Note(BK9C2F) in booking.ts. Keep request parsing and HTTP verbs/paths in sync.
+// Range fetch and course defaults are schedule-specific, and entries become
+// calendar events only in the browser, which makes a semester a third smaller.
 export async function fetchScheduleEntrySeriesOccurrences(
   fetch: typeof globalThis.fetch,
   seriesId: string
@@ -182,14 +157,14 @@ export async function deleteScheduleEntry(
 export async function createScheduleEntries(
   fetch: typeof globalThis.fetch,
   entries: ScheduleEntryCreate[]
-): Promise<CalendarEvent<ScheduleEventProps>[]> {
+): Promise<ScheduleEntry[]> {
   const parsedEntries = parseBackendRequestInput(
     createScheduleEntriesInputSchema,
     entries,
     'Ungültige Veranstaltungstermine'
   )
   const payload = parsedEntries.map(toScheduleEntryWriteRequest)
-  const createdEntries = await fetchBackendJson(
+  return fetchBackendJson(
     fetch,
     '/auth-api/scheduleEntries',
     nonEmptyScheduleEntryListResponseSchema,
@@ -200,13 +175,12 @@ export async function createScheduleEntries(
       body: JSON.stringify(payload)
     }
   )
-  return toScheduleEvents(createdEntries)
 }
 
 export async function updateScheduleEntry(
   fetch: typeof globalThis.fetch,
   entry: ScheduleEntryEdit
-): Promise<CalendarEvent<ScheduleEventProps>> {
+): Promise<ScheduleEntry> {
   const parsedEntry = parseBackendRequestInput(
     updateScheduleEntryInputSchema,
     entry,
@@ -224,20 +198,20 @@ export async function updateScheduleEntry(
       body: JSON.stringify(payload)
     }
   )
-  return toScheduleEvent(updatedEntries[0])
+  return updatedEntries[0]
 }
 
 export async function updateScheduleEntrySeries(
   fetch: typeof globalThis.fetch,
   entry: ScheduleEntryEdit
-): Promise<CalendarEvent<ScheduleEventProps>[]> {
+): Promise<ScheduleEntry[]> {
   const parsedEntry = parseBackendRequestInput(
     updateScheduleEntryInputSchema,
     entry,
     'Ungültiger Veranstaltungstermin'
   )
   const payload = toScheduleEntryWriteRequest(parsedEntry)
-  const updatedEntries = await fetchBackendJson(
+  return fetchBackendJson(
     fetch,
     `/auth-api/scheduleEntries/${encodeURIComponent(parsedEntry.id)}/series`,
     nonEmptyScheduleEntryListResponseSchema,
@@ -248,7 +222,6 @@ export async function updateScheduleEntrySeries(
       body: JSON.stringify(payload)
     }
   )
-  return toScheduleEvents(updatedEntries)
 }
 
 /** Lecturers and POs over all modules of the course, to prefill a new schedule entry. */

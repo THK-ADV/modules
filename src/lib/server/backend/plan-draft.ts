@@ -1,4 +1,3 @@
-import type { CalendarEvent, ScheduleEventProps } from '#lib/calendar/index.ts'
 import {
   createPlanDraftInputSchema,
   planDraftResponseSchema,
@@ -14,6 +13,7 @@ import {
   scheduleEntryListResponseSchema,
   scheduleSeriesOccurrenceListResponseSchema,
   updateDraftScheduleEntryInputSchema,
+  type ScheduleEntry,
   type ScheduleEntryCreate,
   type ScheduleEntryEdit,
   type SeriesOccurrence
@@ -21,7 +21,7 @@ import {
 import { semesterSchema, type Semester } from '#lib/schemas/semester.ts'
 import { z } from 'zod/v4'
 import { fetchBackend, fetchBackendJson, parseBackendRequestInput } from './http'
-import { toScheduleEvent, toScheduleEntryWriteRequest, toScheduleEvents } from './schedule-entry'
+import { shareArrays, toScheduleEntryWriteRequest } from './schedule-entry'
 
 /** Fetches the current and next semester */
 export async function fetchPlanningSemesters(fetch: typeof globalThis.fetch): Promise<Semester[]> {
@@ -121,7 +121,7 @@ export async function fetchScheduleEntryDraftsByRange(
   start: number,
   end: number,
   bypassCache: boolean
-): Promise<CalendarEvent<ScheduleEventProps>[]> {
+): Promise<ScheduleEntry[]> {
   const input = parseBackendRequestInput(
     fetchDraftScheduleEntriesInputSchema,
     { draftId: planDraftId, range: { start, end, bypassCache } },
@@ -143,7 +143,7 @@ export async function fetchScheduleEntryDraftsByRange(
     'Fehler beim Laden der Einträge des Planungsstands',
     { headers }
   )
-  return toScheduleEvents(entries)
+  return shareArrays(entries)
 }
 
 /** Fetches the occurrences belonging to a series within a plan draft. */
@@ -170,14 +170,14 @@ export async function createScheduleEntryDrafts(
   fetch: typeof globalThis.fetch,
   planDraftId: string,
   entries: ScheduleEntryCreate[]
-): Promise<CalendarEvent<ScheduleEventProps>[]> {
+): Promise<ScheduleEntry[]> {
   const input = parseBackendRequestInput(
     createDraftScheduleEntriesInputSchema,
     { draftId: planDraftId, entries },
     'Ungültige Planungsstand-Einträge'
   )
   const payload = input.entries.map(toScheduleEntryWriteRequest)
-  const createdEntries = await fetchBackendJson(
+  return fetchBackendJson(
     fetch,
     `/auth-api/schedulePlanDrafts/${encodeURIComponent(input.draftId)}/scheduleEntries`,
     nonEmptyScheduleEntryListResponseSchema,
@@ -188,7 +188,6 @@ export async function createScheduleEntryDrafts(
       body: JSON.stringify(payload)
     }
   )
-  return toScheduleEvents(createdEntries)
 }
 
 /** Updates one schedule entry within a plan draft. */
@@ -196,7 +195,7 @@ export async function updateScheduleEntryDraft(
   fetch: typeof globalThis.fetch,
   planDraftId: string,
   entry: ScheduleEntryEdit
-): Promise<CalendarEvent<ScheduleEventProps>> {
+): Promise<ScheduleEntry> {
   const input = parseBackendRequestInput(
     updateDraftScheduleEntryInputSchema,
     { draftId: planDraftId, entry },
@@ -214,7 +213,7 @@ export async function updateScheduleEntryDraft(
       body: JSON.stringify(payload)
     }
   )
-  return toScheduleEvent(updatedEntries[0])
+  return updatedEntries[0]
 }
 
 /** Updates every schedule entry in the same series within a plan draft. */
@@ -222,14 +221,14 @@ export async function updateScheduleEntryDraftSeries(
   fetch: typeof globalThis.fetch,
   planDraftId: string,
   entry: ScheduleEntryEdit
-): Promise<CalendarEvent<ScheduleEventProps>[]> {
+): Promise<ScheduleEntry[]> {
   const input = parseBackendRequestInput(
     updateDraftScheduleEntryInputSchema,
     { draftId: planDraftId, entry },
     'Ungültiger Planungsstand-Eintrag'
   )
   const payload = toScheduleEntryWriteRequest(input.entry)
-  const updatedEntries = await fetchBackendJson(
+  return fetchBackendJson(
     fetch,
     `/auth-api/schedulePlanDrafts/${encodeURIComponent(input.draftId)}/scheduleEntries/${encodeURIComponent(input.entry.id)}/series`,
     nonEmptyScheduleEntryListResponseSchema,
@@ -240,7 +239,6 @@ export async function updateScheduleEntryDraftSeries(
       body: JSON.stringify(payload)
     }
   )
-  return toScheduleEvents(updatedEntries)
 }
 
 /** Deletes a schedule entry within a plan draft. */

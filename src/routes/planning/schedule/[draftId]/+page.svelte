@@ -30,5 +30,8 @@
     </p>
   </div>
 
-  <SchedulePlanningEditor api={scheduleEntryApi} {canEdit} calendarData={data} />
+  <!-- A reused page starts fresh for another draft, so that a late response cannot reach its entries. -->
+  {#key data.planDraft.id}
+    <SchedulePlanningEditor api={scheduleEntryApi} {canEdit} calendarData={data} />
+  {/key}
 </div>

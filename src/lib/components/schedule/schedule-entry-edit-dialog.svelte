@@ -3,6 +3,7 @@
   // booking-edit-dialog.svelte. Keep dialog chrome, create/edit/duplicate
   // modes, form/repeat/save/delete flow, and field layout in sync. Domain-specific
   // differences (always-course entries, no title/note/metadata) are expected.
+  import type { RemoteQuery } from '$app/server'
   import { Button, buttonVariants } from '#lib/components/ui/button/index.js'
   import { ModuleSingleSelect } from '#lib/components/module-filter/index.ts'
   import * as Dialog from '#lib/components/ui/dialog/index.js'
@@ -48,7 +49,7 @@
   export interface Edit {
     id: 'edit'
     entry: ScheduleEntryEdit
-    getSeries: (seriesId: string) => Promise<SeriesOccurrence[]>
+    getSeries: (seriesId: string) => RemoteQuery<SeriesOccurrence[]>
     onUpdate: (entry: ScheduleEntryEdit, scope: ScheduleEntryUpdateScope) => Promise<void>
     onDuplicate: (entry: ScheduleEntryCreate) => void
     onDelete: (id: string) => Promise<void>

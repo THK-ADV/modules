@@ -23,12 +23,10 @@ export const load: PageServerLoad = async ({ fetch, cookies, parent }) => {
     fetchSemesterEntries(fetch)
   ])
 
-  const { timeGrid, monthBg } = holidays
   const { selectedCalendarView, selectedCalendarDate } = getCalendarCookies(cookies)
 
   return {
-    holidays: timeGrid,
-    holidaysMonth: monthBg,
+    holidays,
     semesterEntries,
     ...bookingAccess(user),
     selectedCalendarView,
